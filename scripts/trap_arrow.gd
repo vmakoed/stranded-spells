@@ -39,11 +39,12 @@ func _deflect(area: Area2D) -> void:
 	_deflected = true
 	var shield := (area as HurtboxComponent).shield_component
 	velocity = shield.deflect(velocity)
+	if is_instance_valid(trap):
+		var to_trap := trap.spawn_position() - global_position
+		if absf(velocity.angle_to(to_trap)) <= AimAssist.CONE:
+			velocity = to_trap.normalized() * velocity.length()
 	_push = velocity.normalized() * _push.length()
 	rotation = velocity.angle() - PI / 2.0
-	if shield.direction != Vector2.ZERO:
-		var offset := (global_position - area.global_position).length()
-		global_position = area.global_position + velocity.normalized() * offset
 
 
 func _returned() -> bool:

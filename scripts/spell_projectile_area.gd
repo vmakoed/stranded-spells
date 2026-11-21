@@ -129,9 +129,6 @@ func _deflect(area: Area2D) -> void:
 	homing_target = null
 	var shield := (area as HurtboxComponent).shield_component
 	velocity = shield.deflect(velocity)
-	if shield.direction != Vector2.ZERO:
-		var offset := (global_position - area.global_position).length()
-		global_position = area.global_position + velocity.normalized() * offset
 	rotation = velocity.angle()
 	if AimAssist.is_valid(return_target):
 		var to_target := return_target.global_position - global_position

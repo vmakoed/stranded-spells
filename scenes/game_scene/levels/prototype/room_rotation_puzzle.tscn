@@ -159,13 +159,14 @@ position = Vector2(248, 80)
 [node name="Lights" type="Node2D" parent="." unique_id=1527614214]
 
 [node name="Torch" parent="Lights" unique_id=1134264119 instance=ExtResource("5_ufpwr")]
-position = Vector2(104, 56)
+position = Vector2(128, 56)
 
 [node name="Torch2" parent="Lights" unique_id=1895984912 instance=ExtResource("5_ufpwr")]
 position = Vector2(56, 24)
 
 [node name="Torch3" parent="Lights" unique_id=2051964530 instance=ExtResource("5_ufpwr")]
-position = Vector2(152, 56)
+position = Vector2(128, 104)
+facing = 1
 
 [node name="Torch4" parent="Lights" unique_id=186212970 instance=ExtResource("5_ufpwr")]
 position = Vector2(200, 24)
@@ -186,12 +187,8 @@ facing = 2
 position = Vector2(40, 104)
 facing = 2
 
-[node name="Torch9" parent="Lights" unique_id=898369597 instance=ExtResource("5_ufpwr")]
-position = Vector2(56, 136)
-facing = 1
-
 [node name="Torch10" parent="Lights" unique_id=57853210 instance=ExtResource("5_ufpwr")]
-position = Vector2(104, 136)
+position = Vector2(80, 136)
 facing = 1
 
 [node name="Torch11" parent="Lights" unique_id=509137604 instance=ExtResource("5_ufpwr")]
@@ -199,15 +196,11 @@ position = Vector2(152, 136)
 facing = 1
 
 [node name="Torch12" parent="Lights" unique_id=14297942 instance=ExtResource("5_ufpwr")]
-position = Vector2(80, 104)
-facing = 1
-
-[node name="Torch13" parent="Lights" unique_id=994516951 instance=ExtResource("5_ufpwr")]
-position = Vector2(128, 104)
+position = Vector2(80, 80)
 facing = 1
 
 [node name="Torch14" parent="Lights" unique_id=2071679717 instance=ExtResource("5_ufpwr")]
-position = Vector2(176, 104)
+position = Vector2(176, 80)
 facing = 1
 
 [node name="Items" type="Node2D" parent="." unique_id=1616782477]
