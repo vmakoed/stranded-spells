@@ -38,6 +38,7 @@ collision_mask = 20
 script = ExtResource("1_script")
 damage = 25.0
 toggles_switches = true
+rings_bells = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=55988311]
 shape = SubResource("CircleShape2D_hit")

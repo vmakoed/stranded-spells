@@ -186,9 +186,10 @@ script = ExtResource("1_a8kea")
 exit_up_path = "uid://do13i2tbw4l0s"
 exit_left_path = "uid://bykopbvigwmx2"
 exit_down_path = "uid://ddl2hr75x6d7h"
-exit_right_path = "uid://ddsed5lm5s3nx"
+exit_right_path = "uid://dnpw360c6xonb"
 
 [node name="BackgroundDarknessModulate" type="CanvasModulate" parent="." unique_id=2118819926]
+visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="VoidCanvasLayer" type="CanvasLayer" parent="." unique_id=482607754]
@@ -225,7 +226,6 @@ facing = 1
 [node name="DoorRight" parent="Doors" unique_id=90353559 instance=ExtResource("4_y28d1")]
 position = Vector2(228, 80)
 facing = 1
-closed = true
 
 [node name="Exits" type="Node2D" parent="." unique_id=1063234220]
 

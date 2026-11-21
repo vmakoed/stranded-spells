@@ -15,6 +15,8 @@ const PULSE_SCALE = 1.12
 const WORLD_LAYER = 3
 const ENEMY_LAYER = 4
 const PLAYER_HURTBOX_LAYER = 5
+const FIZZLE_DISTANCE = 6.0
+const FIZZLE_DURATION = 0.2
 
 
 @export var damage := 50.0
@@ -23,6 +25,7 @@ const PLAYER_HURTBOX_LAYER = 5
 @export var toggles_switches := false
 @export var homing_turn_rate := 0.0
 @export var blocks_spells := false
+@export var rings_bells := false
 
 
 var state := State.IDLE
@@ -31,6 +34,7 @@ var homing_target: Node2D
 var return_target: Node2D
 var _tween: Tween
 var _hit := false
+var _deflected := false
 
 
 @onready var visual: Node2D = %Visual
@@ -126,6 +130,7 @@ func _spend() -> void:
 
 
 func _deflect(area: Area2D) -> void:
+	_deflected = true
 	homing_target = null
 	var shield := (area as HurtboxComponent).shield_component
 	velocity = shield.deflect(velocity)
@@ -152,6 +157,26 @@ func _finish() -> void:
 	if is_inside_tree(): queue_free()
 
 
+func _fizzle() -> void:
+	if state != State.FLYING: return
+	state = State.SPENT
+	var back := -velocity.normalized() * FIZZLE_DISTANCE
+	velocity = Vector2.ZERO
+	homing_target = null
+	_kill_tween()
+	set_deferred(&"monitoring", false)
+	trail.emitting = false
+	spent.emit()
+	_tween = create_tween().set_parallel(true)
+	_tween.tween_property(self, "global_position", global_position + back, FIZZLE_DURATION) \
+		.set_trans(Tween.TRANS_QUAD) \
+		.set_ease(Tween.EASE_OUT)
+	_tween.tween_property(visual, "scale", Vector2.ZERO, FIZZLE_DURATION)
+	_tween.tween_property(visual, "modulate:a", 0.0, FIZZLE_DURATION)
+	await get_tree().create_timer(maxf(FIZZLE_DURATION, trail.lifetime) + 0.1).timeout
+	if is_inside_tree(): queue_free()
+
+
 func _try_hit(area: Area2D) -> bool:
 	if area is Torch:
 		if ignites_torches: area.ignite()
@@ -173,7 +198,11 @@ func _try_hit(area: Area2D) -> bool:
 func _try_hit_wall(body: Node2D) -> bool:
 	if not _is_world(body): return false
 	_hit = true
+	if body is BreakableWall:
+		_fizzle()
+		return true
 	if body is Switch and toggles_switches: body.activate()
+	if body is Bell and (rings_bells or _deflected): body.ring()
 	if ignites_torches:
 		for area in get_overlapping_areas():
 			if area is Torch: area.ignite()

@@ -9,20 +9,21 @@ const MANIFEST_DURATION = 0.2
 const DISMISS_DURATION = 0.15
 const PULSE_PERIOD = 1.0
 const PULSE_SCALE = 1.1
-const LINE_WIDTH = 1.0
 const WAVE_COUNT = 3
 const WAVE_INTERVAL = 0.1
-const WAVE_DURATION = 0.35
-const WAVE_RADIUS = 24.0
+const WAVE_DURATION = 0.5
 const WAVE_WIDTH = 1.0
 const WAVE_COLOR = Color.TEAL
-const WAVE_SEGMENTS = 32
+const WAVE_SEGMENTS = 48
 const RING_SHAKE = 0.25
 const RING_SHAKE_STEP = 0.05
+const RANGE = 45.0
+const RANGE_COLOR = WAVE_COLOR
+const RANGE_WIDTH = 1.0
+const RANGE_SEGMENTS = 48
 
 
 var state := State.IDLE
-var targets: Array[EnemyNew] = []
 var _tween: Tween
 var _base_scale := Vector2.ONE
 var _wave_time := -1.0
@@ -36,36 +37,33 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if _wave_time >= 0.0:
-		_wave_time += delta
-		queue_redraw()
-	elif not targets.is_empty():
-		queue_redraw()
+	if _wave_time < 0.0: return
+	_wave_time += delta
+	queue_redraw()
 
 
 func _draw() -> void:
-	for enemy in targets:
-		if not is_instance_valid(enemy): continue
-		var to := to_local(enemy.hurtbox().global_position)
-		draw_line(bell.position, to, enemy.stun_color(), LINE_WIDTH)
-	if _wave_time < 0.0: return
+	if state == State.PREVIEW: draw_range(self, Vector2.ZERO)
+	if _wave_time >= 0.0: draw_waves(self, Vector2.ZERO, _wave_time)
+
+
+static func draw_range(canvas: CanvasItem, center: Vector2) -> void:
+	canvas.draw_arc(center, RANGE, 0.0, TAU, RANGE_SEGMENTS, RANGE_COLOR, RANGE_WIDTH, false)
+
+
+static func draw_waves(canvas: CanvasItem, center: Vector2, time: float) -> void:
 	for i in WAVE_COUNT:
-		var t := (_wave_time - i * WAVE_INTERVAL) / WAVE_DURATION
+		var t := (time - i * WAVE_INTERVAL) / WAVE_DURATION
 		if t < 0.0 or t > 1.0: continue
-		var radius := WAVE_RADIUS * ease(t, 0.4)
+		var radius := RANGE * ease(t, 0.4)
 		var color := Color(WAVE_COLOR, 1.0 - t)
-		draw_arc(bell.position, radius, 0.0, TAU, WAVE_SEGMENTS, color, WAVE_WIDTH, false)
-
-
-func set_targets(enemies: Array[EnemyNew]) -> void:
-	if state != State.PREVIEW or enemies == targets: return
-	targets = enemies
-	queue_redraw()
+		canvas.draw_arc(center, radius, 0.0, TAU, WAVE_SEGMENTS, color, WAVE_WIDTH, false)
 
 
 func manifest() -> void:
 	if state != State.IDLE: return
 	state = State.PREVIEW
+	queue_redraw()
 	_kill_tween()
 	bell.scale = Vector2.ZERO
 	modulate.a = 0.0
@@ -91,7 +89,6 @@ func dismiss() -> void:
 func ring() -> void:
 	if state != State.PREVIEW: return
 	state = State.RINGING
-	targets = []
 	_kill_tween()
 	bell.scale = _base_scale
 	modulate.a = 1.0

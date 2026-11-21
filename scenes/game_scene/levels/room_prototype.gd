@@ -21,8 +21,9 @@ const PARRY_DURATION = 0.2
 const TAKEDOWN_DAMAGE = 125.0
 const TAKEDOWN_SPLASH_DAMAGE = 50.0
 const TAKEDOWN_SPLASH_STUN = 15.0
-const TAKEDOWN_RADIUS = 45.0
 const ARRIVAL_FADE_TIME = 0.5
+const TAKEDOWN_QUERY_MASK = 1 << 2 | 1 << 3
+const TAKEDOWN_MAX_RESULTS = 64
 const AIMED_SPELLS: Array[CastInputPanel.Spell] = [
 	CastInputPanel.Spell.ATTACK_TARGET,
 	CastInputPanel.Spell.MAGIC_MISSILE,
@@ -67,6 +68,8 @@ func _ready() -> void:
 	GameUIBridge.spell_casted.connect(_on_spell_casted)
 	GameUIBridge.spell_sequence_changed.connect(_on_spell_sequence_changed)
 	GameUIBridge.cast_mode_changed.connect(_on_cast_mode_changed)
+	for bell in get_tree().get_nodes_in_group("bells"):
+		bell.rung.connect(_on_bell_rung.bind(bell))
 
 	_initialize_markers()
 	_position_player()
@@ -127,10 +130,6 @@ func _physics_process(_delta: float) -> void:
 			preview.global_position = player.blink_destination(SPELL_MISTY_STEP_DISTANCE)
 	if CastInputPanel.Spell.TAKEDOWN in _slot_spells:
 		_update_takedown_marks()
-		var targets := _takedown_targets()
-		for preview in _preview_spells:
-			if preview is SpellTakedown and is_instance_valid(preview):
-				preview.set_targets(targets)
 	elif not _takedown_marks.is_empty():
 		_clear_takedown_marks()
 
@@ -327,7 +326,7 @@ func _on_spell_casted(slot: int, spell: CastInputPanel.Spell) -> void:
 	if spell == CastInputPanel.Spell.TAKEDOWN:
 		var bell := _take_preview_spell(slot) as SpellTakedown
 		if bell: bell.ring()
-		_takedown()
+		_takedown(player.global_position)
 		return
 	if spell == CastInputPanel.Spell.MISTY_STEP:
 		var step := _take_preview_spell(slot) as SpellMistyStep
@@ -348,27 +347,49 @@ func _on_spell_casted(slot: int, spell: CastInputPanel.Spell) -> void:
 		return
 
 
-func _takedown_targets() -> Array[EnemyNew]:
-	var targets: Array[EnemyNew] = []
-	for node in get_tree().get_nodes_in_group("enemies"):
-		if node is not EnemyNew or not node.is_stunned(): continue
-		var reach: float = TAKEDOWN_RADIUS + node.hurtbox_radius()
-		if node.hurtbox().global_position.distance_to(player.global_position) <= reach:
-			targets.append(node)
-	return targets
+func _takedown_hits(origin: Vector2) -> Array[Node]:
+	var shape := CircleShape2D.new()
+	shape.radius = SpellTakedown.RANGE
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = shape
+	query.transform = Transform2D(0.0, origin)
+	query.collision_mask = TAKEDOWN_QUERY_MASK
+	query.collide_with_areas = true
+	var hits: Array[Node] = []
+	for result in get_viewport().world_2d.direct_space_state.intersect_shape(query, TAKEDOWN_MAX_RESULTS):
+		var collider: Node = result.collider
+		if collider != null and collider not in hits: hits.append(collider)
+	return hits
 
 
-func _takedown() -> void:
-	for enemy in _takedown_targets():
+func _takedown(origin: Vector2) -> void:
+	var enemies: Array[EnemyNew] = []
+	var receivers: Array[Node] = []
+	for collider in _takedown_hits(origin):
+		var enemy := collider.get_parent() as EnemyNew
+		if collider is HurtboxComponent and enemy != null:
+			if enemy.is_stunned() and enemy.hurtbox() == collider and enemy not in enemies:
+				enemies.append(enemy)
+		elif collider.has_method(&"takedown"):
+			receivers.append(collider)
+	for receiver in receivers:
+		receiver.takedown()
+	for enemy in enemies:
 		var hurtbox := enemy.hurtbox()
-		var origin := hurtbox.global_position
+		var splash_origin := hurtbox.global_position
 		hurtbox.damage(TAKEDOWN_DAMAGE)
 		var burst: SpellAreaBurst = _takedown_marks.get(enemy)
 		_takedown_marks.erase(enemy)
 		if burst == null or not is_instance_valid(burst):
 			burst = _setup_area_burst()
-		burst.global_position = origin
+		burst.global_position = splash_origin
 		burst.release(TAKEDOWN_SPLASH_DAMAGE, TAKEDOWN_SPLASH_STUN, [hurtbox])
+
+
+func _on_bell_rung(bell: Bell) -> void:
+	var origin := bell.global_position
+	await get_tree().physics_frame
+	_takedown(origin)
 
 
 func _on_heal_arrived() -> void:
