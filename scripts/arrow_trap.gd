@@ -14,6 +14,7 @@ extends Area2D
 var _active := false
 var _count := 0
 var _spawned := true
+var _disabled := false
 
 
 @onready var _sprite: AnimatedSprite2D = %AnimatedSprite2D
@@ -51,13 +52,22 @@ func spawn_position() -> Vector2:
 
 
 func on_arrow_returned() -> void:
+	if _disabled: return
 	_timer.stop()
 	_jam_timer.start(jam_time)
 	_jammed_arrow.show()
 
 
+func disable() -> void:
+	_disabled = true
+	_timer.stop()
+	_jam_timer.stop()
+	_jammed_arrow.show()
+	_update_tint()
+
+
 func _is_jammed() -> bool:
-	return not _jam_timer.is_stopped()
+	return _disabled or not _jam_timer.is_stopped()
 
 
 func _fire() -> void:
@@ -98,6 +108,7 @@ func _on_timer_timeout() -> void:
 
 
 func _on_jam_timer_timeout() -> void:
+	if _disabled: return
 	_jammed_arrow.hide()
 	if _active and not _sprite.is_playing() and _timer.is_stopped(): _fire()
 
@@ -117,4 +128,4 @@ func _on_body_exited(_body: Node2D) -> void:
 
 
 func _update_tint() -> void:
-	if is_instance_valid(wire): wire.modulate = ProgressRing.FILL_COLOR if _count > 0 else Color.WHITE
+	if is_instance_valid(wire): wire.modulate = ProgressRing.FILL_COLOR if _count > 0 and not _disabled else Color.WHITE
