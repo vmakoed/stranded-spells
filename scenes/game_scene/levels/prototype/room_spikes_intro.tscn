@@ -390,7 +390,6 @@ shielded = false
 script = ExtResource("15_elock")
 enemies = [NodePath("../EnemySkeleton"), NodePath("../EnemySkeleton2")]
 door = NodePath("../Doors/DoorRight")
-save_id = "EnemyLock"
 
 [connection signal="body_entered" from="Exits/ExitUpArea" to="." method="_on_exit_up_area_body_entered"]
 [connection signal="body_entered" from="Exits/ExitDownArea" to="." method="_on_exit_down_area_body_entered"]

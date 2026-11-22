@@ -379,7 +379,6 @@ shape = SubResource("RectangleShape2D_wpkp8")
 script = ExtResource("7_b715a")
 enemies = [NodePath("../EnemySkeleton"), NodePath("../EnemySkeleton2"), NodePath("../EnemySkeleton3")]
 door = NodePath("../Doors/DoorDown")
-save_id = "EnemyLock"
 
 [node name="EnemySkeleton" parent="." unique_id=297279986 node_paths=PackedStringArray("player") instance=ExtResource("8_acajp")]
 position = Vector2(176, 52)

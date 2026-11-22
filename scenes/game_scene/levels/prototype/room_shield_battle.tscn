@@ -319,7 +319,6 @@ position = Vector2(-128, -80)
 script = ExtResource("16_2l1qd")
 enemies = [NodePath(""), NodePath(""), NodePath("../EnemyPhantom")]
 door = NodePath("../../Doors/ChallengeDoor")
-save_id = "EnemyLock"
 
 [connection signal="body_entered" from="Exits/ExitUpArea" to="." method="_on_exit_up_area_body_entered"]
 [connection signal="body_entered" from="Exits/ExitDownArea" to="." method="_on_exit_down_area_body_entered"]

@@ -60,6 +60,7 @@ shader_parameter/tint = Color(1, 1, 1, 0.35)
 [node name="RoomRotationPuzzle" type="Node" unique_id=1049756891]
 script = ExtResource("1_f51bq")
 exit_up_path = "uid://bf0d0ipv7g18k"
+exit_left_path = "uid://bsj76l7pwkgbd"
 exit_down_path = "uid://bhnicb5utpgs7"
 exit_right_path = "uid://ltmku1trlmep"
 
