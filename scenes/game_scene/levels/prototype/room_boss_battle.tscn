@@ -55,7 +55,7 @@ shader_parameter/tint = Color(1, 1, 1, 0.35)
 
 [node name="RoomBossBattle" type="Node" unique_id=1049756891]
 script = ExtResource("1_wl7jm")
-exit_left_path = "uid://b4o1c0c8kbjcg"
+exit_left_path = "uid://bi0frurk4dktk"
 exit_right_path = "uid://bykopbvigwmx2"
 
 [node name="BackgroundDarknessModulate" type="CanvasModulate" parent="." unique_id=2118819926]
@@ -290,6 +290,7 @@ position = Vector2(128, 80)
 script = ExtResource("14_wl7jm")
 enemies = [NodePath("../EnemySkeleton"), NodePath("../EnemySkeleton2"), NodePath("../EnemyPhantom")]
 door = NodePath("../Doors/DoorLeft")
+save_id = "EnemyLock"
 
 [connection signal="body_entered" from="Exits/ExitUpArea" to="." method="_on_exit_up_area_body_entered"]
 [connection signal="body_entered" from="Exits/ExitDownArea" to="." method="_on_exit_down_area_body_entered"]

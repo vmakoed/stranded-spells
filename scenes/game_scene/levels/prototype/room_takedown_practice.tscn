@@ -307,6 +307,7 @@ shielded = false
 script = ExtResource("12_bpx1q")
 enemies = [NodePath("../EnemySkeleton"), NodePath("../EnemySkeleton2"), NodePath("../EnemySkeleton3")]
 door = NodePath("../Doors/DoorLeft")
+save_id = "EnemyLock"
 
 [node name="EnemyFlyingAxe" parent="." unique_id=1011644637 node_paths=PackedStringArray("player") instance=ExtResource("15_axe")]
 position = Vector2(128, 104)

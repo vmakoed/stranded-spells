@@ -37,8 +37,10 @@ func aim_node() -> Node2D:
 
 
 func _set_state(new_value: State) -> void:
-	if _state == State.CHARGING and new_value != State.ATTACKING and _is_holding_shot():
-		_shot.dismiss()
+	if _state == State.CHARGING and new_value != State.ATTACKING:
+		_stop_charge_shake()
+		if _is_holding_shot():
+			_shot.dismiss()
 	match new_value:
 		State.CHASING:
 			%AimLine.hide()

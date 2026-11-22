@@ -20,6 +20,7 @@ const RING_FADE_DURATION := 0.3
 @export var enemies: Array[EnemyNew] = []
 @export var door: ChallengeDoor
 @export var key_texture: Texture2D = KEY_TEXTURE
+@export var save_id := ""
 
 
 var _ring: ProgressRing
@@ -27,14 +28,20 @@ var _attached := {}
 var _queue: Array[Sprite2D] = []
 var _busy := false
 var _filled := 0
+var _killed := 0
 var _total := 0
 var _time := 0.0
 
 
 func _ready() -> void:
 	if door == null: return
+	var flag: Variant = GameState.get_flag(self, false)
+	var solved: bool = flag is bool and flag
 	for enemy in enemies:
 		if not is_instance_valid(enemy): continue
+		if solved:
+			enemy.queue_free()
+			continue
 		_total += 1
 		var key := _make_key()
 		_attached[key] = enemy
@@ -73,6 +80,9 @@ func _make_key() -> Sprite2D:
 
 
 func _on_enemy_died(key: Sprite2D) -> void:
+	_killed += 1
+	if _killed >= _total:
+		GameState.set_flag(self, true)
 	_attached.erase(key)
 	var from := key.global_position
 	var to := _slot_position(_queue.size() + (1 if _busy else 0))
