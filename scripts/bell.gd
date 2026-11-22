@@ -1,3 +1,4 @@
+@tool
 class_name Bell
 extends StaticBody2D
 
