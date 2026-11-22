@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://tasxb5euwb7l"]
+
+[ext_resource type="Script" uid="uid://dl0sy164fcwp4" path="res://scripts/enemy_flying_axe.gd" id="1_axe"]
+[ext_resource type="PackedScene" uid="uid://dbg2lsv3h78on" path="res://scenes/hurtbox_component.tscn" id="3_yopix"]
+[ext_resource type="PackedScene" uid="uid://4ivoueqgilt3" path="res://scenes/game_scene/health_component.tscn" id="4_rgjo0"]
+[ext_resource type="Shader" uid="uid://dcuwu475ty4ng" path="res://assets/shaders/flash.gdshader" id="5_flash"]
+[ext_resource type="PackedScene" uid="uid://bobj5erx7p6pg" path="res://scenes/game_scene/hitbox_component.tscn" id="6_rgjo0"]
+[ext_resource type="Texture2D" uid="uid://clsf35tilep72" path="res://assets/textures/tilemap_packed.png" id="6_tiles"]
+[ext_resource type="PackedScene" uid="uid://dqhakbkowsv5c" path="res://scenes/shield_component.tscn" id="7_shield"]
+[ext_resource type="PackedScene" uid="uid://cxu2wwd3la0wq" path="res://scenes/shield_bubble.tscn" id="9_bubble"]
+[ext_resource type="Script" uid="uid://bv1m14bkeql0x" path="res://scripts/stun_component.gd" id="20_stun"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+resource_local_to_scene = true
+shader = ExtResource("5_flash")
+shader_parameter/flash_amount = 0.0
+shader_parameter/greyscale_amount = 0.0
+shader_parameter/stun_amount = 0.0
+shader_parameter/stun_color = Color(0.35, 0.6, 1, 1)
+shader_parameter/stun_strength = 0.6
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_axe"]
+atlas = ExtResource("6_tiles")
+region = Rect2(160, 144, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_axe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_axe")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_attack"]
+radius = 32.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_separation"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
+radius = 5.0
+
+[node name="EnemyFlyingAxe" type="CharacterBody2D" unique_id=94554990 groups=["aim_targets", "enemies"]]
+z_index = 2
+collision_layer = 8
+collision_mask = 36
+motion_mode = 1
+script = ExtResource("1_axe")
+shielded = false
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1782325887]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_flash")
+sprite_frames = SubResource("SpriteFrames_axe")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=531234455]
+shape = SubResource("CircleShape2D_body")
+
+[node name="ShieldBubble" parent="." unique_id=1738962071 node_paths=PackedStringArray("shield") instance=ExtResource("9_bubble")]
+unique_name_in_owner = true
+shield = NodePath("../ShieldComponent")
+
+[node name="HurtboxComponent" parent="." unique_id=946722428 node_paths=PackedStringArray("health_component", "shield_component", "stun_component") instance=ExtResource("3_yopix")]
+collision_layer = 8
+collision_mask = 0
+health_component = NodePath("../HealthComponent")
+shield_component = NodePath("../ShieldComponent")
+stun_component = NodePath("../StunComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=609698159]
+shape = SubResource("CircleShape2D_hurtbox")
+
+[node name="HealthComponent" parent="." unique_id=64361172 instance=ExtResource("4_rgjo0")]
+unique_name_in_owner = true
+max_health = 1000.0
+
+[node name="StunComponent" type="Node" parent="." unique_id=2065043462]
+unique_name_in_owner = true
+script = ExtResource("20_stun")
+stun_duration = 4.0
+
+[node name="ShieldComponent" parent="." unique_id=1356744257 instance=ExtResource("7_shield")]
+unique_name_in_owner = true
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=1788588737]
+unique_name_in_owner = true
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1710715140]
+shape = SubResource("CircleShape2D_attack")
+
+[node name="SeparationArea" type="Area2D" parent="." unique_id=1757635363]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SeparationArea" unique_id=1017696181]
+shape = SubResource("CircleShape2D_separation")
+
+[node name="RechargeTimer" type="Timer" parent="." unique_id=930068124]
+unique_name_in_owner = true
+wait_time = 0.5
+one_shot = true
+
+[node name="HitboxComponent" parent="." unique_id=1210285805 instance=ExtResource("6_rgjo0")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=1046270025]
+shape = SubResource("CircleShape2D_hitbox")
+
+[connection signal="damaged" from="HealthComponent" to="." method="_on_health_component_damaged"]
+[connection signal="health_below_minimum" from="HealthComponent" to="." method="_on_health_component_health_below_minimum"]
+[connection signal="recovered" from="StunComponent" to="." method="_on_stun_component_recovered"]
+[connection signal="stunned" from="StunComponent" to="." method="_on_stun_component_stunned"]
+[connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]
+[connection signal="timeout" from="RechargeTimer" to="." method="_on_recharge_timer_timeout"]

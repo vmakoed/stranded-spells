@@ -29,9 +29,16 @@ func stun_damage(value: float) -> void:
 	_regen_wait = regen_delay
 	print("[stun] %s poise %d/%d" % [owner.name, poise, max_poise])
 	if poise <= 0.0:
-		_stun_left = stun_duration
-		print("[stun] %s STUNNED for %.1fs" % [owner.name, stun_duration])
-		stunned.emit()
+		stun_now()
+
+
+func stun_now() -> void:
+	if is_stunned() or not is_physics_processing():
+		return
+	poise = 0.0
+	_stun_left = stun_duration
+	print("[stun] %s STUNNED for %.1fs" % [owner.name, stun_duration])
+	stunned.emit()
 
 
 func is_stunned() -> bool:
