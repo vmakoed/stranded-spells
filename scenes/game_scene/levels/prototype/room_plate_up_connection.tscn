@@ -171,7 +171,7 @@ shader_parameter/tint = Color(1, 1, 1, 0.35)
 
 [node name="RoomPlateUpConnection" type="Node" unique_id=1049756891]
 script = ExtResource("1_gq7qc")
-exit_down_path = "uid://rbwloykhueab"
+exit_down_path = "uid://q1fe8kqplotw"
 exit_right_path = "uid://ckn4n5lx44uuc"
 
 [node name="BackgroundDarknessModulate" type="CanvasModulate" parent="." unique_id=2118819926]

@@ -415,7 +415,7 @@ func _on_enemy_detection_area_body_entered(body: Node2D) -> void:
 
 func _on_win_chest_body_entered(body: Node2D) -> void:
 	if body is Player: 
-		level_won.emit("res://scenes/game_scene/levels/room_prototype_1.tscn")
+		level_won.emit("res://scenes/game_scene/levels/prototype_large/room_prototype_1.tscn")
 
 
 func _on_travel_requested(path: String) -> void:

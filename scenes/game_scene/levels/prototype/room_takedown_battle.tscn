@@ -53,7 +53,6 @@ shader_parameter/tint = Color(1, 1, 1, 0.35)
 
 [node name="RoomTakedownBattle" type="Node" unique_id=1049756891]
 script = ExtResource("1_366ka")
-exit_left_path = "uid://do13i2tbw4l0s"
 exit_down_path = "uid://bykopbvigwmx2"
 exit_right_path = "uid://do13i2tbw4l0s"
 

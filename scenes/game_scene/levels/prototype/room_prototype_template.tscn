@@ -55,10 +55,6 @@ shader_parameter/tint = Color(1, 1, 1, 0.35)
 
 [node name="RoomPrototypeTemplate" type="Node" unique_id=1049756891]
 script = ExtResource("1_x4w24")
-exit_up_path = "uid://b4o1c0c8kbjcg"
-exit_left_path = "uid://b4o1c0c8kbjcg"
-exit_down_path = "uid://b4o1c0c8kbjcg"
-exit_right_path = "uid://b4o1c0c8kbjcg"
 
 [node name="BackgroundDarknessModulate" type="CanvasModulate" parent="." unique_id=2118819926]
 color = Color(0, 0, 0, 1)

@@ -323,7 +323,7 @@ position = Vector2(-15, 0)
 texture = ExtResource("13_1bslh")
 
 [node name="CastGuide" parent="." unique_id=1897414652 instance=ExtResource("12_xkebu")]
-position = Vector2(128, 112)
+position = Vector2(128, 124)
 spell = 2
 
 [connection signal="body_entered" from="Exits/ExitUpArea" to="." method="_on_exit_up_area_body_entered"]
