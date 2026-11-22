@@ -5,6 +5,7 @@
 [ext_resource type="TileSet" uid="uid://cqpxtj0a2etkf" path="res://resources/dungeon_tile_set.tres" id="3_j4gkc"]
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="4_cynjr"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_xm6yc"]
+[ext_resource type="FontFile" uid="uid://c32iuskff7ulq" path="res://assets/fonts/kenney_mini_square.ttf" id="6_2g4o1"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="9_vka2b"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="10_lmc3f"]
 [ext_resource type="Shader" uid="uid://qork5vdhnrpy" path="res://assets/shaders/recolor.gdshader" id="11_11tqw"]
@@ -154,6 +155,23 @@ position = Vector2(248, 80)
 
 [node name="Torch" parent="Lights" unique_id=1134264119 instance=ExtResource("5_xm6yc")]
 position = Vector2(88, 56)
+
+[node name="Text" type="RichTextLabel" parent="Lights/Torch" unique_id=1799889759]
+unique_name_in_owner = true
+use_parent_material = true
+offset_left = -4.0
+offset_top = 56.0
+offset_right = 115.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.21, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/normal_font = ExtResource("6_2g4o1")
+theme_override_font_sizes/normal_font_size = 8
+text = "toll stunned enemies"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 
 [node name="Torch2" parent="Lights" unique_id=1895984912 instance=ExtResource("5_xm6yc")]
 position = Vector2(48, 24)

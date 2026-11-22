@@ -59,6 +59,7 @@ shader_parameter/tint = Color(1, 1, 1, 0.35)
 
 [node name="RoomRotationPuzzle" type="Node" unique_id=1049756891]
 script = ExtResource("1_f51bq")
+exit_up_path = "uid://bf0d0ipv7g18k"
 exit_down_path = "uid://bhnicb5utpgs7"
 exit_right_path = "uid://ltmku1trlmep"
 
@@ -212,14 +213,14 @@ position = Vector2(64, -56)
 tile_map_data = PackedByteArray("AAAIAAgAAQAAAAMAAFAJAAgAAQABAAIAAAAJAAcAAQAAAAMAAAAJAAYAAQAAAAMAAAA=")
 tile_set = ExtResource("6_s01g1")
 
-[node name="Icon" type="Sprite2D" parent="Items/RotatingPlatformSwitchRight" unique_id=876371932]
-position = Vector2(192, 64)
-texture = SubResource("AtlasTexture_f51bq")
-
 [node name="RotatingPlatformAngledRight" parent="Items/RotatingPlatformSwitchRight" unique_id=906429630 node_paths=PackedStringArray("switch") instance=ExtResource("7_11n8q")]
 position = Vector2(176, 80)
 switch = NodePath("../Switch")
 save_id = "PlatformRight"
+
+[node name="Icon" type="Sprite2D" parent="Items/RotatingPlatformSwitchRight/RotatingPlatformAngledRight" unique_id=876371932]
+position = Vector2(16, -16)
+texture = SubResource("AtlasTexture_f51bq")
 
 [node name="Switch" parent="Items/RotatingPlatformSwitchRight" unique_id=804133087 node_paths=PackedStringArray("wire") instance=ExtResource("6_f51bq")]
 position = Vector2(216, 40)
@@ -238,7 +239,7 @@ rotation = -3.1415925
 switch = NodePath("../Switch")
 
 [node name="Icon" type="Sprite2D" parent="Items/RotatingPlatformSwitchLeft/RotatingPlatformAngledLeft" unique_id=837966462]
-position = Vector2(-63.999992, 16.000004)
+position = Vector2(-15.999985, 16)
 rotation = 3.1415925
 texture = SubResource("AtlasTexture_f51bq")
 
