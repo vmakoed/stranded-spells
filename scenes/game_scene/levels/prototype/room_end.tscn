@@ -194,13 +194,32 @@ facing = 1
 
 [node name="Torch13" parent="Lights" unique_id=994516951 instance=ExtResource("5_8repc")]
 position = Vector2(104, 80)
-facing = 4
+facing = 1
 
 [node name="Torch14" parent="Lights" unique_id=2071679717 instance=ExtResource("5_8repc")]
 position = Vector2(156, 80)
-facing = 4
+facing = 1
 
 [node name="Items" type="Node2D" parent="." unique_id=1616782477]
+
+[node name="Text" type="RichTextLabel" parent="." unique_id=158522859]
+unique_name_in_owner = true
+use_parent_material = true
+offset_left = 72.0
+offset_top = 72.0
+offset_right = 191.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.21, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/normal_font = ExtResource("11_scnac")
+theme_override_font_sizes/normal_font_size = 8
+text = "you have reached the end.
+Thank you for playing!"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
 
 [node name="DetectionAreas" type="Node2D" parent="." unique_id=1135695816]
 position = Vector2(128, 80)
@@ -266,25 +285,6 @@ unique_name_in_owner = true
 material = SubResource("ShaderMaterial_pghxy")
 position = Vector2(-15, 0)
 texture = ExtResource("13_oucgq")
-
-[node name="Text" type="RichTextLabel" parent="." unique_id=158522859]
-unique_name_in_owner = true
-use_parent_material = true
-offset_left = 72.0
-offset_top = 72.0
-offset_right = 191.0
-offset_bottom = 92.0
-mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.21, 1)
-theme_override_constants/outline_size = 1
-theme_override_fonts/normal_font = ExtResource("11_scnac")
-theme_override_font_sizes/normal_font_size = 8
-text = "you have reached the end.
-Thank you for playing!"
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
-horizontal_alignment = 1
 
 [connection signal="body_entered" from="Exits/ExitUpArea" to="." method="_on_exit_up_area_body_entered"]
 [connection signal="body_entered" from="Exits/ExitDownArea" to="." method="_on_exit_down_area_body_entered"]
