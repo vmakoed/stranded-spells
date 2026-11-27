@@ -92,8 +92,8 @@ const SPELL_CHARGES: Dictionary[Spell, int] = {
 const SLOT_COUNT = 2
 const HOLD_ACTIONS: Array[StringName] = [&"cast_hold", &"cast_hold_secondary"]
 const FIRE_ACTIONS: Array[StringName] = [&"basic_attack", &"cast_secondary"]
-const HOLD_LABELS: Array[String] = ["LT", "LB"]
-const FIRE_LABELS: Array[String] = ["RT", "RB"]
+const HOLD_LABELS: Array[String] = ["LB", "RB"]
+const FIRE_LABELS: Array[String] = ["LT", "RT"]
 
 
 static var known_spells: Array[Spell] = []

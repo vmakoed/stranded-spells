@@ -67,7 +67,6 @@ func _ready() -> void:
 	GameUIBridge.spell_unequipped.connect(_on_spell_unequipped)
 	GameUIBridge.spell_casted.connect(_on_spell_casted)
 	GameUIBridge.spell_sequence_changed.connect(_on_spell_sequence_changed)
-	GameUIBridge.cast_mode_changed.connect(_on_cast_mode_changed)
 	for bell in get_tree().get_nodes_in_group("bells"):
 		bell.rung.connect(_on_bell_rung.bind(bell))
 
@@ -399,10 +398,6 @@ func _on_heal_arrived() -> void:
 
 func _on_spell_sequence_changed(sequence: Array[StringName]) -> void:
 	magic_circle.set_sequence(sequence)
-
-
-func _on_cast_mode_changed(active: bool, _slot: int) -> void:
-	magic_circle.visible = active
 
 
 func _on_enemy_detection_area_body_entered(body: Node2D) -> void:

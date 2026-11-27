@@ -25,8 +25,10 @@
 [ext_resource type="PackedScene" path="res://scenes/equipped_spell_panel.tscn" id="23_equip"]
 [ext_resource type="Texture2D" path="res://resources/prompt_lb.tres" id="24_lb"]
 [ext_resource type="Texture2D" path="res://resources/prompt_rb.tres" id="25_rb"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k6yn7"]
+[ext_resource type="FontFile" uid="uid://c32iuskff7ulq" path="res://assets/fonts/kenney_mini_square.ttf" id="26_20j2n"]
+[ext_resource type="Texture2D" uid="uid://dowu5wjf0nfxk" path="res://resources/prompt_lt.tres" id="28_uxa2e"]
+[ext_resource type="Texture2D" uid="uid://dmo4jn6pqog3w" path="res://resources/prompt_rt.tres" id="30_is1bs"]
+[ext_resource type="PackedScene" path="res://scenes/spell_circle.tscn" id="31_spellcircle"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rkfhe"]
 atlas = ExtResource("13_i7m4m")
@@ -43,6 +45,25 @@ region = Rect2(640, 256, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ulq3g"]
 atlas = ExtResource("13_i7m4m")
 region = Rect2(448, 640, 64, 64)
+
+[sub_resource type="LabelSettings" id="LabelSettings_is1bs"]
+font = ExtResource("26_20j2n")
+font_size = 32
+outline_size = 1
+outline_color = Color(0.12, 0.18, 0.21, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tdibn"]
+font = ExtResource("26_20j2n")
+font_size = 32
+outline_size = 1
+outline_color = Color(0.12, 0.18, 0.21, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pbvv0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lsqul"]
+bg_color = Color(0.5, 0.72, 0.78, 0.45)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k6yn7"]
 
 [node name="GameUI" type="Control" unique_id=672765824]
 layout_mode = 3
@@ -112,30 +133,13 @@ offset_top = -2.0
 offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
-
-[node name="PlayerHealthPanel" type="PanelContainer" parent="MarginContainer" unique_id=2118804925]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxEmpty_k6yn7")
-
-[node name="PlayerStatusRow" type="HBoxContainer" parent="MarginContainer/PlayerHealthPanel" unique_id=1262039217]
-layout_mode = 2
-size_flags_horizontal = 0
-
-[node name="PlayerHealthBar" type="ProgressBar" parent="MarginContainer/PlayerHealthPanel/PlayerStatusRow" unique_id=1356720070]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(300, 50)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-show_percentage = false
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
 
 [node name="EquippedSpells" type="VBoxContainer" parent="MarginContainer" unique_id=1921206400]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
@@ -257,5 +261,157 @@ layout_mode = 2
 visible = false
 layout_mode = 2
 
+[node name="SpellBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=988493820]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 0
+
+[node name="LeftMagicCircle" type="HBoxContainer" parent="MarginContainer/SpellBoxContainer" unique_id=1533994559]
+custom_minimum_size = Vector2(144, 144)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 24
+
+[node name="SpellCircle" parent="MarginContainer/SpellBoxContainer/LeftMagicCircle" unique_id=1307690370 instance=ExtResource("31_spellcircle")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+grow_anchor = Vector2(0, 1)
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/SpellBoxContainer/LeftMagicCircle" unique_id=228550208]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/h_separation = 16
+columns = 2
+
+[node name="PrepareTexture" type="Control" parent="MarginContainer/SpellBoxContainer/LeftMagicCircle/GridContainer" unique_id=1442920649]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+
+[node name="PrepareIcon" type="TextureRect" parent="MarginContainer/SpellBoxContainer/LeftMagicCircle/GridContainer/PrepareTexture" unique_id=196897335]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("24_lb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PrepareLabel" type="Label" parent="MarginContainer/SpellBoxContainer/LeftMagicCircle/GridContainer" unique_id=1644653824]
+unique_name_in_owner = true
+layout_mode = 2
+text = "select"
+label_settings = SubResource("LabelSettings_is1bs")
+
+[node name="CastTexture" type="Control" parent="MarginContainer/SpellBoxContainer/LeftMagicCircle/GridContainer" unique_id=1167811864]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+
+[node name="CastIcon" type="TextureRect" parent="MarginContainer/SpellBoxContainer/LeftMagicCircle/GridContainer/CastTexture" unique_id=2112709044]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("28_uxa2e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CastLabel" type="Label" parent="MarginContainer/SpellBoxContainer/LeftMagicCircle/GridContainer" unique_id=731892138]
+layout_mode = 2
+text = "Cast"
+label_settings = SubResource("LabelSettings_tdibn")
+
+[node name="SpellCooldownBar" type="ProgressBar" parent="MarginContainer/SpellBoxContainer/LeftMagicCircle/GridContainer/CastLabel" unique_id=1899603678]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_pbvv0")
+theme_override_styles/fill = SubResource("StyleBoxFlat_lsqul")
+max_value = 1.0
+show_percentage = false
+
+[node name="PlayerHealthPanel" type="PanelContainer" parent="MarginContainer/SpellBoxContainer" unique_id=2118804925]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_k6yn7")
+
+[node name="PlayerHealthBar" type="ProgressBar" parent="MarginContainer/SpellBoxContainer/PlayerHealthPanel" unique_id=1356720070]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 8
+show_percentage = false
+
+[node name="RightMagicCircle" type="HBoxContainer" parent="MarginContainer/SpellBoxContainer" unique_id=1922782233]
+custom_minimum_size = Vector2(144, 144)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 24
+
+[node name="SpellCircle" parent="MarginContainer/SpellBoxContainer/RightMagicCircle" unique_id=1351563554 instance=ExtResource("31_spellcircle")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+slot = 1
+grow_anchor = Vector2(1, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/SpellBoxContainer/RightMagicCircle" unique_id=2054578548]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="PrepareTexture" type="Control" parent="MarginContainer/SpellBoxContainer/RightMagicCircle/HBoxContainer" unique_id=324312807]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+
+[node name="PrepareIcon" type="TextureRect" parent="MarginContainer/SpellBoxContainer/RightMagicCircle/HBoxContainer/PrepareTexture" unique_id=901545502]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("25_rb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="MarginContainer/SpellBoxContainer/RightMagicCircle/HBoxContainer" unique_id=1630518052]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+
+[node name="CastTexture" type="Control" parent="MarginContainer/SpellBoxContainer/RightMagicCircle/HBoxContainer" unique_id=937768769]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+
+[node name="CastIcon" type="TextureRect" parent="MarginContainer/SpellBoxContainer/RightMagicCircle/HBoxContainer/CastTexture" unique_id=1651360484]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("30_is1bs")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="MagicCirclePrompts" parent="." unique_id=2103803853 instance=ExtResource("21_mcprm")]
+process_mode = 4
+visible = false
 layout_mode = 1
