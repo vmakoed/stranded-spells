@@ -16,6 +16,7 @@ const GLYPHS: Dictionary[String, Texture2D] = {
 	"FACE_LEFT": preload("res://resources/prompt_face_left.tres"),
 	"FACE_TOP": preload("res://resources/prompt_face_top.tres"),
 }
+const FACE_EMPTY := preload("res://resources/prompt_face_empty.tres")
 
 
 const ACTION_GLYPHS: Dictionary[StringName, String] = {
@@ -31,10 +32,9 @@ const ACTION_GLYPHS: Dictionary[StringName, String] = {
 		spell = value
 		if is_node_ready(): _refresh()
 @export_multiline var prepare_text := "Hold {HOLD}"
-@export_multiline var draw_text := "{GLYPHS}: draw glyph"
 @export_multiline var release_text := "Release {HOLD}"
-@export_multiline var equipped_text := "{RS}: aim {FIRE}: cast"
-@export_multiline var slots_text := "Up to 2 spells can be equipped"
+@export_multiline var equipped_text := "{FIRE}: cast\nSpell stays equipped after cast"
+@export var step_time := 0.5
 
 
 var _casting := false
@@ -42,14 +42,22 @@ var _active_slot := 0
 var _spell_slot := -1
 var _sequence_complete := false
 var _shown_text := ""
+var _drawing := false
+var _step := 0
 var _token_regex := RegEx.create_from_string("\\{(\\w+)\\}")
 
 
 @onready var label: RichTextLabel = %Text
+@onready var prompt: HBoxContainer = %Prompt
+@onready var face_buttons: TextureRect = %FaceButtons
+@onready var step_timer: Timer = %StepTimer
 
 
 func _ready() -> void:
 	label.minimum_size_changed.connect(_center_label)
+	prompt.minimum_size_changed.connect(_center_prompt)
+	step_timer.timeout.connect(_on_step_timer_timeout)
+	_center_prompt()
 	if Engine.is_editor_hint():
 		_refresh()
 		return
@@ -95,16 +103,15 @@ func _on_spell_reset() -> void:
 
 func _refresh() -> void:
 	visible = Engine.is_editor_hint() or CastInputPanel.is_known(spell)
+	_set_drawing(not Engine.is_editor_hint() and (_prior_spells() >= 2 or (_casting and not _sequence_complete)))
+	if _drawing: return
 	var text: String
 	if _casting:
-		text = release_text if _sequence_complete else draw_text
-		text = text.replace("{HOLD}", "{%s}" % CastInputPanel.HOLD_LABELS[_active_slot])
+		text = release_text.replace("{HOLD}", "{%s}" % CastInputPanel.HOLD_LABELS[_active_slot])
 	elif _spell_slot >= 0:
 		text = equipped_text.replace("{FIRE}", "{%s}" % CastInputPanel.FIRE_LABELS[_spell_slot])
 	else:
 		text = prepare_text.replace("{HOLD}", _prepare_holds())
-		if _prior_spells() > 0: text += "\n" + slots_text
-	text = text.replace("{GLYPHS}", _glyphs())
 	if text == _shown_text: return
 	_shown_text = text
 	_build(text)
@@ -116,15 +123,28 @@ func _prior_spells() -> int:
 
 
 func _prepare_holds() -> String:
-	if _prior_spells() <= 0: return "{%s}" % CastInputPanel.HOLD_LABELS[0]
-	return "{%s} or {%s}" % CastInputPanel.HOLD_LABELS
+	if _prior_spells() <= 0: return "{%s}: right-hand spell" % CastInputPanel.HOLD_LABELS[0]
+	return "{%s}: left-hand spell" % CastInputPanel.HOLD_LABELS[1]
 
 
-func _glyphs() -> String:
-	var tokens: PackedStringArray = []
-	for action in CastInputPanel.SPELL_SEQUENCES.get(spell, []):
-		tokens.append("{%s}" % ACTION_GLYPHS[action])
-	return " ".join(tokens)
+func _set_drawing(drawing: bool) -> void:
+	if drawing == _drawing: return
+	_drawing = drawing
+	label.visible = not drawing
+	prompt.visible = drawing
+	if drawing:
+		_step = 0
+		face_buttons.texture = FACE_EMPTY
+		step_timer.start(step_time)
+	else:
+		step_timer.stop()
+
+
+func _on_step_timer_timeout() -> void:
+	var sequence: Array = CastInputPanel.SPELL_SEQUENCES.get(spell, [])
+	_step = (_step + 1) % (sequence.size() + 1)
+	if _step == 0: face_buttons.texture = FACE_EMPTY
+	else: face_buttons.texture = GLYPHS[ACTION_GLYPHS[sequence[_step - 1]]]
 
 
 func _build(template: String) -> void:
@@ -146,3 +166,8 @@ func _build(template: String) -> void:
 func _center_label() -> void:
 	label.reset_size()
 	label.position = (-label.size / 2.0).round()
+
+
+func _center_prompt() -> void:
+	prompt.reset_size()
+	prompt.position = (-prompt.size * prompt.scale / 2.0).round()

@@ -21,8 +21,8 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_kww55"]
 radius = 4.8310213
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_c4hvp"]
-radius = 4.8857946
+[sub_resource type="CircleShape2D" id="CircleShape2D_xc70a"]
+radius = 6.433944
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_shield"]
 radius = 15.0
@@ -58,8 +58,9 @@ shield_component = NodePath("../ShieldComponent")
 
 [node name="HurtboxCollisionShape" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1086994647]
 unique_name_in_owner = true
-position = Vector2(0.054086685, 3.1886997)
-shape = SubResource("CircleShape2D_c4hvp")
+position = Vector2(0, 1.5)
+rotation = -1.5707964
+shape = SubResource("CircleShape2D_xc70a")
 
 [node name="ShieldHurtbox" parent="." unique_id=685369896 node_paths=PackedStringArray("health_component", "shield_component") instance=ExtResource("9_s7f3b")]
 unique_name_in_owner = true

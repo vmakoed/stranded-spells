@@ -28,7 +28,7 @@
 [ext_resource type="FontFile" uid="uid://c32iuskff7ulq" path="res://assets/fonts/kenney_mini_square.ttf" id="26_20j2n"]
 [ext_resource type="Texture2D" uid="uid://dowu5wjf0nfxk" path="res://resources/prompt_lt.tres" id="28_uxa2e"]
 [ext_resource type="Texture2D" uid="uid://dmo4jn6pqog3w" path="res://resources/prompt_rt.tres" id="30_is1bs"]
-[ext_resource type="PackedScene" path="res://scenes/spell_circle.tscn" id="31_spellcircle"]
+[ext_resource type="PackedScene" uid="uid://b8ddycdvelwn" path="res://scenes/spell_circle.tscn" id="31_spellcircle"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rkfhe"]
 atlas = ExtResource("13_i7m4m")
@@ -276,6 +276,7 @@ theme_override_constants/separation = 24
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
+slot = 1
 grow_anchor = Vector2(0, 1)
 
 [node name="GridContainer" type="GridContainer" parent="MarginContainer/SpellBoxContainer/LeftMagicCircle" unique_id=228550208]
@@ -366,7 +367,6 @@ theme_override_constants/separation = 24
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
-slot = 1
 grow_anchor = Vector2(1, 1)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/SpellBoxContainer/RightMagicCircle" unique_id=2054578548]
