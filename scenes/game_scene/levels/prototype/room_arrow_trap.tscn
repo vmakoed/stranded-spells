@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://dd2g374y7248h" path="res://scripts/door_lock.gd" id="9_i7lqs"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="10_jb8c6"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="11_cvxd7"]
+[ext_resource type="PackedScene" uid="uid://bma7joqsr7g43" path="res://scenes/breakable_box.tscn" id="11_n5m8k"]
 [ext_resource type="Shader" uid="uid://qork5vdhnrpy" path="res://assets/shaders/recolor.gdshader" id="12_hjuv3"]
 [ext_resource type="Texture2D" uid="uid://d17l3xcfuqe4q" path="res://assets/textures/magic-circl-v2.png" id="13_l50hh"]
 [ext_resource type="Texture2D" uid="uid://do3ax0uho35yx" path="res://assets/textures/magic-circle-mini-v1.png" id="14_4lt1b"]
@@ -391,33 +392,17 @@ tile_set = ExtResource("8_ay6b7")
 position = Vector2(40, 24)
 wire = NodePath("../Wire")
 
-[node name="RightPathDoorLock" type="Node2D" parent="Items" unique_id=837410948]
-
-[node name="DoorLock" type="Node2D" parent="Items/RightPathDoorLock" unique_id=388731278 node_paths=PackedStringArray("plates", "doors")]
-position = Vector2(208, 48)
-script = ExtResource("9_i7lqs")
-plates = [NodePath("../PressurePlate")]
-doors = [NodePath("../ChallengeDoor")]
-save_id = "arrow_trap_intro_door"
-
-[node name="ChallengeDoor" parent="Items/RightPathDoorLock" unique_id=512952293 instance=ExtResource("4_apohd")]
-position = Vector2(208, 88)
-closed = true
-
-[node name="Wire" type="TileMapLayer" parent="Items/RightPathDoorLock" unique_id=514022506]
-position = Vector2(-32, -8)
-tile_map_data = PackedByteArray("AAAOAAUAAQAAAAMAAAAOAAQAAQAAAAMAAAAOAAMAAQABAAEAAAA=")
-tile_set = ExtResource("8_ay6b7")
-
-[node name="PressurePlate" parent="Items/RightPathDoorLock" unique_id=1605416110 node_paths=PackedStringArray("wire") instance=ExtResource("7_l602w")]
-position = Vector2(184, 48)
-wire = NodePath("../Wire")
-
 [node name="ChallengeDoorLock" type="Node2D" parent="Items" unique_id=261693142 node_paths=PackedStringArray("plates", "doors")]
 script = ExtResource("9_i7lqs")
 plates = [NodePath("../ArrowTrapLock/PressurePlate")]
 doors = [NodePath("../../Doors/ChallengeDoor")]
 save_id = "ChallengeDoorLock"
+
+[node name="BreakableBox" parent="Items" unique_id=1098040619 instance=ExtResource("11_n5m8k")]
+position = Vector2(200, 80)
+
+[node name="BreakableBox2" parent="Items" unique_id=1398372973 instance=ExtResource("11_n5m8k")]
+position = Vector2(216, 80)
 
 [node name="DetectionAreas" type="Node2D" parent="." unique_id=1135695816]
 visible = false

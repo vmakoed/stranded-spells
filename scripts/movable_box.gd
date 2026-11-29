@@ -53,7 +53,7 @@ func _on_rotate() -> void:
 
 func turn(steps: int) -> void:
 	facing = posmod(facing + steps, 4) as Facing
-	_save()
+	save_state()
 
 
 func _on_move() -> void:
@@ -73,7 +73,7 @@ func _on_move() -> void:
 	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_property(self, "position", position + dir * distance, distance / slide_speed)
 	tween.finished.connect(func() -> void:
-		_save()
+		save_state()
 		_finish_move())
 
 
@@ -127,7 +127,7 @@ func _direction() -> Vector2:
 	return Vector2.RIGHT.rotated(facing * PI / 2.0).round()
 
 
-func _save() -> void:
+func save_state() -> void:
 	GameState.set_flag(self, [position, facing])
 
 

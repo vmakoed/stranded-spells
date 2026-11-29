@@ -8,6 +8,17 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sd08o"]
 size = Vector2(8, 8)
 
+[sub_resource type="Gradient" id="Gradient_light"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_light"]
+gradient = SubResource("Gradient_light")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_flash"]
 light_mode = 1
 
@@ -17,6 +28,13 @@ spell = 4
 icon = ExtResource("2_b1w43")
 save_id = "TreasureChest"
 metadata/_edit_group_ = true
+
+[node name="Light" type="PointLight2D" parent="."]
+unique_name_in_owner = true
+color = Color(0.9999998, 0.895718, 0.65910995, 1)
+energy = 1.2
+range_layer_min = -1
+texture = SubResource("GradientTexture2D_light")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=351315568]
 texture = ExtResource("3_tymi3")

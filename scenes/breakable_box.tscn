@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://nbrfwy0vdhwt" path="res://assets/textures/Dungeon_Tileset.png" id="3_m3nbr"]
 [ext_resource type="PackedScene" uid="uid://dbg2lsv3h78on" path="res://scenes/hurtbox_component.tscn" id="4_hurtbox"]
 [ext_resource type="PackedScene" uid="uid://4ivoueqgilt3" path="res://scenes/game_scene/health_component.tscn" id="5_health"]
-[ext_resource type="PackedScene" path="res://scenes/shield_component.tscn" id="6_shield"]
+[ext_resource type="PackedScene" uid="uid://dqhakbkowsv5c" path="res://scenes/shield_component.tscn" id="6_shield"]
 [ext_resource type="PackedScene" uid="uid://cxu2wwd3la0wq" path="res://scenes/shield_bubble.tscn" id="8_bubble"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
@@ -13,6 +13,9 @@ resource_local_to_scene = true
 shader = ExtResource("3_flash")
 shader_parameter/flash_amount = 0.0
 shader_parameter/greyscale_amount = 0.0
+shader_parameter/stun_amount = 0.0
+shader_parameter/stun_color = Color(0.35, 0.6, 1, 1)
+shader_parameter/stun_strength = 0.6
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_box"]
 atlas = ExtResource("3_m3nbr")
@@ -37,6 +40,7 @@ shape = SubResource("RectangleShape2D_box")
 
 [node name="ShieldBubble" parent="." unique_id=1360963502 node_paths=PackedStringArray("shield") instance=ExtResource("8_bubble")]
 unique_name_in_owner = true
+visible = false
 shield = NodePath("../ShieldComponent")
 
 [node name="HurtboxComponent" parent="." unique_id=1507827127 node_paths=PackedStringArray("health_component", "shield_component") instance=ExtResource("4_hurtbox")]

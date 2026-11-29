@@ -256,6 +256,7 @@ shape = SubResource("CircleShape2D_body")
 
 [node name="ShieldBubble" parent="." unique_id=968358834 node_paths=PackedStringArray("shield") instance=ExtResource("9_bubble")]
 unique_name_in_owner = true
+visible = false
 shield = NodePath("../ShieldComponent")
 
 [node name="HurtboxComponent" parent="." unique_id=1506842863 node_paths=PackedStringArray("health_component", "shield_component", "stun_component") instance=ExtResource("3_yopix")]

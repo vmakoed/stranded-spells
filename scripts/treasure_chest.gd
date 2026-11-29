@@ -7,6 +7,7 @@ signal travel_requested(path: String)
 
 
 const FLASH_TIME = 0.5
+const LIGHT_FADE_TIME = 0.3
 
 
 @export var spell: CastInputPanel.Spell
@@ -17,9 +18,11 @@ const FLASH_TIME = 0.5
 
 var is_open := false
 var _traveling := false
+var _light_tween: Tween
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var flash: ChestFlash = %Flash
+@onready var light: PointLight2D = %Light
 
 
 func _ready() -> void:
@@ -35,6 +38,7 @@ func _on_body_entered(body: Node2D) -> void:
 		_travel(body)
 		return
 	GameState.set_flag(self, true)
+	_fade_light()
 	_set_open()
 	if not spell_room_path:
 		body.learn_spell(spell)
@@ -58,6 +62,13 @@ func _set_open() -> void:
 	is_open = true
 	sprite.texture = open_texture
 	if not spell_room_path: set_deferred("monitoring", false)
+	if not _light_tween: light.enabled = false
+
+
+func _fade_light() -> void:
+	_light_tween = create_tween()
+	_light_tween.tween_property(light, "energy", 0.0, LIGHT_FADE_TIME)
+	_light_tween.tween_callback(func() -> void: light.enabled = false)
 
 
 func _show_icon() -> void:

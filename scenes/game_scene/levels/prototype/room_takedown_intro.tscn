@@ -53,7 +53,7 @@ shader_parameter/tint = Color(1, 1, 1, 0.35)
 
 [node name="RoomTakedownIntro" type="Node" unique_id=1049756891]
 script = ExtResource("1_ttsfg")
-exit_up_path = "uid://byssvthdmgxnm"
+exit_up_path = "uid://bf0d0ipv7g18k"
 exit_left_path = "uid://ltmku1trlmep"
 exit_down_path = "uid://ddsed5lm5s3nx"
 exit_right_path = "uid://bwr0mvd5espvi"

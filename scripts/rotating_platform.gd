@@ -33,10 +33,9 @@ func _rotate() -> void:
 	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_method(_turn_to, rotation, deg_to_rad(_target), duration)
 	var boxes := _carried_boxes()
-	var box_steps := roundi(step_degrees / 90.0)
 	tween.finished.connect(func() -> void:
 		for box in boxes:
-			if is_instance_valid(box): box.turn(box_steps)
+			if is_instance_valid(box): box.save_state()
 		switch.on = false)
 
 

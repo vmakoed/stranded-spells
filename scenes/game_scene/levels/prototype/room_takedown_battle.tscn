@@ -1,17 +1,19 @@
-[gd_scene format=4 uid="uid://bf0d0ipv7g18k"]
+[gd_scene format=4 uid="uid://byssvthdmgxnm"]
 
 [ext_resource type="Script" uid="uid://cho8hqa06olvr" path="res://scenes/game_scene/levels/room_prototype.gd" id="1_366ka"]
 [ext_resource type="TileSet" uid="uid://clwm1phke85pj" path="res://resources/void_tile_set.tres" id="2_u6kre"]
 [ext_resource type="TileSet" uid="uid://cqpxtj0a2etkf" path="res://resources/dungeon_tile_set.tres" id="3_s5kls"]
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="4_tw2ai"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_vb24j"]
-[ext_resource type="PackedScene" uid="uid://lkn7i7jtyyfq" path="res://scenes/breakable_wall.tscn" id="6_4w7qd"]
+[ext_resource type="FontFile" uid="uid://c32iuskff7ulq" path="res://assets/fonts/kenney_mini_square.ttf" id="6_366ka"]
+[ext_resource type="Script" uid="uid://c5c1ethef3q6c" path="res://scripts/enemy_lock.gd" id="7_u6kre"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="9_qlod0"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="10_ih46b"]
 [ext_resource type="Shader" uid="uid://qork5vdhnrpy" path="res://assets/shaders/recolor.gdshader" id="11_16xg1"]
 [ext_resource type="Texture2D" uid="uid://d17l3xcfuqe4q" path="res://assets/textures/magic-circl-v2.png" id="12_wsfvb"]
 [ext_resource type="Texture2D" uid="uid://do3ax0uho35yx" path="res://assets/textures/magic-circle-mini-v1.png" id="13_142cx"]
 [ext_resource type="PackedScene" uid="uid://dskel7swng2a4" path="res://scenes/enemy_skeleton.tscn" id="14_dwm0w"]
+[ext_resource type="PackedScene" uid="uid://tasxb5euwb7l" path="res://scenes/enemy_flying_axe.tscn" id="14_s5kls"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1onhq"]
 size = Vector2(32, 3.2000003)
@@ -73,7 +75,7 @@ rendering_quadrant_size = 1
 
 [node name="BackgroundTileMapLayer" type="TileMapLayer" parent="." unique_id=1494177456]
 position = Vector2(128, 80)
-tile_map_data = PackedByteArray("AAD+/wAAAAAAAAMAAAD+/wEAAAAAAAMAAAD+/wIAAAAAAAEAAAD//wAAAAAIAAEAAAD//wEAAAACAAIAAAD//wIAAAAJAAIAAAAAAAAAAAAGAAIAAAAAAAEAAAADAAIAAAAAAAIAAAAGAAIAAAABAAAAAAAHAAIAAAABAAEAAAAEAAUAAAABAAIAAAAFAAEAAAACAAAAAAAGAAIAAAACAAEAAAACAAQAAAADAAAAAAAIAAAAAAADAAEAAAABAAQAAAAAAP7/AAACAAAAAAAAAP//AAAGAAEAAAABAP7/AAADAAAAAAABAP//AAAHAAEAAAACAP7/AAACAAAAAAACAP//AAAGAAIAAAADAP7/AAADAAAAAAADAP//AAAIAAIAAAD+//7/AAAAAAEAAAD+////AAAAAAIAAAD///7/AAABAAAAAAD/////AAAIAAAAAAAAAAMAAAADAAIAAAAAAAUAAAAIAAEAAAABAAMAAAAFAAMAAAABAAUAAAAFAAIAAAD+/wMAAAAAAAEAAAD+/wUAAAAAAAEAAAD//wMAAAACAAIAAAD//wUAAAAHAAEAAAD+/wYAAAAAAAQAAAABAAYAAAAFAAQAAAD//wYAAAACAAQAAAAAAAYAAAADAAQAAAAEAP7/AAADAAAAAAAEAP//AAAJAAIAAAAEAAAAAAAJAAAAAAAEAAEAAAACAAQAAAD+/wQAAAAAAAEAAAABAAQAAAAFAAIAAAD//wQAAAACAAIAAAAAAAQAAAADAAIAAAAFAP7/AAABAAAAAAAFAP//AAAGAAIAAAAFAAAAAAAGAAAAAAAFAAEAAAABAAQAAAAGAP7/AAACAAAAAAAGAP//AAAHAAIAAAAGAAAAAAAHAAAAAAAGAAEAAAACAAQAAAAHAP7/AAADAAAAAAAHAP//AAAIAAIAAAAHAAAAAAAIAAAAAAAHAAEAAAABAAQAAAAIAP7/AAAEAAAAAAAIAP//AAAHAAAAAAAIAAAAAAAHAAEAAAAIAAEAAAACAAQAAAAJAP7/AAAEAAAAAAAJAP//AAAIAAAAAAAJAAAAAAAIAAEAAAAJAAEAAAADAAQAAAAKAP7/AAAFAAAAAAAKAP//AAAFAAEAAAAKAAAAAAAFAAIAAAAKAAEAAAAFAAQAAAA=")
+tile_map_data = PackedByteArray("AAD8/wAAAAAGAAAAAAD8/wEAAAAGAAEAAAD8/wIAAAAGAAIAAAD9/wAAAAAHAAAAAAD9/wEAAAAHAAEAAAD9/wIAAAAHAAIAAAD+/wAAAAAIAAAAAAD+/wEAAAAIAAEAAAD+/wIAAAAIAAIAAAD//wAAAAAJAAAAAAD//wEAAAAJAAEAAAD//wIAAAAJAAIAAAAAAAAAAAAGAAAAAAAAAAEAAAAGAAEAAAAAAAIAAAAGAAIAAAABAAAAAAAHAAAAAAABAAEAAAAHAAEAAAABAAIAAAAHAAIAAAACAAAAAAAIAAAAAAACAAEAAAAIAAEAAAACAAIAAAAIAAIAAAADAAAAAAAJAAAAAAADAAEAAAAJAAEAAAADAAIAAAAJAAIAAAAAAP3/AAAGAAAAAAAAAP7/AAAJAAcAAAAAAP//AAAGAAIAAAABAP7/AAAEAAAAAAABAP//AAAHAAIAAAACAP7/AAADAAAAAAACAP//AAAIAAIAAAADAP3/AAAAAAEAAAADAP7/AAADAAAAAAADAP//AAAJAAIAAAD8////AAAGAAIAAAD9////AAAHAAIAAAD+//3/AAAAAAEAAAD+////AAAIAAIAAAD///3/AAAJAAAAAAD///7/AAAJAAcAAAD/////AAAJAAIAAAD5/wEAAAAAAAEAAAD5//7/AAAAAAEAAAAAAAMAAAADAAIAAAAAAAUAAAAIAAEAAAABAAMAAAAEAAUAAAABAAUAAAAFAAIAAAACAAMAAAADAAQAAAADAAMAAAAEAAQAAAD8/wMAAAABAAQAAAD9/wMAAAACAAQAAAD+/wMAAAAFAAUAAAD+/wUAAAAAAAEAAAD//wMAAAACAAIAAAD//wUAAAAHAAEAAAD+//z/AAAAAAAAAAD///z/AAADAAAAAAAAAPz/AAABAAAAAAABAPz/AAAFAAAAAAADAPz/AAAAAAAAAAD+/wYAAAAAAAQAAAABAAYAAAAFAAQAAAD//wYAAAACAAQAAAAAAAYAAAADAAQAAAD5////AAAAAAIAAAD5/wAAAAAAAAMAAAD7/wMAAAACAAQAAAAEAAMAAAAEAAQAAAAEAPz/AAADAAAAAAD7//z/AAADAAAAAAD7//3/AAAJAAAAAAD7//7/AAABAAAAAAD7////AAAJAAIAAAD7/wAAAAAJAAAAAAD7/wEAAAAJAAEAAAD7/wIAAAAJAAIAAAAEAP3/AAAGAAAAAAAEAP7/AAADAAAAAAAEAP//AAAGAAIAAAAEAAAAAAAGAAAAAAAEAAEAAAAGAAEAAAAEAAIAAAAGAAIAAAD+/wQAAAAAAAEAAAABAAQAAAAFAAIAAAD//wQAAAACAAIAAAAAAAQAAAADAAIAAAD5//z/AAAAAAAAAAD5//3/AAAAAAIAAAD5/wIAAAAAAAIAAAD5/wMAAAAAAAQAAAD6//z/AAADAAAAAAD6/wMAAAABAAQAAAAFAAMAAAADAAQAAAAFAPz/AAADAAAAAAD6//3/AAAIAAAAAAD6//7/AAACAAAAAAD6////AAAIAAIAAAD6/wAAAAAIAAAAAAD6/wEAAAAIAAEAAAD6/wIAAAAIAAIAAAAFAP3/AAAIAAAAAAAFAP7/AAADAAAAAAAFAP//AAAIAAIAAAAFAAAAAAAIAAAAAAAFAAEAAAAIAAEAAAAFAAIAAAAIAAIAAAAGAPz/AAAFAAAAAAAGAP3/AAAFAAIAAAAGAP7/AAABAAAAAAAGAP//AAAIAAAAAAAGAAEAAAAEAAUAAAAGAAIAAAAFAAEAAAAGAAMAAAAFAAQAAAAGAAAAAAAIAAEAAAD8//z/AAAFAAAAAAD8//3/AAAFAAEAAAD8//7/AAABAAAAAAD9//7/AAADAAAAAAD+//7/AAADAAAAAAABAP3/AAAFAAEAAAAHAP7/AAACAAAAAAAIAP7/AAADAAAAAAAJAP7/AAAEAAAAAAAHAAEAAAAEAAQAAAAIAAEAAAADAAQAAAAJAAEAAAAEAAQAAAAKAP//AAAFAAIAAAAKAAAAAAAFAAMAAAAKAAEAAAAFAAQAAAAKAP7/AAAFAAAAAAAHAP//AAAHAAAAAAAHAAAAAAAHAAEAAAAIAP//AAAIAAAAAAAIAAAAAAAIAAEAAAAJAP//AAAJAAAAAAAJAAAAAAAJAAEAAAA=")
 tile_set = ExtResource("3_s5kls")
 
 [node name="Doors" type="Node2D" parent="." unique_id=2026921580]
@@ -83,12 +85,13 @@ visible = false
 position = Vector2(128, 24)
 
 [node name="DoorDown" parent="Doors" unique_id=96958022 instance=ExtResource("4_tw2ai")]
-visible = false
 position = Vector2(128, 132)
 
 [node name="DoorLeft" parent="Doors" unique_id=959593896 instance=ExtResource("4_tw2ai")]
+visible = false
 position = Vector2(28, 80)
 facing = 1
+closed = true
 
 [node name="DoorRight" parent="Doors" unique_id=90353559 instance=ExtResource("4_tw2ai")]
 position = Vector2(228, 80)
@@ -149,29 +152,81 @@ position = Vector2(248, 80)
 
 [node name="Lights" type="Node2D" parent="." unique_id=1527614214]
 
-[node name="Torch2" parent="Lights" unique_id=1134264119 instance=ExtResource("5_vb24j")]
+[node name="Torch" parent="Lights" unique_id=1134264119 instance=ExtResource("5_vb24j")]
+position = Vector2(88, 56)
+
+[node name="Text" type="RichTextLabel" parent="Lights/Torch" unique_id=1799889759]
+unique_name_in_owner = true
+use_parent_material = true
+offset_left = -4.0
+offset_top = 56.0
+offset_right = 115.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.21, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/normal_font = ExtResource("6_366ka")
+theme_override_font_sizes/normal_font_size = 8
+text = "toll stunned enemies"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Torch2" parent="Lights" unique_id=1895984912 instance=ExtResource("5_vb24j")]
+position = Vector2(48, 24)
+
+[node name="Torch3" parent="Lights" unique_id=2051964530 instance=ExtResource("5_vb24j")]
+position = Vector2(128, 24)
+
+[node name="Torch4" parent="Lights" unique_id=186212970 instance=ExtResource("5_vb24j")]
+position = Vector2(208, 24)
+
+[node name="Torch5" parent="Lights" unique_id=330751375 instance=ExtResource("5_vb24j")]
 position = Vector2(216, 56)
+facing = 3
 
-[node name="Torch5" parent="Lights" unique_id=1840321937 instance=ExtResource("5_vb24j")]
-position = Vector2(152, 104)
-facing = 1
+[node name="Torch6" parent="Lights" unique_id=1781154456 instance=ExtResource("5_vb24j")]
+position = Vector2(216, 104)
+facing = 3
 
-[node name="Torch7" parent="Lights" unique_id=1138971531 instance=ExtResource("5_vb24j")]
+[node name="Torch7" parent="Lights" unique_id=5426948 instance=ExtResource("5_vb24j")]
 position = Vector2(168, 56)
 
-[node name="Torch8" parent="Lights" unique_id=280042605 instance=ExtResource("5_vb24j")]
-position = Vector2(120, 56)
-
-[node name="Torch10" parent="Lights" unique_id=1229977272 instance=ExtResource("5_vb24j")]
-position = Vector2(120, 120)
+[node name="Torch8" parent="Lights" unique_id=1314829248 instance=ExtResource("5_vb24j")]
+position = Vector2(40, 104)
 facing = 2
+
+[node name="Torch9" parent="Lights" unique_id=898369597 instance=ExtResource("5_vb24j")]
+position = Vector2(56, 136)
+facing = 1
+
+[node name="Torch10" parent="Lights" unique_id=57853210 instance=ExtResource("5_vb24j")]
+position = Vector2(104, 136)
+facing = 1
+
+[node name="Torch11" parent="Lights" unique_id=509137604 instance=ExtResource("5_vb24j")]
+position = Vector2(152, 136)
+facing = 1
+
+[node name="Torch12" parent="Lights" unique_id=14297942 instance=ExtResource("5_vb24j")]
+position = Vector2(200, 136)
+facing = 1
+
+[node name="Torch13" parent="Lights" unique_id=994516951 instance=ExtResource("5_vb24j")]
+position = Vector2(104, 80)
+facing = 4
+
+[node name="Torch14" parent="Lights" unique_id=2071679717 instance=ExtResource("5_vb24j")]
+position = Vector2(156, 80)
+facing = 4
 
 [node name="Items" type="Node2D" parent="." unique_id=1616782477]
 
-[node name="BreakableWall" parent="Items" unique_id=2074167721 instance=ExtResource("6_4w7qd")]
-position = Vector2(128, 152)
-axis = 1
-save_id = "BreakableWall"
+[node name="EnemyLock" type="Node2D" parent="Items" unique_id=769847877 node_paths=PackedStringArray("enemies", "door")]
+script = ExtResource("7_u6kre")
+enemies = [NodePath("../../EnemySkeleton"), NodePath("../../EnemySkeleton3")]
+door = NodePath("../../Doors/DoorDown")
+save_id = "EnemyLock"
 
 [node name="DetectionAreas" type="Node2D" parent="." unique_id=1135695816]
 position = Vector2(128, 80)
@@ -239,9 +294,18 @@ position = Vector2(-15, 0)
 texture = ExtResource("13_142cx")
 
 [node name="EnemySkeleton" parent="." unique_id=297279986 node_paths=PackedStringArray("player") instance=ExtResource("14_dwm0w")]
-position = Vector2(128, 124)
+position = Vector2(47, 40)
 player = NodePath("../PlayerCharacter")
 shielded = false
+
+[node name="EnemySkeleton3" parent="." unique_id=174758201 node_paths=PackedStringArray("player") instance=ExtResource("14_dwm0w")]
+position = Vector2(209, 41)
+player = NodePath("../PlayerCharacter")
+shielded = false
+
+[node name="EnemyFlyingAxe" parent="." unique_id=1011644637 node_paths=PackedStringArray("player") instance=ExtResource("14_s5kls")]
+position = Vector2(128, 40)
+player = NodePath("../PlayerCharacter")
 
 [connection signal="body_entered" from="Exits/ExitUpArea" to="." method="_on_exit_up_area_body_entered"]
 [connection signal="body_entered" from="Exits/ExitDownArea" to="." method="_on_exit_down_area_body_entered"]

@@ -264,10 +264,6 @@ position = Vector2(88, 56)
 [node name="Torch14" parent="Lights" unique_id=2071679717 instance=ExtResource("4_oiaoe")]
 position = Vector2(168, 56)
 
-[node name="Torch16" parent="Lights" unique_id=148155690 instance=ExtResource("4_oiaoe")]
-position = Vector2(200, 120)
-facing = 1
-
 [node name="Items" type="Node2D" parent="." unique_id=1616782477]
 
 [node name="TreasureChest" parent="Items" unique_id=7503043 instance=ExtResource("5_8ch81")]

@@ -114,6 +114,7 @@ wait_time = 0.5
 one_shot = true
 
 [node name="HitboxComponent" parent="." unique_id=1210285805 instance=ExtResource("6_rgjo0")]
+monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=1046270025]
 shape = SubResource("CircleShape2D_hitbox")

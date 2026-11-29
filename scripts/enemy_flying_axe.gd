@@ -26,6 +26,7 @@ func _set_state(new_value: State) -> void:
 	if _state == State.STUNNED and new_value != State.STUNNED:
 		%ShieldComponent.disable()
 	super(new_value)
+	$HitboxComponent.set_deferred("monitoring", new_value == State.ATTACKING)
 	if new_value == State.STUNNED:
 		%ShieldComponent.activate()
 
