@@ -271,10 +271,9 @@ rotation = -3.1415927
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("11_sta4a")
 
-[node name="MovableBox" parent="Items" unique_id=652814958 node_paths=PackedStringArray("move_switch", "rotate_switch") instance=ExtResource("14_mvbox")]
+[node name="MovableBox" parent="Items" unique_id=652814958 node_paths=PackedStringArray("move_switch") instance=ExtResource("14_mvbox")]
 position = Vector2(168, 88)
 move_switch = NodePath("../MovableBoxMovementSwitch")
-rotate_switch = NodePath("")
 facing = 2
 
 [node name="Bell" parent="Items/MovableBox" unique_id=602410571 instance=ExtResource("6_atlk1")]

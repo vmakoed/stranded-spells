@@ -84,16 +84,16 @@ tile_set = ExtResource("3_2l1qd")
 [node name="Text" type="RichTextLabel" parent="." unique_id=1996969706]
 unique_name_in_owner = true
 use_parent_material = true
-offset_left = 68.0
+offset_left = 92.0
 offset_top = 100.0
-offset_right = 187.0
-offset_bottom = 116.0
+offset_right = 164.0
+offset_bottom = 110.0
 mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.21, 1)
 theme_override_constants/outline_size = 1
 theme_override_fonts/normal_font = ExtResource("4_mx7y8")
 theme_override_font_sizes/normal_font_size = 8
-text = "PARRY DEALS BIG STUN DAMAGE"
+text = "PARRY STUNS FAST"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
@@ -317,7 +317,7 @@ position = Vector2(128, 80)
 [node name="EnemyLock" type="Node2D" parent="PhantomLock" unique_id=986393422 node_paths=PackedStringArray("enemies", "door")]
 position = Vector2(-128, -80)
 script = ExtResource("16_2l1qd")
-enemies = [NodePath(""), NodePath(""), NodePath("../EnemyPhantom")]
+enemies = [null, null, NodePath("../EnemyPhantom")]
 door = NodePath("../../Doors/ChallengeDoor")
 save_id = "EnemyLock"
 
