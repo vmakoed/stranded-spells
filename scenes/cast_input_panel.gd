@@ -10,7 +10,8 @@ enum Spell {
 	HEAL, 
 	MAGIC_MISSILE,
 	MISTY_STEP,
-	TAKEDOWN
+	TAKEDOWN,
+	REVEAL
 }
 enum SpellDirection { UP, DOWN, LEFT, RIGHT }
 
@@ -74,6 +75,12 @@ const SPELL_SEQUENCES: Dictionary[Spell, Array] = {
 		SPELL_ACTIONS[SpellDirection.UP],
 		SPELL_ACTIONS[SpellDirection.DOWN],
 		SPELL_ACTIONS[SpellDirection.RIGHT],
+	],
+	Spell.REVEAL: [
+		[
+			SPELL_ACTIONS[SpellDirection.RIGHT],
+			SPELL_ACTIONS[SpellDirection.LEFT]
+		]
 	]
 }
 

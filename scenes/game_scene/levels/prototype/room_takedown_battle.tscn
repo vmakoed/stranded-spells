@@ -158,16 +158,16 @@ position = Vector2(88, 56)
 [node name="Text" type="RichTextLabel" parent="Lights/Torch" unique_id=1799889759]
 unique_name_in_owner = true
 use_parent_material = true
-offset_left = -4.0
+offset_left = -24.0
 offset_top = 56.0
-offset_right = 115.0
+offset_right = 111.0
 offset_bottom = 72.0
 mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.21, 1)
 theme_override_constants/outline_size = 1
 theme_override_fonts/normal_font = ExtResource("6_366ka")
 theme_override_font_sizes/normal_font_size = 8
-text = "toll stunned enemies"
+text = "STUNNED = VULNERABLE TO SOUND"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0

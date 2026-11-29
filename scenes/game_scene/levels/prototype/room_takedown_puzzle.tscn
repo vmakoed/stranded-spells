@@ -230,6 +230,16 @@ tile_set = ExtResource("6_vuwpf")
 position = Vector2(24, 80)
 save_id = "BreakableWallLeft"
 
+[node name="BreakableWallBottomLeft" parent="Items" unique_id=484508134 instance=ExtResource("7_k2iab")]
+position = Vector2(208, 104)
+axis = 1
+save_id = "BreakableWallBottomLeft"
+
+[node name="BreakableWallBottomRight" parent="Items" unique_id=1150181792 instance=ExtResource("7_k2iab")]
+position = Vector2(176, 104)
+axis = 1
+save_id = "BreakableWallBottomRight"
+
 [node name="RotatingPlatformAngledRight" parent="Items" unique_id=906429630 node_paths=PackedStringArray("switch") instance=ExtResource("10_sta4a")]
 position = Vector2(144, 80)
 rotation = -1.5707964
