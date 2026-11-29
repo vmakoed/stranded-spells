@@ -68,6 +68,14 @@ func ignite() -> void:
 		_launch_spark(target)
 
 
+func light_now() -> void:
+	if lit: return
+	lit = true
+	ignited.emit()
+	for target in _spread_targets():
+		target.light_now()
+
+
 func _spread_targets() -> Array[Torch]:
 	var targets: Array[Torch] = []
 	if facing != Facing.FLOOR or spread_radius <= 0.0: return targets

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://ctmfubw0w61ox" path="res://scenes/wire.tscn" id="6_utgf6"]
 [ext_resource type="PackedScene" path="res://scenes/pressure_plate.tscn" id="7_ro41u"]
 [ext_resource type="PackedScene" uid="uid://dhlp7djjxd6av" path="res://scenes/door_lock.tscn" id="8_d3q3d"]
+[ext_resource type="Script" uid="uid://bi8vn44h2l5fq" path="res://scripts/torch_lock.gd" id="9_d3q3d"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="9_luaxp"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="10_fu2y5"]
 [ext_resource type="Shader" uid="uid://qork5vdhnrpy" path="res://assets/shaders/recolor.gdshader" id="11_oy7p1"]
@@ -154,6 +155,11 @@ position = Vector2(248, 80)
 position = Vector2(88, 8)
 lit = false
 
+[node name="Torch7" parent="Lights" unique_id=483525225 instance=ExtResource("5_njw1q")]
+position = Vector2(136, 72)
+facing = 1
+lit = false
+
 [node name="Torch2" parent="Lights" unique_id=1327263391 instance=ExtResource("5_njw1q")]
 position = Vector2(40, 8)
 lit = false
@@ -211,6 +217,13 @@ plates = [null, NodePath("../PressurePlate")]
 doors = [null, NodePath("../../../Doors/DoorRight")]
 save_id = "DoorLock"
 fill_duration = 3.0
+
+[node name="TorchLock" type="Node2D" parent="Items/SpikesTrap" unique_id=1621091582 node_paths=PackedStringArray("plates", "torches")]
+script = ExtResource("9_d3q3d")
+plates = [NodePath("../PressurePlate")]
+torches = [NodePath("../../../Lights/Torch2"), NodePath("../../../Lights/Torch"), NodePath("../../../Lights/Torch3"), NodePath("../../../Lights/Torch4"), NodePath("../../../Lights/Torch5"), NodePath("../../../Lights/Torch7")]
+save_id = "TorchLock"
+metadata/_custom_type_script = "uid://bi8vn44h2l5fq"
 
 [node name="DetectionAreas" type="Node2D" parent="." unique_id=1135695816]
 visible = false

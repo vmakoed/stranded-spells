@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="10_vbg57"]
 [ext_resource type="Script" uid="uid://dd2g374y7248h" path="res://scripts/door_lock.gd" id="11_8a3df"]
 [ext_resource type="Shader" uid="uid://qork5vdhnrpy" path="res://assets/shaders/recolor.gdshader" id="11_8mtbx"]
+[ext_resource type="Script" uid="uid://bi8vn44h2l5fq" path="res://scripts/torch_lock.gd" id="12_8atps"]
 [ext_resource type="Texture2D" uid="uid://d17l3xcfuqe4q" path="res://assets/textures/magic-circl-v2.png" id="12_c1yn1"]
 [ext_resource type="Texture2D" uid="uid://do3ax0uho35yx" path="res://assets/textures/magic-circle-mini-v1.png" id="13_j7fib"]
 
@@ -227,6 +228,12 @@ plates = [NodePath("../PressurePlate")]
 doors = [NodePath("../../Doors/DoorDown")]
 save_id = "DoorLock"
 metadata/_custom_type_script = "uid://dd2g374y7248h"
+
+[node name="TorchLock" type="Node2D" parent="Items" unique_id=548929460 node_paths=PackedStringArray("plates", "torches")]
+script = ExtResource("12_8atps")
+plates = [NodePath("../PressurePlate")]
+torches = [NodePath("../../Lights/Torch14"), NodePath("../../Lights/Torch5"), NodePath("../../Lights/Torch4")]
+save_id = "TorchLock"
 
 [node name="DetectionAreas" type="Node2D" parent="." unique_id=1135695816]
 visible = false
