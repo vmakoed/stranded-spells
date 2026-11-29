@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="TileSet" uid="uid://b2cat6j3oqwsb" path="res://resources/trap_wire_tile_set.tres" id="1_tiles"]
+[ext_resource type="Script" uid="uid://cu24y318hwrpn" path="res://scripts/revealable.gd" id="2_reveal"]
+
+[node name="Wire" type="TileMapLayer"]
+tile_set = ExtResource("1_tiles")
+
+[node name="Revealable" type="Node" parent="."]
+script = ExtResource("2_reveal")

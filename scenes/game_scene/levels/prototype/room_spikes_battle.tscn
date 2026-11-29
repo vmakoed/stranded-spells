@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://nbrfwy0vdhwt" path="res://assets/textures/Dungeon_Tileset.png" id="3_xioy2"]
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="4_5m2ey"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_5q7jo"]
-[ext_resource type="TileSet" uid="uid://b2cat6j3oqwsb" path="res://resources/trap_wire_tile_set.tres" id="6_hh53e"]
+[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" path="res://scenes/pressure_plate.tscn" id="7_o7cmc"]
 [ext_resource type="PackedScene" path="res://scenes/spikes.tscn" id="8_nbhse"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="9_tyct2"]
@@ -340,9 +340,8 @@ facing = 4
 
 [node name="SpikesTrap" type="Node2D" parent="Items" unique_id=397736211]
 
-[node name="Wire" type="TileMapLayer" parent="Items/SpikesTrap" unique_id=247010798]
+[node name="Wire" parent="Items/SpikesTrap" unique_id=247010798 instance=ExtResource("wire_scene")]
 tile_map_data = PackedByteArray("AAAHAAQAAQAAAAMAAFAIAAQAAQAAAAMAAFAJAAQAAQAAAAMAAFAKAAQAAQAAAAMAAFAHAAUAAQAAAAMAAFAIAAUAAQAAAAMAAFAJAAUAAQAAAAMAAFAKAAUAAQAAAAMAAFADAAMAAQAAAAEAAAADAAYAAQAAAAIAAAAEAAMAAQAAAAMAAFAEAAYAAQAAAAMAAFAFAAMAAQAAAAMAAFAFAAQAAQAAAAMAAFAFAAUAAQAAAAMAAFAFAAYAAQAAAAMAAFAGAAQAAQAAAAIAAAAGAAUAAQAAAAEAAAADAAQAAQAAAAMAAAADAAUAAQAAAAMAAAAGAAMAAQABAAEAAAAGAAYAAQABAAIAAAA=")
-tile_set = ExtResource("6_hh53e")
 
 [node name="PressurePlate" parent="Items/SpikesTrap" unique_id=24332738 node_paths=PackedStringArray("spikes", "wire") instance=ExtResource("7_o7cmc")]
 position = Vector2(184, 80)

@@ -4,7 +4,7 @@
 [ext_resource type="TileSet" uid="uid://clwm1phke85pj" path="res://resources/void_tile_set.tres" id="2_r0f4b"]
 [ext_resource type="TileSet" uid="uid://cqpxtj0a2etkf" path="res://resources/dungeon_tile_set.tres" id="3_gok6y"]
 [ext_resource type="PackedScene" uid="uid://bfaay4i0iy7av" path="res://scenes/arrow_trap.tscn" id="4_tle0r"]
-[ext_resource type="TileSet" uid="uid://b2cat6j3oqwsb" path="res://resources/trap_wire_tile_set.tres" id="5_haghf"]
+[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" uid="uid://ci403rwthdvbj" path="res://scenes/switch.tscn" id="6_hejnt"]
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="7_hv7gu"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="8_gbaxn"]
@@ -112,10 +112,9 @@ wire = NodePath("../Wire")
 position = Vector2(-7.9999847, 64)
 shape = SubResource("RectangleShape2D_x5nmt")
 
-[node name="Wire" type="TileMapLayer" parent="Items/ArrowTrapRight" unique_id=1334999419]
+[node name="Wire" parent="Items/ArrowTrapRight" unique_id=1334999419 instance=ExtResource("wire_scene")]
 position = Vector2(-40, -16)
 tile_map_data = PackedByteArray("AAABAAIAAQACAAMAADABAAMAAQACAAMAADABAAQAAQACAAMAADABAAAAAQADAAEAAGABAAEAAQACAAMAADACAAAAAQABAAMAAFADAAAAAQADAAIAAGADAAQAAQACAAMAADADAAMAAQACAAMAADADAAIAAQACAAMAADADAAEAAQACAAMAADABAAgAAQACAAMAADABAAcAAQACAAMAADABAAYAAQACAAMAADABAAUAAQACAAMAADADAAUAAQACAAMAADADAAYAAQACAAMAADADAAcAAQACAAMAADADAAgAAQACAAMAADADAAkAAQACAAIAAGACAAkAAQABAAMAAFABAAkAAQACAAEAAGA=")
-tile_set = ExtResource("5_haghf")
 
 [node name="ArrowTrapLeft" type="Node2D" parent="Items" unique_id=1817673820]
 position = Vector2(24, 112)
@@ -137,10 +136,9 @@ wire = NodePath("../Wire")
 position = Vector2(-8.000023, 96)
 shape = SubResource("RectangleShape2D_nif3y")
 
-[node name="Wire" type="TileMapLayer" parent="Items/ArrowTrapLeft" unique_id=119081645]
+[node name="Wire" parent="Items/ArrowTrapLeft" unique_id=119081645 instance=ExtResource("wire_scene")]
 position = Vector2(-40, -16)
 tile_map_data = PackedByteArray("AAABAAIAAQACAAMAADABAAMAAQACAAMAADABAAQAAQACAAMAADABAAAAAQACAAIAAFABAAEAAQACAAMAADACAAAAAQABAAMAAFADAAAAAQACAAEAAFADAAQAAQACAAMAADADAAMAAQACAAMAADADAAIAAQACAAMAADADAAEAAQACAAMAADABAAcAAQACAAMAADABAAYAAQACAAMAADABAAUAAQACAAMAADADAAUAAQACAAMAADADAAYAAQACAAMAADADAAcAAQACAAMAADABAA0AAQADAAIAAFACAA0AAQABAAMAAFADAA0AAQADAAEAAFADAAgAAQACAAMAADADAAkAAQACAAMAADADAAoAAQACAAMAADADAAsAAQACAAMAADADAAwAAQACAAMAADABAAgAAQACAAMAADABAAkAAQACAAMAADABAAoAAQACAAMAADABAAsAAQACAAMAADABAAwAAQACAAMAADA=")
-tile_set = ExtResource("5_haghf")
 
 [node name="Switch" parent="Items" unique_id=804133087 node_paths=PackedStringArray("doors", "wire") instance=ExtResource("6_hejnt")]
 position = Vector2(208, 40)
@@ -148,10 +146,9 @@ doors = [NodePath("../../Doors/DoorDown")]
 wire = NodePath("Wire")
 save_id = "room_slime_puzzle_switch"
 
-[node name="Wire" type="TileMapLayer" parent="Items/Switch" unique_id=51054166]
+[node name="Wire" parent="Items/Switch" unique_id=51054166 instance=ExtResource("wire_scene")]
 position = Vector2(8, -24)
 tile_map_data = PackedByteArray("AAABAAEAAQABAAEAAAABAAIAAQAAAAMAAAABAAMAAQAAAAMAAAABAAQAAQAAAAMAAAABAAUAAQAAAAMAAAABAAYAAQAAAAMAAAABAAcAAQABAAIAAAAAAAcAAQAAAAMAAFD//wcAAQAAAAMAAFD+/wcAAQAAAAMAAFD9/wcAAQAAAAMAAFD8/wcAAQAAAAMAAFAAAAEAAQAAAAMAAFD7/wcAAQAAAAMAAFA=")
-tile_set = ExtResource("5_haghf")
 
 [node name="SlimeTop" parent="." unique_id=97420422 instance=ExtResource("9_ta0e3")]
 position = Vector2(76, 48)

@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://dd2g374y7248h" path="res://scripts/door_lock.gd" id="6_b4dyo"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="7_1aoww"]
 [ext_resource type="PackedScene" uid="uid://ci403rwthdvbj" path="res://scenes/switch.tscn" id="7_y3egw"]
-[ext_resource type="TileSet" uid="uid://b2cat6j3oqwsb" path="res://resources/trap_wire_tile_set.tres" id="8_6xb5x"]
+[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="Shader" uid="uid://qork5vdhnrpy" path="res://assets/shaders/recolor.gdshader" id="8_ldabs"]
 [ext_resource type="Texture2D" uid="uid://d17l3xcfuqe4q" path="res://assets/textures/magic-circl-v2.png" id="9_o61qd"]
 [ext_resource type="Texture2D" uid="uid://do3ax0uho35yx" path="res://assets/textures/magic-circle-mini-v1.png" id="10_rn3b7"]
@@ -331,10 +331,9 @@ position = Vector2(228, 80)
 position = Vector2(-4, -56)
 wire = NodePath("../TileMapLayer")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="Items/DoorSwitch" unique_id=2021748294]
+[node name="TileMapLayer" parent="Items/DoorSwitch" unique_id=2021748294 instance=ExtResource("wire_scene")]
 position = Vector2(-92, 0)
 tile_map_data = PackedByteArray("AAD//wIAAQAAAAMAAAD//wEAAQAAAAMAAAD/////AQAAAAEAAAAAAP//AQAAAAMAAFABAP//AQAAAAMAAFACAP//AQAAAAMAAFD//wAAAQAAAAMAAAAFAP3/AQAAAAMAAAAFAP7/AQAAAAMAAAADAP//AQAAAAMAAFAEAP//AQAAAAMAAFAFAP//AQABAAIAAAA=")
-tile_set = ExtResource("8_6xb5x")
 
 [node name="PlayerCharacter" parent="." unique_id=745586083 instance=ExtResource("6_6xb5x")]
 unique_name_in_owner = true

@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="4_4njeu"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_ufpwr"]
 [ext_resource type="PackedScene" uid="uid://ci403rwthdvbj" path="res://scenes/switch.tscn" id="6_f51bq"]
-[ext_resource type="TileSet" uid="uid://b2cat6j3oqwsb" path="res://resources/trap_wire_tile_set.tres" id="6_s01g1"]
+[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" uid="uid://duwilyhw3fbe5" path="res://scenes/rotating_platform_angled.tscn" id="7_11n8q"]
 [ext_resource type="Texture2D" uid="uid://dn7dpux0rh5gk" path="res://assets/textures/input_prompts_pixel.png" id="7_vypr1"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="9_qw8nq"]
@@ -209,10 +209,9 @@ facing = 1
 
 [node name="RotatingPlatformSwitchRight" type="Node2D" parent="Items" unique_id=777850456]
 
-[node name="Wire" type="TileMapLayer" parent="Items/RotatingPlatformSwitchRight" unique_id=1565914689]
+[node name="Wire" parent="Items/RotatingPlatformSwitchRight" unique_id=1565914689 instance=ExtResource("wire_scene")]
 position = Vector2(64, -56)
 tile_map_data = PackedByteArray("AAAIAAgAAQAAAAMAAFAJAAgAAQABAAIAAAAJAAcAAQAAAAMAAAAJAAYAAQAAAAMAAAA=")
-tile_set = ExtResource("6_s01g1")
 
 [node name="RotatingPlatformAngledRight" parent="Items/RotatingPlatformSwitchRight" unique_id=906429630 node_paths=PackedStringArray("switch") instance=ExtResource("7_11n8q")]
 position = Vector2(176, 80)
@@ -229,10 +228,9 @@ wire = NodePath("../Wire")
 
 [node name="RotatingPlatformSwitchLeft" type="Node2D" parent="Items" unique_id=1542589800]
 
-[node name="Wire" type="TileMapLayer" parent="Items/RotatingPlatformSwitchLeft" unique_id=463831330]
+[node name="Wire" parent="Items/RotatingPlatformSwitchLeft" unique_id=463831330 instance=ExtResource("wire_scene")]
 position = Vector2(8, -112)
 tile_map_data = PackedByteArray("AAAEAAoAAQAAAAMAAAAEAAkAAQAAAAMAAAAFAAgAAQAAAAMAAFAGAAgAAQAAAAMAAFAHAAgAAQAAAAMAAFAIAAgAAQAAAAMAAFAJAAgAAQABAAEAAAAEAAgAAQAAAAEAAAAJAAkAAQAAAAIAAAA=")
-tile_set = ExtResource("6_s01g1")
 
 [node name="RotatingPlatformAngledLeft" parent="Items/RotatingPlatformSwitchLeft" unique_id=1315050306 node_paths=PackedStringArray("switch") instance=ExtResource("7_11n8q")]
 position = Vector2(80, 80)
@@ -250,10 +248,9 @@ wire = NodePath("../Wire")
 
 [node name="RotatingPlatformSwitchCenter" type="Node2D" parent="Items" unique_id=1831235229]
 
-[node name="Wire" type="TileMapLayer" parent="Items/RotatingPlatformSwitchCenter" unique_id=1966717578]
+[node name="Wire" parent="Items/RotatingPlatformSwitchCenter" unique_id=1966717578 instance=ExtResource("wire_scene")]
 position = Vector2(56, -16)
 tile_map_data = PackedByteArray("AAAEAAgAAQAAAAIAAAAFAAgAAQAAAAMAAFAGAAgAAQAAAAMAAFAEAAcAAQAAAAMAADA=")
-tile_set = ExtResource("6_s01g1")
 
 [node name="RotatingPlatformAngledCenter" parent="Items/RotatingPlatformSwitchCenter" unique_id=195457497 node_paths=PackedStringArray("switch") instance=ExtResource("7_11n8q")]
 position = Vector2(128, 80)

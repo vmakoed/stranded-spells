@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_hn7p6"]
 [ext_resource type="PackedScene" path="res://scenes/pressure_plate.tscn" id="7_2l1qd"]
 [ext_resource type="PackedScene" uid="uid://buy7lttmjn1ys" path="res://scenes/enemy_phantom.tscn" id="7_3in08"]
-[ext_resource type="TileSet" uid="uid://b2cat6j3oqwsb" path="res://resources/trap_wire_tile_set.tres" id="8_fp7gq"]
+[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="9_1y8uf"]
 [ext_resource type="Script" uid="uid://dd2g374y7248h" path="res://scripts/door_lock.gd" id="9_hn7p6"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="10_fjqr7"]
@@ -233,10 +233,9 @@ position = Vector2(208, 40)
 [node name="PressurePlate" parent="Items/RightDoorLock" unique_id=1958227813 node_paths=PackedStringArray("wire") instance=ExtResource("7_2l1qd")]
 wire = NodePath("../Wire")
 
-[node name="Wire" type="TileMapLayer" parent="Items/RightDoorLock" unique_id=470868724]
+[node name="Wire" parent="Items/RightDoorLock" unique_id=470868724 instance=ExtResource("wire_scene")]
 position = Vector2(-248, -56)
 tile_map_data = PackedByteArray("AAAPAAQAAQAAAAMAAAAPAAUAAQAAAAIAAAAQAAUAAQAAAAMAAFAOAAMAAQAAAAMAAFANAAMAAQAAAAMAAFAMAAMAAQAAAAMAAFALAAMAAQAAAAIAAAA=")
-tile_set = ExtResource("8_fp7gq")
 
 [node name="DoorLock" type="Node2D" parent="Items/RightDoorLock" unique_id=1287495460 node_paths=PackedStringArray("plates", "doors")]
 script = ExtResource("9_hn7p6")

@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dblc7hosbys3d"]
 
 [ext_resource type="Script" uid="uid://dq3v68ou4gfpa" path="res://scripts/door_toggle.gd" id="1_0h67k"]
-[ext_resource type="TileSet" uid="uid://b2cat6j3oqwsb" path="res://resources/trap_wire_tile_set.tres" id="2_82gu0"]
+[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" path="res://scenes/pressure_plate.tscn" id="3_7l37h"]
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="4_fv8eo"]
 
@@ -11,21 +11,18 @@ plates = [NodePath("PressurePlateTop"), NodePath("PressurePlateBottom")]
 doors = [NodePath("ChallengeDoor")]
 wires = [NodePath("WireTop"), NodePath("WireBottom")]
 
-[node name="WireTop" type="TileMapLayer" parent="." unique_id=598360650]
+[node name="WireTop" parent="." unique_id=598360650 instance=ExtResource("wire_scene")]
 position = Vector2(0, -8)
 tile_map_data = PackedByteArray("AAAMAAQAAQAAAAMAAAAMAAMAAQABAAEAAAA=")
-tile_set = ExtResource("2_82gu0")
 
-[node name="GroupWire" type="TileMapLayer" parent="." unique_id=931442163]
+[node name="GroupWire" parent="." unique_id=931442163 instance=ExtResource("wire_scene")]
 visible = false
 position = Vector2(0, 8)
 tile_map_data = PackedByteArray("AAALAAMAAQABAAMAAAALAAQAAQABAAMAAAALAAUAAQABAAMAAAAOAAUAAQABAAMAADAOAAQAAQABAAMAADAOAAMAAQABAAMAADALAAEAAQACAAEAAAAMAAEAAQABAAMAAFANAAEAAQABAAMAAFAOAAEAAQADAAEAAAALAAIAAQABAAMAAAAOAAIAAQABAAMAAAALAAcAAQACAAIAAAAMAAcAAQABAAMAAFANAAcAAQABAAMAAFAOAAcAAQADAAIAAAALAAYAAQABAAMAAAAOAAYAAQABAAMAAAA=")
-tile_set = ExtResource("2_82gu0")
 
-[node name="WireBottom" type="TileMapLayer" parent="." unique_id=984080963]
+[node name="WireBottom" parent="." unique_id=984080963 instance=ExtResource("wire_scene")]
 position = Vector2(0, -8)
 tile_map_data = PackedByteArray("AAAMAAYAAQAAAAMAAAAMAAcAAQABAAIAAAA=")
-tile_set = ExtResource("2_82gu0")
 
 [node name="PressurePlateTop" parent="." unique_id=1445335304 instance=ExtResource("3_7l37h")]
 position = Vector2(184, 48)

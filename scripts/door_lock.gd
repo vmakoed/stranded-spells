@@ -53,6 +53,7 @@ func _ready() -> void:
 		var ring := ProgressRing.new()
 		ring.radius = RING_RADIUS
 		add_child(ring)
+		Revealable.attach(ring)
 		ring.global_position = door.global_position
 		ring.value = float(_filled) / _total
 		_rings.append(ring)

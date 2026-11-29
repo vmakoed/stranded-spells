@@ -5,7 +5,7 @@
 [ext_resource type="TileSet" uid="uid://cqpxtj0a2etkf" path="res://resources/dungeon_tile_set.tres" id="3_nif3y"]
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="4_m18av"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_a58b8"]
-[ext_resource type="TileSet" uid="uid://b2cat6j3oqwsb" path="res://resources/trap_wire_tile_set.tres" id="7_g7r1t"]
+[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" uid="uid://djsesvqqbtu6l" path="res://scenes/slime.tscn" id="8_06sxf"]
 [ext_resource type="PackedScene" uid="uid://dhlp7djjxd6av" path="res://scenes/door_lock.tscn" id="8_nif3y"]
 [ext_resource type="PackedScene" uid="uid://ci403rwthdvbj" path="res://scenes/switch.tscn" id="8_p8sfg"]
@@ -226,10 +226,9 @@ facing = 4
 
 [node name="TopDoorLock" type="Node2D" parent="Items" unique_id=1175409839]
 
-[node name="Wire" type="TileMapLayer" parent="Items/TopDoorLock" unique_id=1321118021]
+[node name="Wire" parent="Items/TopDoorLock" unique_id=1321118021 instance=ExtResource("wire_scene")]
 position = Vector2(12, -28)
 tile_map_data = PackedByteArray("AAAFAAgAAQAAAAMAAAAFAAcAAQAAAAEAAAAFAAkAAQABAAIAAAAGAAUAAQAAAAMAAAAGAAcAAQABAAIAAAAGAAYAAQAAAAMAAAA=")
-tile_set = ExtResource("7_g7r1t")
 
 [node name="Switch" parent="Items/TopDoorLock" unique_id=804133087 node_paths=PackedStringArray("wire") instance=ExtResource("8_p8sfg")]
 position = Vector2(104, 120)
@@ -246,10 +245,9 @@ save_id = "slime_puzzle_top_door_switch"
 
 [node name="LeftDoorLock" type="Node2D" parent="Items" unique_id=1887297833]
 
-[node name="Wire" type="TileMapLayer" parent="Items/LeftDoorLock" unique_id=916006344]
+[node name="Wire" parent="Items/LeftDoorLock" unique_id=916006344 instance=ExtResource("wire_scene")]
 position = Vector2(-36, -28)
 tile_map_data = PackedByteArray("AAAFAAgAAQAAAAMAAAAFAAkAAQABAAIAAAAFAAcAAQAAAAEAAAAGAAcAAQAAAAMAAFA=")
-tile_set = ExtResource("7_g7r1t")
 
 [node name="Switch" parent="Items/LeftDoorLock" unique_id=439423805 node_paths=PackedStringArray("wire") instance=ExtResource("8_p8sfg")]
 position = Vector2(56, 120)
@@ -268,10 +266,9 @@ save_id = "slime_puzzle_left_door_switch"
 [node name="RotatingPlatformSwitchRight" type="Node2D" parent="Items" unique_id=1001160294]
 position = Vector2(88, 40)
 
-[node name="Wire" type="TileMapLayer" parent="Items/RotatingPlatformSwitchRight" unique_id=1940067566]
+[node name="Wire" parent="Items/RotatingPlatformSwitchRight" unique_id=1940067566 instance=ExtResource("wire_scene")]
 position = Vector2(56, -72)
 tile_map_data = PackedByteArray("AAAFAAgAAQAAAAMAAAAFAAkAAQABAAIAAAAFAAcAAQAAAAMAAAAFAAYAAQAAAAMAAAAFAAUAAQAAAAMAAAAFAAQAAQAAAAMAAAAFAAMAAQABAAEAAAAEAAMAAQAAAAMAAFADAAMAAQAAAAMAAFACAAMAAQAAAAMAAFABAAMAAQAAAAMAAFAAAAMAAQAAAAMAAFD//wMAAQAAAAMAAFD+/wMAAQAAAAMAAFD9/wMAAQAAAAMAAFD8/wMAAQAAAAEAAAA=")
-tile_set = ExtResource("7_g7r1t")
 
 [node name="Switch" parent="Items/RotatingPlatformSwitchRight" unique_id=533805811 node_paths=PackedStringArray("wire") instance=ExtResource("8_p8sfg")]
 position = Vector2(128, 80)
@@ -299,10 +296,9 @@ deflect_angle = 90
 [node name="RotatingPlatformSwitchLeft" type="Node2D" parent="Items" unique_id=413526706]
 position = Vector2(40, 40)
 
-[node name="Wire" type="TileMapLayer" parent="Items/RotatingPlatformSwitchLeft" unique_id=193176856]
+[node name="Wire" parent="Items/RotatingPlatformSwitchLeft" unique_id=193176856 instance=ExtResource("wire_scene")]
 position = Vector2(56, -72)
 tile_map_data = PackedByteArray("AAAFAAkAAQABAAEAAAAFAAoAAQABAAIAAAAEAAoAAQAAAAMAAFADAAoAAQAAAAMAAFACAAoAAQAAAAMAAFABAAoAAQAAAAMAAFAAAAoAAQAAAAMAAFD//woAAQAAAAMAAFD+/woAAQAAAAMAAFD9/woAAQAAAAMAAFD8/woAAQAAAAMAAFD7/woAAQAAAAIAAAD7/wkAAQAAAAMAAAD7/wgAAQAAAAMAAAD7/wcAAQAAAAMAAAD7/wYAAQAAAAMAAAD7/wUAAQAAAAMAAAD7/wQAAQAAAAEAAAA=")
-tile_set = ExtResource("7_g7r1t")
 
 [node name="Switch" parent="Items/RotatingPlatformSwitchLeft" unique_id=845833119 node_paths=PackedStringArray("wire") instance=ExtResource("8_p8sfg")]
 position = Vector2(128, 80)

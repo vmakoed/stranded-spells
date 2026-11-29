@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="4_oei2l"]
 [ext_resource type="TileSet" uid="uid://dved4vpgrpkcq" path="res://resources/pit_tile_set.tres" id="4_v18l6"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_jspoa"]
-[ext_resource type="TileSet" uid="uid://b2cat6j3oqwsb" path="res://resources/trap_wire_tile_set.tres" id="6_07idp"]
+[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" uid="uid://ci403rwthdvbj" path="res://scenes/switch.tscn" id="7_r1wmb"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="9_8jml3"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="10_f03tw"]
@@ -346,10 +346,9 @@ facing = 4
 position = Vector2(56, 104)
 metadata/_edit_group_ = true
 
-[node name="Wire" type="TileMapLayer" parent="Items/DoorSwitch" unique_id=247010798]
+[node name="Wire" parent="Items/DoorSwitch" unique_id=247010798 instance=ExtResource("wire_scene")]
 position = Vector2(104, -88)
 tile_map_data = PackedByteArray("AAD6/wUAAQAAAAMAAFD7/wUAAQAAAAMAAFD8/wUAAQAAAAMAAFD9/wUAAQAAAAMAAFD+/wEAAQAAAAMAAAD+/wIAAQAAAAMAAAD+/wMAAQAAAAMAAAD+/wQAAQAAAAMAAAD+/wUAAQABAAIAAAA=")
-tile_set = ExtResource("6_07idp")
 
 [node name="Switch" parent="Items/DoorSwitch" unique_id=804133087 node_paths=PackedStringArray("wire") instance=ExtResource("7_r1wmb")]
 wire = NodePath("../Wire")
@@ -358,10 +357,9 @@ wire = NodePath("../Wire")
 position = Vector2(56, 56)
 metadata/_edit_group_ = true
 
-[node name="Wire" type="TileMapLayer" parent="Items/DoorSwitch2" unique_id=743666289]
+[node name="Wire" parent="Items/DoorSwitch2" unique_id=743666289 instance=ExtResource("wire_scene")]
 position = Vector2(104, -88)
 tile_map_data = PackedByteArray("AAD9/wUAAQABAAIAAAD9/wQAAQAAAAMAAAD8/wUAAQAAAAMAAFD7/wUAAQAAAAMAAFD6/wUAAQAAAAMAAFA=")
-tile_set = ExtResource("6_07idp")
 
 [node name="Switch" parent="Items/DoorSwitch2" unique_id=2123080919 node_paths=PackedStringArray("wire") instance=ExtResource("7_r1wmb")]
 wire = NodePath("../Wire")

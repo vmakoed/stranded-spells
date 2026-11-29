@@ -5,7 +5,7 @@
 [ext_resource type="TileSet" uid="uid://cqpxtj0a2etkf" path="res://resources/dungeon_tile_set.tres" id="3_6yntc"]
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="4_fv3aq"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_3qt26"]
-[ext_resource type="TileSet" uid="uid://b2cat6j3oqwsb" path="res://resources/trap_wire_tile_set.tres" id="6_cedd6"]
+[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" path="res://scenes/pressure_plate.tscn" id="7_fjl2i"]
 [ext_resource type="PackedScene" uid="uid://dhlp7djjxd6av" path="res://scenes/door_lock.tscn" id="8_jr5hr"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="9_5lqom"]
@@ -209,10 +209,9 @@ position = Vector2(152, 72)
 
 [node name="LeftDoorLock" type="Node2D" parent="Items" unique_id=397736211]
 
-[node name="Wire" type="TileMapLayer" parent="Items/LeftDoorLock" unique_id=247010798]
+[node name="Wire" parent="Items/LeftDoorLock" unique_id=247010798 instance=ExtResource("wire_scene")]
 position = Vector2(8, -8)
 tile_map_data = PackedByteArray("AAABAAUAAQAAAAMAAFA=")
-tile_set = ExtResource("6_cedd6")
 
 [node name="PressurePlate" parent="Items/LeftDoorLock" unique_id=24332738 node_paths=PackedStringArray("spikes", "wire") instance=ExtResource("7_fjl2i")]
 position = Vector2(48, 80)
@@ -231,10 +230,9 @@ spell_room_path = "uid://dffndtgab6w7i"
 
 [node name="TreasureChestDoorLock" type="Node2D" parent="Items" unique_id=1692069727]
 
-[node name="Wire" type="TileMapLayer" parent="Items/TreasureChestDoorLock" unique_id=276426687]
+[node name="Wire" parent="Items/TreasureChestDoorLock" unique_id=276426687 instance=ExtResource("wire_scene")]
 position = Vector2(176, 16)
 tile_map_data = PackedByteArray("AAACAAUAAQABAAEAAAABAAUAAQAAAAMAAFAAAAUAAQAAAAMAAFD//wUAAQAAAAMAAFD+/wUAAQAAAAIAAAD9/wQAAQAAAAIAAAD+/wQAAQABAAEAAAA=")
-tile_set = ExtResource("6_cedd6")
 
 [node name="TreasureChestDoor" parent="Items/TreasureChestDoorLock" unique_id=435619258 instance=ExtResource("4_fv3aq")]
 position = Vector2(128, 72)
@@ -251,10 +249,9 @@ save_id = "room_shield_spell_treasure_chest"
 
 [node name="ArrowTraps" type="Node2D" parent="Items" unique_id=6784735]
 
-[node name="Wire" type="TileMapLayer" parent="Items/ArrowTraps" unique_id=896024604]
+[node name="Wire" parent="Items/ArrowTraps" unique_id=896024604 instance=ExtResource("wire_scene")]
 position = Vector2(56, -24)
 tile_map_data = PackedByteArray("AAAAAAoAAQADAAIAAAAAAAkAAQABAAMAAAAAAAgAAQABAAMAAAAAAAcAAQABAAMAAAAAAAYAAQABAAMAAAAAAAUAAQABAAMAAAAAAAQAAQABAAMAAAD+/wQAAQABAAMAAAD+/wUAAQABAAMAAAD+/wYAAQABAAMAAAD+/wcAAQABAAMAAAD+/wgAAQABAAMAAAD+/wkAAQABAAMAAAD+/woAAQACAAIAAAD//woAAQACAAMAAFD//wMAAQACAAMAAFAAAAMAAQADAAEAAAD+/wMAAQACAAEAAAA=")
-tile_set = ExtResource("6_cedd6")
 
 [node name="ArrowTrap" parent="Items/ArrowTraps" unique_id=1491370832 node_paths=PackedStringArray("wire") instance=ExtResource("11_6yntc")]
 position = Vector2(40, 132)

@@ -23,7 +23,8 @@ const SPELL_LABELS: Dictionary[Spell, String] = {
 	Spell.HEAL: "Healing Word",
 	Spell.MAGIC_MISSILE: "Magic Missile",
 	Spell.MISTY_STEP: "Misty Step",
-	Spell.TAKEDOWN: "Toll the Dead"
+	Spell.TAKEDOWN: "Toll the Dead",
+	Spell.REVEAL: "Reveal"
 }
 
 
@@ -77,10 +78,8 @@ const SPELL_SEQUENCES: Dictionary[Spell, Array] = {
 		SPELL_ACTIONS[SpellDirection.RIGHT],
 	],
 	Spell.REVEAL: [
-		[
-			SPELL_ACTIONS[SpellDirection.RIGHT],
-			SPELL_ACTIONS[SpellDirection.LEFT]
-		]
+		SPELL_ACTIONS[SpellDirection.RIGHT],
+		SPELL_ACTIONS[SpellDirection.LEFT]
 	]
 }
 

@@ -27,3 +27,14 @@ signal player_alive_changed(alive: bool)
 @warning_ignore("unused_signal")
 signal level_ready
 
+@warning_ignore("unused_signal")
+signal reveal_changed(active: bool)
+
+
+var reveal_active := false
+
+
+func set_reveal(active: bool) -> void:
+	if reveal_active == active: return
+	reveal_active = active
+	reveal_changed.emit(active)

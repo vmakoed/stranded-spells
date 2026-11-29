@@ -56,6 +56,10 @@ var player_spawn_left_marker: Marker2D
 var player_spawn_center_marker: Marker2D
 
 
+func _enter_tree() -> void:
+	GameUIBridge.set_reveal(false)
+
+
 func _ready() -> void:
 	player.destroyed.connect(func():
 		_dismiss_preview_spells()
@@ -299,6 +303,9 @@ func _on_spell_reset() -> void:
 
 
 func _on_spell_casted(slot: int, spell: CastInputPanel.Spell) -> void:
+	if spell == CastInputPanel.Spell.REVEAL:
+		GameUIBridge.set_reveal(true)
+		return
 	if spell == CastInputPanel.Spell.ATTACK_AREA:
 		var burst := _take_preview_spell(slot) as SpellAreaBurst
 		if burst == null:

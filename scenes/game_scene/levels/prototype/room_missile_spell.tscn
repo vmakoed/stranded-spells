@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://nbrfwy0vdhwt" path="res://assets/textures/Dungeon_Tileset.png" id="3_i4vml"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="4_oiaoe"]
 [ext_resource type="PackedScene" uid="uid://w1ib224abvh5" path="res://scenes/treasure_chest.tscn" id="5_8ch81"]
-[ext_resource type="TileSet" uid="uid://b2cat6j3oqwsb" path="res://resources/trap_wire_tile_set.tres" id="6_x6t2k"]
+[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" path="res://scenes/pressure_plate.tscn" id="7_vt5gq"]
 [ext_resource type="Script" uid="uid://dd2g374y7248h" path="res://scripts/door_lock.gd" id="8_4cjdp"]
 [ext_resource type="PackedScene" uid="uid://bma7joqsr7g43" path="res://scenes/breakable_box.tscn" id="9_w7e4s"]
@@ -270,13 +270,11 @@ position = Vector2(168, 56)
 position = Vector2(200, 120)
 spell_room_path = "uid://ckl5e3olc1r6p"
 
-[node name="WireUp" type="TileMapLayer" parent="Items" unique_id=955193991]
+[node name="WireUp" parent="Items" unique_id=955193991 instance=ExtResource("wire_scene")]
 tile_map_data = PackedByteArray("AAAHAAQAAQAAAAMAAFAGAAQAAQAAAAMAAFAFAAQAAQAAAAMAAFAEAAQAAQAAAAMAAFADAAQAAQAAAAIAAAADAAMAAQAAAAMAAAADAAIAAQAAAAEAAAAIAAQAAQAAAAMAAFAJAAQAAQAAAAMAAFAKAAQAAQAAAAMAAFALAAQAAQAAAAMAAFANAAQAAQABAAEAAAANAAUAAQAAAAMAAAAMAAQAAQAAAAMAAFA=")
-tile_set = ExtResource("6_x6t2k")
 
-[node name="WireDown" type="TileMapLayer" parent="Items" unique_id=1620448317]
+[node name="WireDown" parent="Items" unique_id=1620448317 instance=ExtResource("wire_scene")]
 tile_map_data = PackedByteArray("AAADAAUAAQAAAAEAAAADAAcAAQAAAAIAAAADAAYAAQAAAAMAAAAEAAUAAQAAAAMAAFAFAAUAAQAAAAMAAFAGAAUAAQAAAAMAAFAHAAUAAQAAAAMAAFAIAAUAAQAAAAMAAFAJAAUAAQAAAAMAAFAKAAUAAQAAAAMAAFAMAAUAAQABAAEAAAALAAUAAQAAAAMAAFA=")
-tile_set = ExtResource("6_x6t2k")
 
 [node name="PressurePlateUp" parent="Items" unique_id=266124566 node_paths=PackedStringArray("wire") instance=ExtResource("7_vt5gq")]
 position = Vector2(72, 40)

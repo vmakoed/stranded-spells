@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_hoqot"]
 [ext_resource type="PackedScene" uid="uid://bfaay4i0iy7av" path="res://scenes/arrow_trap.tscn" id="6_bdq4f"]
 [ext_resource type="PackedScene" path="res://scenes/pressure_plate.tscn" id="7_l602w"]
-[ext_resource type="TileSet" uid="uid://b2cat6j3oqwsb" path="res://resources/trap_wire_tile_set.tres" id="8_ay6b7"]
+[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="Script" uid="uid://dd2g374y7248h" path="res://scripts/door_lock.gd" id="9_i7lqs"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="10_jb8c6"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="11_cvxd7"]
@@ -371,10 +371,9 @@ wire = NodePath("../Wire")
 position = Vector2(-8, 48)
 shape = SubResource("RectangleShape2D_kexwx")
 
-[node name="Wire" type="TileMapLayer" parent="Items/TriggerableArrowTrap" unique_id=402545017]
+[node name="Wire" parent="Items/TriggerableArrowTrap" unique_id=402545017 instance=ExtResource("wire_scene")]
 position = Vector2(-40, -16)
 tile_map_data = PackedByteArray("AAABAAIAAQABAAMAAAABAAMAAQABAAMAAAABAAQAAQABAAMAAAABAAAAAQACAAEAAAABAAEAAQABAAMAAAACAAAAAQACAAMAAFADAAAAAQADAAEAAAADAAQAAQABAAMAAAADAAMAAQABAAMAAAADAAIAAQABAAMAAAADAAEAAQABAAMAAAADAAUAAQABAAMAAAABAAUAAQABAAMAAAABAAcAAQACAAIAAAACAAcAAQACAAMAAFADAAcAAQADAAIAAAADAAYAAQABAAMAAAABAAYAAQABAAMAAAA=")
-tile_set = ExtResource("8_ay6b7")
 
 [node name="ArrowTrapLock" type="Node2D" parent="Items" unique_id=2127128285 node_paths=PackedStringArray("plates", "traps")]
 position = Vector2(48, 24)
@@ -383,10 +382,9 @@ plates = [NodePath("PressurePlate")]
 traps = [NodePath("../TriggerableArrowTrap/ArrowTrap"), NodePath("../TriggerableArrowTrap/ArrowTrap2")]
 save_id = "ArrowTrapLock"
 
-[node name="Wire" type="TileMapLayer" parent="Items/ArrowTrapLock" unique_id=517742318]
+[node name="Wire" parent="Items/ArrowTrapLock" unique_id=517742318 instance=ExtResource("wire_scene")]
 position = Vector2(-80, -56)
 tile_map_data = PackedByteArray("AAAGAAMAAQAAAAMAAFAHAAMAAQABAAEAAAAHAAQAAQAAAAMAAAAIAAYAAQABAAIAAAAHAAYAAQAAAAIAAAAHAAUAAQAAAAMAAAA=")
-tile_set = ExtResource("8_ay6b7")
 
 [node name="PressurePlate" parent="Items/ArrowTrapLock" unique_id=378155289 node_paths=PackedStringArray("wire") instance=ExtResource("7_l602w")]
 position = Vector2(40, 24)

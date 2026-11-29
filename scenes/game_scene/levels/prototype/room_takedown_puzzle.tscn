@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="4_8t514"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_sta4a"]
 [ext_resource type="PackedScene" uid="uid://b02t5fciie6qc" path="res://scenes/bell.tscn" id="6_atlk1"]
-[ext_resource type="TileSet" uid="uid://b2cat6j3oqwsb" path="res://resources/trap_wire_tile_set.tres" id="6_vuwpf"]
+[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" uid="uid://lkn7i7jtyyfq" path="res://scenes/breakable_wall.tscn" id="7_k2iab"]
 [ext_resource type="PackedScene" uid="uid://ci403rwthdvbj" path="res://scenes/switch.tscn" id="7_qtxoh"]
 [ext_resource type="Texture2D" uid="uid://dn7dpux0rh5gk" path="res://assets/textures/input_prompts_pixel.png" id="9_8t514"]
@@ -216,15 +216,13 @@ facing = 1
 
 [node name="Items" type="Node2D" parent="." unique_id=1616782477]
 
-[node name="Wire" type="TileMapLayer" parent="Items" unique_id=1281636485]
+[node name="Wire" parent="Items" unique_id=1281636485 instance=ExtResource("wire_scene")]
 position = Vector2(64, -56)
 tile_map_data = PackedByteArray("AAAJAAoAAQAAAAMAAAAJAAkAAQAAAAMAAAAJAAgAAQABAAEAAAAIAAgAAQAAAAMAAFAHAAgAAQAAAAMAAFAGAAgAAQAAAAMAAFA=")
-tile_set = ExtResource("6_vuwpf")
 
-[node name="Wire2" type="TileMapLayer" parent="Items" unique_id=668680913]
+[node name="Wire2" parent="Items" unique_id=668680913 instance=ExtResource("wire_scene")]
 position = Vector2(8, -112)
 tile_map_data = PackedByteArray("AAAMAA8AAQAAAAMAAFALAA8AAQAAAAMAAFAKAA8AAQAAAAMAAFAJAA8AAQAAAAMAAFAIAA8AAQAAAAMAAFAHAA8AAQAAAAMAAFAGAA8AAQAAAAMAAFAFAA8AAQAAAAIAAAAFAA0AAQAAAAMAADAFAA4AAQAAAAMAADAOAA8AAQABAAIAAAAOAA4AAQABAAEAAAANAA4AAQAAAAMAAFANAA8AAQAAAAMAAFA=")
-tile_set = ExtResource("6_vuwpf")
 
 [node name="BreakableWallLeft" parent="Items" unique_id=2074167721 instance=ExtResource("7_k2iab")]
 position = Vector2(24, 80)

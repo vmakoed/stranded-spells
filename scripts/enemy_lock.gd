@@ -55,6 +55,7 @@ func _ready() -> void:
 	_ring = ProgressRing.new()
 	_ring.radius = RING_RADIUS
 	add_child(_ring)
+	Revealable.attach(_ring)
 	_ring.global_position = door.global_position
 	_ring.value = 0.0
 
@@ -76,6 +77,7 @@ func _make_key() -> Sprite2D:
 	unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	key.material = unshaded
 	add_child(key)
+	Revealable.attach(key)
 	return key
 
 

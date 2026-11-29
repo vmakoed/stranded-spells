@@ -5,7 +5,7 @@
 [ext_resource type="TileSet" uid="uid://cqpxtj0a2etkf" path="res://resources/dungeon_tile_set.tres" id="3_t3ajf"]
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="4_mayb2"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_1jrip"]
-[ext_resource type="TileSet" uid="uid://b2cat6j3oqwsb" path="res://resources/trap_wire_tile_set.tres" id="6_2muq1"]
+[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" path="res://scenes/pressure_plate.tscn" id="7_81duo"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="9_dbr1x"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="10_a85b7"]
@@ -226,10 +226,9 @@ wire = NodePath("../Wire")
 position = Vector2(-3.0517578e-05, 96)
 shape = SubResource("RectangleShape2D_7jmuv")
 
-[node name="Wire" type="TileMapLayer" parent="Items/ArrowTrap" unique_id=1924104619]
+[node name="Wire" parent="Items/ArrowTrap" unique_id=1924104619 instance=ExtResource("wire_scene")]
 position = Vector2(-44, -16)
 tile_map_data = PackedByteArray("AAACAAAAAQABAAMAAFADAAAAAQACAAEAAFADAAEAAQADAAEAAFABAAAAAQABAAMAAFAAAAAAAQABAAMAAFD//wAAAQABAAMAAFD+/wAAAQABAAMAAFD9/wAAAQABAAMAAFACAAEAAQABAAMAAFABAAEAAQABAAMAAFAAAAEAAQABAAMAAFD//wEAAQABAAMAAFD+/wEAAQABAAMAAFD9/wEAAQABAAMAAFD8/wEAAQABAAMAAFD7/wEAAQABAAMAAFD7/wAAAQABAAMAAFD8/wAAAQABAAMAAFD2/wAAAQACAAIAAFD2/wEAAQADAAIAAFD6/wEAAQABAAMAAFD4/wEAAQABAAMAAFD5/wEAAQABAAMAAFD3/wEAAQABAAMAAFD6/wAAAQABAAMAAFD5/wAAAQABAAMAAFD4/wAAAQABAAMAAFD3/wAAAQABAAMAAFA=")
-tile_set = ExtResource("6_2muq1")
 
 [node name="SpellEquipGate" type="Node" parent="Items" unique_id=1944570941 node_paths=PackedStringArray("player")]
 script = ExtResource("14_eqgate")
@@ -240,10 +239,9 @@ save_id = "SpellEquipGate"
 [node name="TopDoorLock" type="Node2D" parent="Items" unique_id=158883368]
 position = Vector2(48, 24)
 
-[node name="Wire" type="TileMapLayer" parent="Items/TopDoorLock" unique_id=422822479]
+[node name="Wire" parent="Items/TopDoorLock" unique_id=422822479 instance=ExtResource("wire_scene")]
 position = Vector2(0, 24)
 tile_map_data = PackedByteArray("AAAAAP//AQAAAAMAAAAAAP7/AQAAAAEAAAABAP7/AQAAAAMAAFACAP7/AQAAAAMAAFADAP7/AQAAAAMAAFA=")
-tile_set = ExtResource("6_2muq1")
 
 [node name="PressurePlate" parent="Items/TopDoorLock" unique_id=727494178 node_paths=PackedStringArray("wire") instance=ExtResource("7_81duo")]
 position = Vector2(8, 32)

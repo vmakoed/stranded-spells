@@ -5,7 +5,7 @@
 [ext_resource type="TileSet" uid="uid://cqpxtj0a2etkf" path="res://resources/dungeon_tile_set.tres" id="3_rbd0e"]
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="4_kwikc"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_ysshi"]
-[ext_resource type="TileSet" uid="uid://b2cat6j3oqwsb" path="res://resources/trap_wire_tile_set.tres" id="6_3yeg2"]
+[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" uid="uid://bfaay4i0iy7av" path="res://scenes/arrow_trap.tscn" id="6_qsud6"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="9_h1fg7"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="10_85xuq"]
@@ -223,10 +223,9 @@ wire = NodePath("../Wire")
 position = Vector2(0, 50)
 shape = SubResource("RectangleShape2D_poad0")
 
-[node name="Wire" type="TileMapLayer" parent="Items/ArrowTrapTopRight" unique_id=1165595154]
+[node name="Wire" parent="Items/ArrowTrapTopRight" unique_id=1165595154 instance=ExtResource("wire_scene")]
 position = Vector2(39.999992, 144)
 tile_map_data = PackedByteArray("AAACAAAAAQABAAMAAFADAAAAAQACAAEAAFADAAEAAQADAAEAAFABAAAAAQABAAMAAFAAAAAAAQABAAMAAFD//wAAAQABAAMAAFD+/wAAAQABAAMAAFD9/wAAAQABAAMAAFACAAEAAQABAAMAAFABAAEAAQABAAMAAFAAAAEAAQABAAMAAFD//wEAAQABAAMAAFD+/wEAAQABAAMAAFD9/wEAAQABAAMAAFD8/wAAAQACAAIAAFD8/wEAAQADAAIAAFA=")
-tile_set = ExtResource("6_3yeg2")
 
 [node name="ArrowTrapTopLeft" type="Node2D" parent="Items" unique_id=174267056]
 position = Vector2(40, 28)
@@ -241,10 +240,9 @@ wire = NodePath("../Wire")
 position = Vector2(0, 52.000004)
 shape = SubResource("RectangleShape2D_ohcym")
 
-[node name="Wire" type="TileMapLayer" parent="Items/ArrowTrapTopLeft" unique_id=228809380]
+[node name="Wire" parent="Items/ArrowTrapTopLeft" unique_id=228809380 instance=ExtResource("wire_scene")]
 position = Vector2(-43.999996, -16)
 tile_map_data = PackedByteArray("AAACAAAAAQABAAMAAFADAAAAAQACAAEAAFADAAEAAQADAAEAAFABAAAAAQABAAMAAFAAAAAAAQABAAMAAFD//wAAAQABAAMAAFD+/wAAAQABAAMAAFD9/wAAAQABAAMAAFACAAEAAQABAAMAAFABAAEAAQABAAMAAFAAAAEAAQABAAMAAFD//wEAAQABAAMAAFD+/wEAAQABAAMAAFD9/wEAAQABAAMAAFD8/wAAAQACAAIAAFD8/wEAAQADAAIAAFA=")
-tile_set = ExtResource("6_3yeg2")
 
 [node name="ArrowTrapBottomLeft" type="Node2D" parent="Items" unique_id=38553910]
 position = Vector2(28, 120)
@@ -258,10 +256,9 @@ wire = NodePath("../Wire")
 position = Vector2(-3.0517578e-05, 66)
 shape = SubResource("RectangleShape2D_qsud6")
 
-[node name="Wire" type="TileMapLayer" parent="Items/ArrowTrapBottomLeft" unique_id=1829816107]
+[node name="Wire" parent="Items/ArrowTrapBottomLeft" unique_id=1829816107 instance=ExtResource("wire_scene")]
 position = Vector2(-44, -16)
 tile_map_data = PackedByteArray("AAACAAAAAQABAAMAAFADAAAAAQACAAEAAFADAAEAAQADAAEAAFABAAAAAQABAAMAAFAAAAAAAQABAAMAAFD//wAAAQABAAMAAFD+/wAAAQABAAMAAFD9/wAAAQABAAMAAFACAAEAAQABAAMAAFABAAEAAQABAAMAAFAAAAEAAQABAAMAAFD//wEAAQABAAMAAFD+/wEAAQABAAMAAFD9/wEAAQABAAMAAFD6/wAAAQACAAIAAFD6/wEAAQADAAIAAFD8/wEAAQABAAMAAFD7/wEAAQABAAMAAFD7/wAAAQABAAMAAFD8/wAAAQABAAMAAFA=")
-tile_set = ExtResource("6_3yeg2")
 
 [node name="ArrowTrapLeft" type="Node2D" parent="Items" unique_id=866486110]
 position = Vector2(228, 40)
@@ -275,10 +272,9 @@ wire = NodePath("../Wire")
 position = Vector2(-3.8146973e-05, 98)
 shape = SubResource("RectangleShape2D_rfaa3")
 
-[node name="Wire" type="TileMapLayer" parent="Items/ArrowTrapLeft" unique_id=1296002301]
+[node name="Wire" parent="Items/ArrowTrapLeft" unique_id=1296002301 instance=ExtResource("wire_scene")]
 position = Vector2(-44, -16)
 tile_map_data = PackedByteArray("AAACAAAAAQABAAMAAFADAAAAAQACAAEAAFADAAEAAQADAAEAAFABAAAAAQABAAMAAFAAAAAAAQABAAMAAFD//wAAAQABAAMAAFD+/wAAAQABAAMAAFD9/wAAAQABAAMAAFACAAEAAQABAAMAAFABAAEAAQABAAMAAFAAAAEAAQABAAMAAFD//wEAAQABAAMAAFD+/wEAAQABAAMAAFD9/wEAAQABAAMAAFD8/wEAAQABAAMAAFD7/wEAAQABAAMAAFD7/wAAAQABAAMAAFD8/wAAAQABAAMAAFD2/wAAAQACAAIAAFD2/wEAAQADAAIAAFD6/wAAAQABAAMAAFD5/wAAAQABAAMAAFD4/wAAAQABAAMAAFD3/wAAAQABAAMAAFD3/wEAAQABAAMAAFD4/wEAAQABAAMAAFD5/wEAAQABAAMAAFD6/wEAAQABAAMAAFA=")
-tile_set = ExtResource("6_3yeg2")
 
 [node name="DetectionAreas" type="Node2D" parent="." unique_id=1135695816]
 visible = false

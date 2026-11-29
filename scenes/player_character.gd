@@ -28,7 +28,7 @@ const KNOCKBACK_STUN_MULTIPLIER = 1.5
 @export var fire_sound: AudioStream
 @export var hit_sound: AudioStream
 @export var pickup_sound: AudioStream
-@export_flags("Sacred Flame", "Word of Radiance", "Shield of Faith", "Healing Word", "Magic Missile", "Misty Step", "Toll the Dead") var debug_spells := 0
+@export_flags("Sacred Flame", "Word of Radiance", "Shield of Faith", "Healing Word", "Magic Missile", "Misty Step", "Toll the Dead", "Reveal") var debug_spells := 0
 
 
 var health: float: set = _set_health
