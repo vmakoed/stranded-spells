@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://scripts/pressure_plate.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://clsf35tilep72" path="res://assets/textures/tilemap_packed.png" id="2_tex"]
-[ext_resource type="Script" uid="uid://cu24y318hwrpn" path="res://scripts/revealable.gd" id="3_reveal"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w7uo7"]
 atlas = ExtResource("2_tex")
@@ -22,6 +21,3 @@ texture = SubResource("AtlasTexture_w7uo7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_w7uo7")
-
-[node name="Revealable" type="Node" parent="Sprite2D"]
-script = ExtResource("3_reveal")
