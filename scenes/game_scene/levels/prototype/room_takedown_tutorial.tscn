@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_v4twc"]
 [ext_resource type="PackedScene" uid="uid://lkn7i7jtyyfq" path="res://scenes/breakable_wall.tscn" id="6_dkxwk"]
 [ext_resource type="Script" uid="uid://ccv8n4of0fl76" path="res://scripts/spell_equip_gate.gd" id="7_1pe7c"]
+[ext_resource type="Texture2D" uid="uid://bqh6qk7hullsj" path="res://resources/icon_takedown.tres" id="8_vt236"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="9_cwfde"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="10_y2w7e"]
 [ext_resource type="Shader" uid="uid://qork5vdhnrpy" path="res://assets/shaders/recolor.gdshader" id="11_ekcck"]
@@ -249,6 +250,7 @@ axis = 1
 script = ExtResource("7_1pe7c")
 spell = 6
 player = NodePath("../../PlayerCharacter")
+icon = ExtResource("8_vt236")
 save_id = "SpellEquipGate"
 
 [node name="DetectionAreas" type="Node2D" parent="." unique_id=1135695816]

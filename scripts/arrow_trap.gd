@@ -128,4 +128,4 @@ func _on_body_exited(_body: Node2D) -> void:
 
 
 func _update_tint() -> void:
-	if is_instance_valid(wire): wire.modulate = ProgressRing.FILL_COLOR if _count > 0 and not _disabled else Color.WHITE
+	Wire.set_lit(wire, _count > 0 and not _disabled)

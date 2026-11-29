@@ -66,4 +66,4 @@ func _on_body_exited(_body: Node2D) -> void:
 func _update_tint() -> void:
 	var tint := ProgressRing.FILL_COLOR if latched or _count > 0 else Color.WHITE
 	if _sprite: _sprite.modulate = tint
-	if is_instance_valid(wire): wire.modulate = tint
+	Wire.set_lit(wire, latched or _count > 0)

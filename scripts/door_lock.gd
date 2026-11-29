@@ -3,7 +3,6 @@ extends Node2D
 
 
 const RING_RADIUS := 5.0
-const FILL_DURATION := 0.6
 const RING_FADE_DURATION := 0.3
 
 
@@ -11,6 +10,7 @@ const RING_FADE_DURATION := 0.3
 @export var plates: Array[PressurePlate] = []
 @export var doors: Array[ChallengeDoor] = []
 @export var save_id := ""
+@export var fill_duration := 1.0
 
 
 var _rings: Array[ProgressRing] = []
@@ -53,6 +53,7 @@ func _ready() -> void:
 		var ring := ProgressRing.new()
 		ring.radius = RING_RADIUS
 		add_child(ring)
+		Revealable.attach(ring)
 		ring.global_position = door.global_position
 		ring.value = float(_filled) / _total
 		_rings.append(ring)
@@ -79,7 +80,7 @@ func _pump() -> void:
 	_active = _queue.pop_front()
 	_tween = create_tween().set_parallel()
 	for ring in _rings:
-		_tween.tween_property(ring, "value", float(_filled + 1) / _total, FILL_DURATION)
+		_tween.tween_property(ring, "value", float(_filled + 1) / _total, fill_duration)
 	_tween.finished.connect(_on_fill_finished)
 
 

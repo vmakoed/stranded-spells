@@ -1,10 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ctmfubw0w61ox"]
 
 [ext_resource type="TileSet" uid="uid://b2cat6j3oqwsb" path="res://resources/trap_wire_tile_set.tres" id="1_tiles"]
 [ext_resource type="Script" uid="uid://cu24y318hwrpn" path="res://scripts/revealable.gd" id="2_reveal"]
 
-[node name="Wire" type="TileMapLayer"]
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[node name="Wire" type="TileMapLayer" unique_id=603625529]
+self_modulate = Color(0.735357, 0.735357, 0.735357, 1)
+material = SubResource("CanvasItemMaterial_unshaded")
 tile_set = ExtResource("1_tiles")
 
-[node name="Revealable" type="Node" parent="."]
+[node name="Revealable" type="Node" parent="." unique_id=10707260]
 script = ExtResource("2_reveal")

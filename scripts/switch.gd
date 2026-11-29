@@ -45,5 +45,5 @@ func activate() -> void:
 func _apply() -> void:
 	if not is_node_ready(): return
 	sprite.texture = ON_TEXTURE if on else OFF_TEXTURE
-	if not Engine.is_editor_hint() and is_instance_valid(wire):
-		wire.modulate = ProgressRing.FILL_COLOR if on else Color.WHITE
+	if not Engine.is_editor_hint():
+		Wire.set_lit(wire, on)

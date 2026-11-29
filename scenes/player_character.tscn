@@ -30,6 +30,17 @@ radius = 15.0
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_c4hvp"]
 light_mode = 1
 
+[sub_resource type="Gradient" id="Gradient_torch"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xc70a"]
+gradient = SubResource("Gradient_torch")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
 [node name="PlayerCharacter" type="CharacterBody2D" unique_id=745586083]
 texture_filter = 1
 collision_mask = 102
@@ -139,6 +150,14 @@ show_direction = false
 [node name="ParryTimer" type="Timer" parent="." unique_id=689841017]
 unique_name_in_owner = true
 one_shot = true
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1016118976]
+unique_name_in_owner = true
+position = Vector2(0, 3.3562164)
+color = Color(0.9999998, 0.895718, 0.65910995, 1)
+energy = 0.6
+range_layer_min = -1
+texture = SubResource("GradientTexture2D_xc70a")
 
 [connection signal="timeout" from="InvincibilityTimer" to="." method="_on_invincibility_timer_timeout"]
 [connection signal="damaged" from="HealthComponent" to="." method="_on_health_component_damaged"]

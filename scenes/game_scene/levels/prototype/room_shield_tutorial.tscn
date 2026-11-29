@@ -5,9 +5,9 @@
 [ext_resource type="TileSet" uid="uid://cqpxtj0a2etkf" path="res://resources/dungeon_tile_set.tres" id="3_t3ajf"]
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="4_mayb2"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_1jrip"]
-[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" path="res://scenes/pressure_plate.tscn" id="7_81duo"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="9_dbr1x"]
+[ext_resource type="Texture2D" uid="uid://dk6g4oulsaw1s" path="res://resources/icon_shield.tres" id="9_mayb2"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="10_a85b7"]
 [ext_resource type="Script" uid="uid://dd2g374y7248h" path="res://scripts/door_lock.gd" id="10_t3ajf"]
 [ext_resource type="Shader" uid="uid://qork5vdhnrpy" path="res://assets/shaders/recolor.gdshader" id="11_3kcy5"]
@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://do3ax0uho35yx" path="res://assets/textures/magic-circle-mini-v1.png" id="13_1bslh"]
 [ext_resource type="PackedScene" uid="uid://bfaay4i0iy7av" path="res://scenes/arrow_trap.tscn" id="13_rqnjk"]
 [ext_resource type="Script" uid="uid://ccv8n4of0fl76" path="res://scripts/spell_equip_gate.gd" id="14_eqgate"]
+[ext_resource type="PackedScene" uid="uid://ctmfubw0w61ox" path="res://scenes/wire.tscn" id="wire_scene"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1onhq"]
 size = Vector2(32, 3.2000003)
@@ -234,6 +235,7 @@ tile_map_data = PackedByteArray("AAACAAAAAQABAAMAAFADAAAAAQACAAEAAFADAAEAAQADAAE
 script = ExtResource("14_eqgate")
 spell = 2
 player = NodePath("../../PlayerCharacter")
+icon = ExtResource("9_mayb2")
 save_id = "SpellEquipGate"
 
 [node name="TopDoorLock" type="Node2D" parent="Items" unique_id=158883368]
