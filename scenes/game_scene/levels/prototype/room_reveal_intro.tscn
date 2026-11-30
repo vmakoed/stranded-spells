@@ -211,12 +211,12 @@ tile_map_data = PackedByteArray("AAANAAQAAQAAAAIAAAANAAMAAQAAAAMAAAANAAIAAQABAAE
 [node name="PressurePlate" parent="Items/SpikesTrap" unique_id=24332738 node_paths=PackedStringArray("wire") instance=ExtResource("7_ro41u")]
 position = Vector2(72, 24)
 wire = NodePath("../Wire")
+hold_time = 3.0
 
 [node name="DoorLock" parent="Items/SpikesTrap" unique_id=1759547504 node_paths=PackedStringArray("plates", "doors") instance=ExtResource("8_d3q3d")]
 plates = [null, NodePath("../PressurePlate")]
 doors = [null, NodePath("../../../Doors/DoorRight")]
 save_id = "DoorLock"
-fill_duration = 3.0
 
 [node name="TorchLock" type="Node2D" parent="Items/SpikesTrap" unique_id=1621091582 node_paths=PackedStringArray("plates", "torches")]
 script = ExtResource("9_d3q3d")

@@ -13,6 +13,7 @@ const LINK_COLOR := Color(1, 0.4, 0.3, 0.6)
 @export var spikes: Array[Spikes] = []
 @export_flags_2d_physics var triggered_by := 1 | 8
 @export var wire: TileMapLayer
+@export var hold_time := 1.0
 
 
 var latched := false:

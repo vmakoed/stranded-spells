@@ -208,6 +208,7 @@ spell_room_path = "uid://25ivqp47yl0c"
 
 [node name="PressurePlate" parent="Items" unique_id=616979037 instance=ExtResource("8_p3bym")]
 position = Vector2(64, 112)
+hold_time = 0.1
 
 [node name="Wire" parent="Items" unique_id=603625529 instance=ExtResource("9_7uecn")]
 position = Vector2(56, 112)

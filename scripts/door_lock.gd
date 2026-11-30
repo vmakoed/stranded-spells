@@ -4,13 +4,13 @@ extends Node2D
 
 const RING_RADIUS := 5.0
 const RING_FADE_DURATION := 0.3
+const SWITCH_FILL_DURATION := 1.0
 
 
 @export var switches: Array[Switch] = []
 @export var plates: Array[PressurePlate] = []
 @export var doors: Array[ChallengeDoor] = []
 @export var save_id := ""
-@export var fill_duration := 1.0
 
 
 var _rings: Array[ProgressRing] = []
@@ -78,9 +78,11 @@ func _on_plate_released(index: int) -> void:
 func _pump() -> void:
 	if _active != -1 or _queue.is_empty(): return
 	_active = _queue.pop_front()
+	var source: Node = _sources[_active]
+	var duration: float = source.hold_time if source is PressurePlate else SWITCH_FILL_DURATION
 	_tween = create_tween().set_parallel()
 	for ring in _rings:
-		_tween.tween_property(ring, "value", float(_filled + 1) / _total, fill_duration)
+		_tween.tween_property(ring, "value", float(_filled + 1) / _total, duration)
 	_tween.finished.connect(_on_fill_finished)
 
 

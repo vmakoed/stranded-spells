@@ -5,7 +5,6 @@
 [ext_resource type="TileSet" uid="uid://cqpxtj0a2etkf" path="res://resources/dungeon_tile_set.tres" id="3_6yntc"]
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="4_fv3aq"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_3qt26"]
-[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" path="res://scenes/pressure_plate.tscn" id="7_fjl2i"]
 [ext_resource type="PackedScene" uid="uid://dhlp7djjxd6av" path="res://scenes/door_lock.tscn" id="8_jr5hr"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="9_5lqom"]
@@ -16,6 +15,7 @@
 [ext_resource type="Shader" uid="uid://qork5vdhnrpy" path="res://assets/shaders/recolor.gdshader" id="11_132po"]
 [ext_resource type="Texture2D" uid="uid://d17l3xcfuqe4q" path="res://assets/textures/magic-circl-v2.png" id="12_lefpd"]
 [ext_resource type="Texture2D" uid="uid://do3ax0uho35yx" path="res://assets/textures/magic-circle-mini-v1.png" id="13_gpqo5"]
+[ext_resource type="PackedScene" uid="uid://ctmfubw0w61ox" path="res://scenes/wire.tscn" id="wire_scene"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1onhq"]
 size = Vector2(32, 3.2000003)
@@ -211,10 +211,10 @@ position = Vector2(152, 72)
 
 [node name="Wire" parent="Items/LeftDoorLock" unique_id=247010798 instance=ExtResource("wire_scene")]
 position = Vector2(8, -8)
-tile_map_data = PackedByteArray("AAABAAUAAQAAAAMAAFA=")
+tile_map_data = PackedByteArray("AAACAAYAAQAAAAMAAAACAAUAAQABAAEAAAABAAUAAQAAAAMAAFA=")
 
 [node name="PressurePlate" parent="Items/LeftDoorLock" unique_id=24332738 node_paths=PackedStringArray("spikes", "wire") instance=ExtResource("7_fjl2i")]
-position = Vector2(48, 80)
+position = Vector2(48, 112)
 spikes = [null]
 wire = NodePath("../Wire")
 
@@ -251,7 +251,7 @@ save_id = "room_shield_spell_treasure_chest"
 
 [node name="Wire" parent="Items/ArrowTraps" unique_id=896024604 instance=ExtResource("wire_scene")]
 position = Vector2(56, -24)
-tile_map_data = PackedByteArray("AAAAAAoAAQADAAIAAAAAAAkAAQABAAMAAAAAAAgAAQABAAMAAAAAAAcAAQABAAMAAAAAAAYAAQABAAMAAAAAAAUAAQABAAMAAAAAAAQAAQABAAMAAAD+/wQAAQABAAMAAAD+/wUAAQABAAMAAAD+/wYAAQABAAMAAAD+/wcAAQABAAMAAAD+/wgAAQABAAMAAAD+/wkAAQABAAMAAAD+/woAAQACAAIAAAD//woAAQACAAMAAFD//wMAAQACAAMAAFAAAAMAAQADAAEAAAD+/wMAAQACAAEAAAA=")
+tile_map_data = PackedByteArray("AAAAAAoAAQADAAIAAAAAAAkAAQABAAMAAAAAAAgAAQABAAMAAAAAAAcAAQABAAMAAAAAAAYAAQABAAMAAAAAAAUAAQABAAMAAAAAAAQAAQABAAMAAAD+/wQAAQABAAMAAAD+/wUAAQABAAMAAAD+/wcAAQABAAMAAAD+/wgAAQABAAMAAAD+/wkAAQABAAMAAAD+/woAAQACAAIAAAD//woAAQACAAMAAFD//wMAAQACAAMAAFAAAAMAAQADAAEAAAD+/wMAAQACAAEAAAA=")
 
 [node name="ArrowTrap" parent="Items/ArrowTraps" unique_id=1491370832 node_paths=PackedStringArray("wire") instance=ExtResource("11_6yntc")]
 position = Vector2(40, 132)
