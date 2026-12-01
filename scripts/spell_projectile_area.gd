@@ -26,6 +26,8 @@ const FIZZLE_DURATION = 0.2
 @export var homing_turn_rate := 0.0
 @export var blocks_spells := false
 @export var rings_bells := false
+@export var push_distance := 0.0
+@export var pulses := true
 
 
 var state := State.IDLE
@@ -75,7 +77,7 @@ func manifest() -> void:
 	_tween \
 		.parallel() \
 		.tween_property(visual, "modulate:a", 1.0, MANIFEST_DURATION)
-	_tween.tween_callback(_start_pulse)
+	if pulses: _tween.tween_callback(_start_pulse)
 
 
 func launch(direction: Vector2, speed: float) -> void:
@@ -188,11 +190,25 @@ func _try_hit(area: Area2D) -> bool:
 		return true
 	if area is not HurtboxComponent: return false
 	_hit = true
+	if push_distance > 0.0:
+		_push_hit(area)
+		return true
 	if area.damage(damage, stun_damage):
 		_deflect(area)
 	else:
 		_spend()
 	return true
+
+
+func _push_hit(hurtbox: HurtboxComponent) -> void:
+	if hurtbox.shield_component and hurtbox.shield_component.active:
+		_deflect(hurtbox)
+		return
+	var target := hurtbox.get_parent()
+	var offset := velocity.normalized() * push_distance
+	if target is EnemyNew: target.push(offset)
+	elif target is Player: target.knock_back(offset)
+	_spend()
 
 
 func _try_hit_wall(body: Node2D) -> bool:

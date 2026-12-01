@@ -6,12 +6,13 @@ extends Control
 enum Spell { 
 	ATTACK_TARGET, 
 	ATTACK_AREA,
-	SHIELD, 
-	HEAL, 
+	SHIELD,
+	HEAL,
 	MAGIC_MISSILE,
 	MISTY_STEP,
 	TAKEDOWN,
-	REVEAL
+	REVEAL,
+	HAND
 }
 enum SpellDirection { UP, DOWN, LEFT, RIGHT }
 
@@ -24,7 +25,8 @@ const SPELL_LABELS: Dictionary[Spell, String] = {
 	Spell.MAGIC_MISSILE: "Magic Missile",
 	Spell.MISTY_STEP: "Misty Step",
 	Spell.TAKEDOWN: "Toll the Dead",
-	Spell.REVEAL: "Reveal"
+	Spell.REVEAL: "Reveal",
+	Spell.HAND: "Mage Hand"
 }
 
 
@@ -59,6 +61,10 @@ const SPELL_SEQUENCES: Dictionary[Spell, Array] = {
 		SPELL_ACTIONS[SpellDirection.DOWN],
 		SPELL_ACTIONS[SpellDirection.UP],
 	],
+	Spell.HAND: [
+		SPELL_ACTIONS[SpellDirection.LEFT],
+		SPELL_ACTIONS[SpellDirection.DOWN]
+	],
 	# Spell.HEAL: [
 	# 	SPELL_ACTIONS[SpellDirection.RIGHT],
 	# 	SPELL_ACTIONS[SpellDirection.DOWN],
@@ -66,7 +72,7 @@ const SPELL_SEQUENCES: Dictionary[Spell, Array] = {
 	# ]
 	Spell.MAGIC_MISSILE: [
 		SPELL_ACTIONS[SpellDirection.LEFT],
-		SPELL_ACTIONS[SpellDirection.DOWN]
+		SPELL_ACTIONS[SpellDirection.UP]
 	],
 	Spell.MISTY_STEP: [
 		SPELL_ACTIONS[SpellDirection.RIGHT],

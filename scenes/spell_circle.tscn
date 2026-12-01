@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b8ddycdvelwn"]
 
 [ext_resource type="Script" uid="uid://bbop367l5vfen" path="res://scripts/spell_circle.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://m4om8bkgs5xm" path="res://resources/icon_hand.tres" id="3_jyxgv"]
 [ext_resource type="Texture2D" uid="uid://bgqc8vf8cin4w" path="res://resources/icon_missile.tres" id="3_missile"]
 [ext_resource type="Texture2D" uid="uid://bdbupl0843s8h" path="res://assets/textures/inventory icon 128.png" id="4_shield"]
 [ext_resource type="Texture2D" uid="uid://w2s6kecscx0o" path="res://resources/icon_reveal.tres" id="5_hj47w"]
@@ -16,6 +17,7 @@ offset_bottom = 144.0
 mouse_filter = 2
 script = ExtResource("1_script")
 icon_shield = ExtResource("4_shield")
+icon_hand = ExtResource("3_jyxgv")
 icon_magic_missile = ExtResource("3_missile")
 icon_toll_the_dead = ExtResource("5_takedown")
 icon_reveal = ExtResource("5_hj47w")

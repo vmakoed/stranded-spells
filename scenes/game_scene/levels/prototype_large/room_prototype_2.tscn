@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cho8hqa06olvr" path="res://scenes/game_scene/levels/room_prototype.gd" id="1_kxhtp"]
 [ext_resource type="Texture2D" uid="uid://nbrfwy0vdhwt" path="res://assets/textures/Dungeon_Tileset.png" id="1_mbehb"]
-[ext_resource type="Texture2D" uid="uid://c5bx4d0bqshkh" path="res://assets/textures/tilemap.png" id="2_kxhtp"]
+[ext_resource type="Texture2D" uid="uid://c5bx4d0bqshkh" path="res://assets/textures/cursor_pixel_pack_tilemap.png" id="2_kxhtp"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="3_5m8i2"]
 [ext_resource type="TileSet" uid="uid://dved4vpgrpkcq" path="res://resources/pit_tile_set.tres" id="4_35adn"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="4_ccd8a"]

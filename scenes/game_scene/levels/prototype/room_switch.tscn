@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="4_oei2l"]
 [ext_resource type="TileSet" uid="uid://dved4vpgrpkcq" path="res://resources/pit_tile_set.tres" id="4_v18l6"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_jspoa"]
-[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" uid="uid://ci403rwthdvbj" path="res://scenes/switch.tscn" id="7_r1wmb"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="9_8jml3"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="10_f03tw"]
@@ -15,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://do3ax0uho35yx" path="res://assets/textures/magic-circle-mini-v1.png" id="13_wv1qg"]
 [ext_resource type="PackedScene" uid="uid://cabipgrytkhlv" path="res://scenes/enemy_ranged.tscn" id="14_v18l6"]
 [ext_resource type="Script" uid="uid://dd2g374y7248h" path="res://scripts/door_lock.gd" id="15_doorlk"]
+[ext_resource type="PackedScene" uid="uid://ctmfubw0w61ox" path="res://scenes/wire.tscn" id="wire_scene"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_crmjo"]
 texture = ExtResource("3_w3xct")

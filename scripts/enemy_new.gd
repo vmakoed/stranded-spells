@@ -29,6 +29,7 @@ const STUN_BLINK_PERIOD_END = 0.05
 const SEPARATION_STRENGTH = 1.0
 const SEPARATION_FLANK = 0.6
 const SEPARATION_FLANK_DOT = 0.7
+const PUSH_DURATION = 0.15
 
 
 @export var player: Player
@@ -44,6 +45,8 @@ var _damage_tween: Tween
 var _death_tween: Tween
 var _state: State: set = _set_state
 var _blink_phase := 0.0
+var _push_velocity := Vector2.ZERO
+var _push_time := 0.0
 
 
 func _ready() -> void:
@@ -57,6 +60,13 @@ func start_chase() -> void:
 	if _state != State.IDLE: return
 	_state = State.CHASING
 	woken.emit()
+
+
+func push(offset: Vector2) -> void:
+	if _state == State.DEAD: return
+	start_chase()
+	_push_velocity = offset / PUSH_DURATION
+	_push_time = PUSH_DURATION
 
 
 func is_stunned() -> bool:
@@ -98,6 +108,12 @@ func _physics_process(delta: float) -> void:
 		State.DEAD: pass
 		State.STUNNED: _update_stun_tint(delta)
 
+	if _push_time > 0.0:
+		_push_time -= delta
+		velocity = _push_velocity
+	elif _push_velocity != Vector2.ZERO:
+		_push_velocity = Vector2.ZERO
+		velocity = Vector2.ZERO
 	_update_facing()
 	move_and_slide()
 

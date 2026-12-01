@@ -4,7 +4,7 @@ extends Node2D
 
 const RING_RADIUS := 5.0
 const RING_FADE_DURATION := 0.3
-const SWITCH_FILL_DURATION := 1.0
+const SWITCH_FILL_DURATION := 0.5
 
 
 @export var switches: Array[Switch] = []

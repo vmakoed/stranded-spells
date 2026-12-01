@@ -16,6 +16,7 @@ const SPELL_HEAL_AMOUNT = 50.0
 const SPELL_PROJECTILE_SPEED = 160.0
 const SPELL_PROJECTILE_OFFSET = 16.0
 const MAGIC_MISSILE_SPEED = 220.0
+const HAND_SPEED = 160.0
 const SPELL_MISTY_STEP_DISTANCE = 48.0
 const PARRY_DURATION = 0.2
 const TAKEDOWN_DAMAGE = 125.0
@@ -28,6 +29,7 @@ const AIMED_SPELLS: Array[CastInputPanel.Spell] = [
 	CastInputPanel.Spell.ATTACK_TARGET,
 	CastInputPanel.Spell.MAGIC_MISSILE,
 	CastInputPanel.Spell.MISTY_STEP,
+	CastInputPanel.Spell.HAND,
 ]
 
 
@@ -38,6 +40,7 @@ const AIMED_SPELLS: Array[CastInputPanel.Spell] = [
 @export var basic_projectile_scene := preload("res://scenes/basic_attack_projectile.tscn")
 @export var misty_step_scene := preload("res://scenes/spell_misty_step.tscn")
 @export var takedown_scene := preload("res://scenes/spell_takedown.tscn")
+@export var hand_scene := preload("res://scenes/hand_projectile.tscn")
 
 
 @onready var player: Player = %PlayerCharacter
@@ -150,6 +153,12 @@ func _setup_projectile() -> SpellProjectile:
 	var projectile := projectile_scene.instantiate() as SpellProjectile
 	add_child(projectile)
 	return projectile
+
+
+func _setup_hand() -> SpellProjectile:
+	var hand := hand_scene.instantiate() as SpellProjectile
+	add_child(hand)
+	return hand
 
 
 func _setup_area_burst() -> SpellAreaBurst:
@@ -273,6 +282,11 @@ func _on_spell_equipped(slot: int, spell: CastInputPanel.Spell) -> void:
 		_place_projectile(projectile)
 		projectile.manifest()
 		_preview_spells[slot] = projectile
+	elif spell == CastInputPanel.Spell.HAND:
+		var hand := _setup_hand()
+		_place_projectile(hand)
+		hand.manifest()
+		_preview_spells[slot] = hand
 	elif spell == CastInputPanel.Spell.HEAL:
 		var heal := _setup_heal()
 		heal.manifest()
@@ -319,6 +333,13 @@ func _on_spell_casted(slot: int, spell: CastInputPanel.Spell) -> void:
 			projectile = _setup_projectile()
 		_place_projectile(projectile)
 		projectile.launch(Vector2.from_angle(player.aim_angle), SPELL_PROJECTILE_SPEED)
+		return
+	if spell == CastInputPanel.Spell.HAND:
+		var hand := _take_preview_spell(slot) as SpellProjectile
+		if hand == null:
+			hand = _setup_hand()
+		_place_projectile(hand)
+		hand.launch(Vector2.from_angle(player.aim_angle), HAND_SPEED)
 		return
 	if spell == CastInputPanel.Spell.HEAL:
 		var heal := _take_preview_spell(slot) as SpellHeal

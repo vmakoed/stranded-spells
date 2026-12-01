@@ -28,6 +28,7 @@ const DIRECTIONS: Dictionary[StringName, Vector2] = {
 @export var icon_sacred_flame: Texture2D
 @export var icon_word_of_radiance: Texture2D
 @export var icon_shield: Texture2D
+@export var icon_hand: Texture2D
 @export var icon_heal: Texture2D
 @export var icon_magic_missile: Texture2D
 @export var icon_misty_step: Texture2D
@@ -233,6 +234,7 @@ func _icon(spell: CastInputPanel.Spell) -> Texture2D:
 	match spell:
 		CastInputPanel.Spell.ATTACK_TARGET: return icon_sacred_flame
 		CastInputPanel.Spell.ATTACK_AREA: return icon_word_of_radiance
+		CastInputPanel.Spell.HAND: return icon_hand
 		CastInputPanel.Spell.SHIELD: return icon_shield
 		CastInputPanel.Spell.HEAL: return icon_heal
 		CastInputPanel.Spell.MAGIC_MISSILE: return icon_magic_missile

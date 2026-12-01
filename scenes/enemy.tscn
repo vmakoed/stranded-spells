@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cbclie1d2agk7"]
 
 [ext_resource type="Script" uid="uid://beyhbh3tggx74" path="res://scenes/enemy.gd" id="1_md0e3"]
-[ext_resource type="Texture2D" uid="uid://c5bx4d0bqshkh" path="res://assets/textures/tilemap.png" id="2_4ra3w"]
+[ext_resource type="Texture2D" uid="uid://c5bx4d0bqshkh" path="res://assets/textures/cursor_pixel_pack_tilemap.png" id="2_4ra3w"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5uy6h"]
 radius = 4.0

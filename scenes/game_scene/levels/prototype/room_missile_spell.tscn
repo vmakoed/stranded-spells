@@ -5,16 +5,15 @@
 [ext_resource type="Texture2D" uid="uid://nbrfwy0vdhwt" path="res://assets/textures/Dungeon_Tileset.png" id="3_i4vml"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="4_oiaoe"]
 [ext_resource type="PackedScene" uid="uid://w1ib224abvh5" path="res://scenes/treasure_chest.tscn" id="5_8ch81"]
-[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" path="res://scenes/pressure_plate.tscn" id="7_vt5gq"]
 [ext_resource type="Script" uid="uid://dd2g374y7248h" path="res://scripts/door_lock.gd" id="8_4cjdp"]
-[ext_resource type="PackedScene" uid="uid://bma7joqsr7g43" path="res://scenes/breakable_box.tscn" id="9_w7e4s"]
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="10_j1vtl"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="11_xv6oh"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="12_txbt0"]
 [ext_resource type="Shader" uid="uid://qork5vdhnrpy" path="res://assets/shaders/recolor.gdshader" id="13_a1j1r"]
 [ext_resource type="Texture2D" uid="uid://d17l3xcfuqe4q" path="res://assets/textures/magic-circl-v2.png" id="14_4x6ni"]
 [ext_resource type="Texture2D" uid="uid://do3ax0uho35yx" path="res://assets/textures/magic-circle-mini-v1.png" id="15_owb3h"]
+[ext_resource type="PackedScene" uid="uid://ctmfubw0w61ox" path="res://scenes/wire.tscn" id="wire_scene"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_crmjo"]
 texture = ExtResource("3_i4vml")
@@ -174,7 +173,7 @@ shader_parameter/tint = Color(1, 1, 1, 0.35)
 shader = ExtResource("13_a1j1r")
 shader_parameter/tint = Color(1, 1, 1, 0.35)
 
-[node name="RoomFirstSpell" type="Node" unique_id=1049756891]
+[node name="RoomMissileSpell" type="Node" unique_id=1049756891]
 script = ExtResource("1_sxh1m")
 exit_up_path = "uid://c5kwfki08frrm"
 exit_left_path = "uid://c0fa5i707h6ig"
@@ -268,7 +267,8 @@ position = Vector2(168, 56)
 
 [node name="TreasureChest" parent="Items" unique_id=7503043 instance=ExtResource("5_8ch81")]
 position = Vector2(200, 120)
-spell_room_path = "uid://ckl5e3olc1r6p"
+spell = 8
+spell_room_path = "uid://bs3mpk3x0fe27"
 
 [node name="WireUp" parent="Items" unique_id=955193991 instance=ExtResource("wire_scene")]
 tile_map_data = PackedByteArray("AAAHAAQAAQAAAAMAAFAGAAQAAQAAAAMAAFAFAAQAAQAAAAMAAFAEAAQAAQAAAAMAAFADAAQAAQAAAAIAAAADAAMAAQAAAAMAAAADAAIAAQAAAAEAAAAIAAQAAQAAAAMAAFAJAAQAAQAAAAMAAFAKAAQAAQAAAAMAAFALAAQAAQAAAAMAAFANAAQAAQABAAEAAAANAAUAAQAAAAMAAAAMAAQAAQAAAAMAAFA=")
@@ -301,15 +301,6 @@ script = ExtResource("8_4cjdp")
 plates = [NodePath("../PressurePlateDown")]
 doors = [NodePath("../../Doors/DoorChestDown")]
 save_id = "DoorLockDown"
-
-[node name="BreakableBox" parent="Items" unique_id=1098040619 instance=ExtResource("9_w7e4s")]
-position = Vector2(184, 44)
-
-[node name="BreakableBox2" parent="Items" unique_id=1015900573 instance=ExtResource("9_w7e4s")]
-position = Vector2(216, 44)
-
-[node name="BreakableBox3" parent="Items" unique_id=1071597897 instance=ExtResource("9_w7e4s")]
-position = Vector2(200, 44)
 
 [node name="Doors" type="Node2D" parent="." unique_id=2026921580]
 
