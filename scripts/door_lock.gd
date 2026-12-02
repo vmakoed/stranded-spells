@@ -9,6 +9,7 @@ const SWITCH_FILL_DURATION := 0.5
 
 @export var switches: Array[Switch] = []
 @export var plates: Array[PressurePlate] = []
+@export var torches: Array[Torch] = []
 @export var doors: Array[ChallengeDoor] = []
 @export var save_id := ""
 
@@ -29,6 +30,7 @@ func _ready() -> void:
 	var solved: Array = GameState.get_flag(self, [])
 	_sources.append_array(switches)
 	_sources.append_array(plates)
+	_sources.append_array(torches)
 	for i in _sources.size():
 		var source: Node = _sources[i]
 		if not is_instance_valid(source): continue
@@ -36,9 +38,13 @@ func _ready() -> void:
 		if i in solved:
 			_filled += 1
 			if source is Switch: source.on = true
+			elif source is Torch: source.light_now.call_deferred()
 			else: source.latched = true
 			continue
-		if source is Switch:
+		if source is Torch:
+			if source.lit: _filled += 1
+			else: source.ignited.connect(_enqueue.bind(i), CONNECT_ONE_SHOT)
+		elif source is Switch:
 			source.activated.connect(_enqueue.bind(i), CONNECT_ONE_SHOT)
 		else:
 			source.pressed.connect(_enqueue.bind(i))

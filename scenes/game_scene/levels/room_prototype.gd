@@ -17,6 +17,7 @@ const SPELL_PROJECTILE_SPEED = 160.0
 const SPELL_PROJECTILE_OFFSET = 16.0
 const MAGIC_MISSILE_SPEED = 220.0
 const HAND_SPEED = 160.0
+const HAND_LAUNCH_BIAS = 0.5
 const SPELL_MISTY_STEP_DISTANCE = 48.0
 const PARRY_DURATION = 0.2
 const TAKEDOWN_DAMAGE = 125.0
@@ -339,7 +340,14 @@ func _on_spell_casted(slot: int, spell: CastInputPanel.Spell) -> void:
 		if hand == null:
 			hand = _setup_hand()
 		_place_projectile(hand)
-		hand.launch(Vector2.from_angle(player.aim_angle), HAND_SPEED)
+		var direction := Vector2.from_angle(player.aim_angle)
+		var space := player.get_world_2d().direct_space_state
+		var target := AimAssist.find_target(player.global_position, direction, space)
+		if target != null:
+			var to_target := hand.global_position.direction_to(target.global_position)
+			direction = direction.rotated(direction.angle_to(to_target) * HAND_LAUNCH_BIAS)
+		hand.launch(direction, HAND_SPEED)
+		hand.homing_target = target
 		return
 	if spell == CastInputPanel.Spell.HEAL:
 		var heal := _take_preview_spell(slot) as SpellHeal

@@ -19,11 +19,18 @@ const IGNITE_DURATION := 0.3
 const SPREAD_DELAY := 0.15
 const SPREAD_SPEED := 80.0
 const SPREAD_RING_COLOR := Color(1, 0.7, 0.3, 0.35)
+const SHAPE_OFFSETS := {
+	Facing.TOP: Vector2(0, 0.5),
+	Facing.LEFT: Vector2(-5, 0.5),
+	Facing.RIGHT: Vector2(5, 0.5),
+	Facing.FLOOR: Vector2(-0.5, 1),
+}
 
 @export var facing: Facing = Facing.TOP:
 	set(value):
 		facing = value
 		_apply()
+		_apply_shape()
 		queue_redraw()
 
 @export var lit := true:
@@ -36,14 +43,18 @@ const SPREAD_RING_COLOR := Color(1, 0.7, 0.3, 0.35)
 		spread_radius = value
 		queue_redraw()
 
+@export var wire: TileMapLayer
+
 @onready var sprite: Sprite2D = %Sprite2D
 @onready var light: PointLight2D = %PointLight2D
+@onready var shape: CollisionShape2D = %CollisionShape2D
 
 var _tween: Tween
 
 
 func _ready() -> void:
 	_apply()
+	_apply_shape()
 
 
 func ignite() -> void:
@@ -109,6 +120,14 @@ func _apply() -> void:
 	sprite.texture = _texture()
 	light.enabled = lit
 	light.energy = LIGHT_ENERGY
+	if not Engine.is_editor_hint():
+		Wire.set_lit(wire, lit)
+
+
+func _apply_shape() -> void:
+	if not is_node_ready(): return
+	shape.disabled = facing == Facing.DOWN
+	shape.position = SHAPE_OFFSETS.get(facing, Vector2.ZERO)
 
 
 func _texture() -> Texture2D:

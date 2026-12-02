@@ -17,6 +17,7 @@ const ENEMY_LAYER = 4
 const PLAYER_HURTBOX_LAYER = 5
 const FIZZLE_DISTANCE = 6.0
 const FIZZLE_DURATION = 0.2
+const FIRE_COLOR = Color(1, 0.45, 0.1)
 
 
 @export var damage := 50.0
@@ -28,6 +29,8 @@ const FIZZLE_DURATION = 0.2
 @export var rings_bells := false
 @export var push_distance := 0.0
 @export var pulses := true
+@export var catches_fire := false
+@export var fire_damage := 0.0
 
 
 var state := State.IDLE
@@ -37,10 +40,13 @@ var return_target: Node2D
 var _tween: Tween
 var _hit := false
 var _deflected := false
+var _burning := false
 
 
 @onready var visual: Node2D = %Visual
 @onready var trail: CPUParticles2D = %Trail
+@onready var flame: CPUParticles2D = get_node_or_null(^"%Flame")
+@onready var fire_light: PointLight2D = get_node_or_null(^"%FireLight")
 
 
 func _physics_process(delta: float) -> void:
@@ -154,6 +160,7 @@ func _finish() -> void:
 	set_deferred(&"monitoring", false)
 	visual.hide()
 	trail.emitting = false
+	if flame: flame.emitting = false
 	spent.emit()
 	await get_tree().create_timer(trail.lifetime + 0.1).timeout
 	if is_inside_tree(): queue_free()
@@ -168,6 +175,8 @@ func _fizzle() -> void:
 	_kill_tween()
 	set_deferred(&"monitoring", false)
 	trail.emitting = false
+	if flame: flame.emitting = false
+	if fire_light: fire_light.enabled = false
 	spent.emit()
 	_tween = create_tween().set_parallel(true)
 	_tween.tween_property(self, "global_position", global_position + back, FIZZLE_DURATION) \
@@ -181,6 +190,7 @@ func _fizzle() -> void:
 
 func _try_hit(area: Area2D) -> bool:
 	if area is Torch:
+		if catches_fire and area.lit and not _burning: _ignite_self()
 		if ignites_torches: area.ignite()
 		return false
 	if area is SpellProjectile:
@@ -204,11 +214,31 @@ func _push_hit(hurtbox: HurtboxComponent) -> void:
 	if hurtbox.shield_component and hurtbox.shield_component.active:
 		_deflect(hurtbox)
 		return
+	if _burning: hurtbox.damage(damage)
 	var target := hurtbox.get_parent()
 	var offset := velocity.normalized() * push_distance
 	if target is EnemyNew: target.push(offset)
 	elif target is Player: target.knock_back(offset)
 	_spend()
+
+
+func _ignite_self() -> void:
+	_burning = true
+	ignites_torches = true
+	damage = fire_damage
+	visual.modulate = Color(FIRE_COLOR, visual.modulate.a)
+	trail.color = FIRE_COLOR
+	if flame: flame.emitting = true
+	if fire_light: fire_light.enabled = true
+	if homing_turn_rate > 0.0: _seek_torch()
+
+
+func _seek_torch() -> void:
+	await get_tree().physics_frame
+	if state != State.FLYING: return
+	var space := get_world_2d().direct_space_state
+	var torch := AimAssist.find_target(global_position, velocity.normalized(), space, AimAssist.TORCH_GROUP)
+	if torch != null: homing_target = torch
 
 
 func _try_hit_wall(body: Node2D) -> bool:

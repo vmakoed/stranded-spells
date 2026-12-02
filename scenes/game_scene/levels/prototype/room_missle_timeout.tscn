@@ -2,146 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cho8hqa06olvr" path="res://scenes/game_scene/levels/room_prototype.gd" id="1_kgc44"]
 [ext_resource type="TileSet" uid="uid://clwm1phke85pj" path="res://resources/void_tile_set.tres" id="2_void"]
-[ext_resource type="Texture2D" uid="uid://nbrfwy0vdhwt" path="res://assets/textures/Dungeon_Tileset.png" id="3_d1x6r"]
+[ext_resource type="TileSet" uid="uid://cqpxtj0a2etkf" path="res://resources/dungeon_tile_set.tres" id="3_fxove"]
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="4_11ixp"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_ig2he"]
+[ext_resource type="Script" uid="uid://dd2g374y7248h" path="res://scripts/door_lock.gd" id="6_qsksy"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="9_4glf4"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="10_4fse6"]
 [ext_resource type="Shader" uid="uid://qork5vdhnrpy" path="res://assets/shaders/recolor.gdshader" id="11_0lwqo"]
 [ext_resource type="Texture2D" uid="uid://d17l3xcfuqe4q" path="res://assets/textures/magic-circl-v2.png" id="12_m3pu3"]
 [ext_resource type="Texture2D" uid="uid://do3ax0uho35yx" path="res://assets/textures/magic-circle-mini-v1.png" id="13_v0r1d"]
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_crmjo"]
-texture = ExtResource("3_d1x6r")
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:0/0 = 0
-2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:0/0 = 0
-3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:0/0 = 0
-4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-5:0/0 = 0
-5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:0/0 = 0
-7:0/0 = 0
-8:0/0 = 0
-9:0/0 = 0
-0:1/0 = 0
-0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:1/0 = 0
-2:1/0 = 0
-3:1/0 = 0
-4:1/0 = 0
-5:1/0 = 0
-5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:1/0 = 0
-7:1/0 = 0
-8:1/0 = 0
-9:1/0 = 0
-0:2/0 = 0
-0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:2/0 = 0
-2:2/0 = 0
-3:2/0 = 0
-4:2/0 = 0
-5:2/0 = 0
-5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:2/0 = 0
-7:2/0 = 0
-8:2/0 = 0
-9:2/0 = 0
-0:3/0 = 0
-0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:3/0 = 0
-2:3/0 = 0
-3:3/0 = 0
-4:3/0 = 0
-5:3/0 = 0
-5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:3/0 = 0
-7:3/0 = 0
-8:3/0 = 0
-9:3/0 = 0
-0:4/0 = 0
-0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:4/0 = 0
-1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:4/0 = 0
-2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:4/0 = 0
-3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:4/0 = 0
-4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-5:4/0 = 0
-5:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:4/0 = 0
-7:4/0 = 0
-8:4/0 = 0
-9:4/0 = 0
-0:5/0 = 0
-0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:5/0 = 0
-1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:5/0 = 0
-2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:5/0 = 0
-3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:5/0 = 0
-4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-5:5/0 = 0
-5:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:5/0 = 0
-7:5/0 = 0
-8:5/0 = 0
-9:5/0 = 0
-0:6/0 = 0
-1:6/0 = 0
-2:6/0 = 0
-3:6/0 = 0
-4:6/0 = 0
-5:6/0 = 0
-6:6/0 = 0
-7:6/0 = 0
-8:6/0 = 0
-9:6/0 = 0
-0:7/0 = 0
-1:7/0 = 0
-2:7/0 = 0
-3:7/0 = 0
-4:7/0 = 0
-5:7/0 = 0
-6:7/0 = 0
-7:7/0 = 0
-8:7/0 = 0
-9:7/0 = 0
-0:8/0 = 0
-1:8/0 = 0
-2:8/0 = 0
-3:8/0 = 0
-4:8/0 = 0
-5:8/0 = 0
-6:8/0 = 0
-7:8/0 = 0
-8:8/0 = 0
-9:8/0 = 0
-0:9/0 = 0
-1:9/0 = 0
-2:9/0 = 0
-3:9/0 = 0
-4:9/0 = 0
-5:9/0 = 0
-6:9/0 = 0
-7:9/0 = 0
-8:9/0 = 0
-9:9/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_1onhq"]
-physics_layer_0/collision_layer = 4
-physics_layer_0/collision_mask = 0
-sources/0 = SubResource("TileSetAtlasSource_crmjo")
+[ext_resource type="PackedScene" uid="uid://ctmfubw0w61ox" path="res://scenes/wire.tscn" id="wire_scene"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1onhq"]
 size = Vector2(32, 3.2000003)
@@ -192,7 +62,7 @@ rendering_quadrant_size = 1
 [node name="BackgroundTileMapLayer" type="TileMapLayer" parent="." unique_id=1494177456]
 position = Vector2(128, 80)
 tile_map_data = PackedByteArray("AAD8/wAAAAAIAAcAAAD8/wEAAAAIAAcAAAD8/wIAAAAEAAUAAAD9/wAAAAAIAAcAAAD9/wEAAAAIAAcAAAD9/wIAAAAFAAUAAAD+/wAAAAAIAAAAAAD+/wEAAAAIAAEAAAD+/wIAAAAIAAIAAAD//wAAAAAJAAAAAAD//wEAAAAJAAEAAAD//wIAAAAJAAIAAAAAAAAAAAAGAAAAAAAAAAEAAAAGAAEAAAAAAAIAAAAGAAIAAAABAAAAAAAHAAAAAAABAAEAAAAHAAEAAAABAAIAAAAHAAIAAAACAAAAAAAIAAAAAAACAAEAAAAIAAEAAAACAAIAAAAIAAIAAAADAAAAAAAJAAAAAAADAAEAAAAJAAEAAAADAAIAAAAJAAIAAAAAAP3/AAAGAAAAAAAAAP7/AAAGAAEAAAAAAP//AAAGAAIAAAABAP3/AAAHAAAAAAABAP7/AAAHAAEAAAABAP//AAAHAAIAAAACAP3/AAACAAAAAAACAP7/AAAIAAcAAAACAP//AAAIAAcAAAADAP3/AAADAAAAAAADAP7/AAAIAAcAAAADAP//AAAIAAcAAAD8//3/AAAGAAAAAAD8//7/AAAGAAEAAAD8////AAAGAAIAAAD9//3/AAAHAAAAAAD9//7/AAAHAAEAAAD9////AAAHAAIAAAD+//3/AAAIAAAAAAD+//7/AAAIAAEAAAD+////AAAHAAIAAAD///3/AAAJAAAAAAD///7/AAAJAAEAAAD/////AAAJAAIAAAD4/wAAAAAHAAIAAAD4/wEAAAADAAQAAAD5/wEAAAAFAAUAAAD4//7/AAADAAAAAAD4////AAAHAAEAAAD5//7/AAAEAAAAAAAGAP7/AAAFAAAAAAAGAP//AAAFAAEAAAAGAAAAAAAFAAIAAAAGAAEAAAAFAAMAAAAAAAMAAAADAAQAAAABAAMAAAAEAAQAAAACAAMAAAADAAQAAAADAAMAAAAEAAQAAAD8/wMAAAAFAAQAAAD9/wMAAAAAAAQAAAD+/wMAAAABAAQAAAD//wMAAAACAAQAAAD8//z/AAABAAAAAAD9//z/AAACAAAAAAD+//r/AAAAAAMAAAD+//z/AAADAAAAAAD///r/AAAHAAEAAAD///z/AAAHAAEAAAAAAPr/AAAIAAEAAAAAAPz/AAAIAAEAAAABAPr/AAAFAAMAAAABAPz/AAACAAAAAAACAPz/AAAFAAEAAAADAPz/AAAAAAIAAAD2/wEAAAADAAQAAAD2/wAAAAAIAAEAAAD2////AAAIAAAAAAD2//7/AAABAAAAAAD3/wAAAAAGAAIAAAD3/wEAAAAEAAQAAAD3////AAAGAAEAAAD3//7/AAACAAAAAAD///n/AAACAAAAAAAAAPn/AAADAAAAAAD+//n/AAAAAAAAAAABAPn/AAAFAAAAAAD5////AAAGAAIAAAD5/wAAAAAGAAIAAAD1//7/AAAAAAEAAAD1////AAAAAAIAAAD1/wAAAAAAAAMAAAD1/wEAAAAAAAQAAAD7/wMAAAACAAQAAAAEAAMAAAAEAAQAAAAEAPz/AAADAAAAAAD7//z/AAADAAAAAAD7//3/AAAIAAcAAAD7//7/AAAJAAEAAAD7////AAAJAAIAAAD7/wAAAAACAAAAAAD7/wEAAAAJAAEAAAD7/wIAAAAJAAIAAAAEAP3/AAAGAAAAAAAEAP7/AAAGAAEAAAAEAP//AAACAAAAAAAEAAAAAAAGAAAAAAAEAAEAAAAIAAcAAAAEAAIAAAAIAAcAAAD+//v/AAAAAAAAAAABAPv/AAAFAAMAAAD///v/AAACAAIAAAAAAPv/AAADAAIAAAD5//z/AAAAAAAAAAD5//3/AAAAAAIAAAD5/wIAAAAAAAIAAAD5/wMAAAAAAAQAAAAGAPz/AAAFAAAAAAAGAP3/AAAFAAIAAAAGAAIAAAAFAAEAAAAGAAMAAAAFAAQAAAD6//z/AAADAAAAAAD6/wMAAAABAAQAAAAFAAMAAAADAAQAAAAFAPz/AAADAAAAAAD6//3/AAAIAAAAAAD6//7/AAAIAAcAAAD6////AAAIAAIAAAD6/wAAAAAIAAAAAAD6/wEAAAAHAAEAAAD6/wIAAAAIAAIAAAAFAP3/AAAIAAAAAAAFAP7/AAAHAAEAAAAFAP//AAAIAAIAAAAFAAAAAAAIAAAAAAAFAAEAAAAIAAcAAAAFAAIAAAAIAAIAAAA=")
-tile_set = SubResource("TileSet_1onhq")
+tile_set = ExtResource("3_fxove")
 
 [node name="Doors" type="Node2D" parent="." unique_id=2026921580]
 
@@ -270,29 +140,11 @@ position = Vector2(248, 80)
 [node name="Torch" parent="Lights" unique_id=1134264119 instance=ExtResource("5_ig2he")]
 position = Vector2(104, 24)
 
-[node name="Torch2" parent="Lights" unique_id=1895984912 instance=ExtResource("5_ig2he")]
-position = Vector2(40, 40)
-facing = 2
-lit = false
-
 [node name="Torch3" parent="Lights" unique_id=2051964530 instance=ExtResource("5_ig2he")]
 position = Vector2(177, 39)
 
 [node name="Torch5" parent="Lights" unique_id=330751375 instance=ExtResource("5_ig2he")]
 position = Vector2(200, 72)
-
-[node name="Torch15" parent="Lights" unique_id=1158458465 instance=ExtResource("5_ig2he")]
-position = Vector2(216, 40)
-facing = 3
-lit = false
-
-[node name="Torch8" parent="Lights" unique_id=1137127412 instance=ExtResource("5_ig2he")]
-position = Vector2(56, 88)
-
-[node name="Torch6" parent="Lights" unique_id=1781154456 instance=ExtResource("5_ig2he")]
-position = Vector2(216, 120)
-facing = 3
-lit = false
 
 [node name="Torch7" parent="Lights" unique_id=5426948 instance=ExtResource("5_ig2he")]
 position = Vector2(56, 24)
@@ -300,11 +152,6 @@ position = Vector2(56, 24)
 [node name="Torch9" parent="Lights" unique_id=898369597 instance=ExtResource("5_ig2he")]
 position = Vector2(80, 120)
 facing = 1
-
-[node name="Torch10" parent="Lights" unique_id=57853210 instance=ExtResource("5_ig2he")]
-position = Vector2(40, 120)
-facing = 2
-lit = false
 
 [node name="Torch11" parent="Lights" unique_id=509137604 instance=ExtResource("5_ig2he")]
 position = Vector2(152, 136)
@@ -319,6 +166,71 @@ position = Vector2(128, 80)
 facing = 4
 
 [node name="Items" type="Node2D" parent="." unique_id=1616782477]
+
+[node name="TorchLock" type="Node2D" parent="Items" unique_id=519889202]
+
+[node name="DoorLock" type="Node2D" parent="Items/TorchLock" unique_id=1797239460 node_paths=PackedStringArray("torches", "doors")]
+script = ExtResource("6_qsksy")
+torches = [NodePath("../WiredTorch/Torch"), NodePath("../WiredTorch2/Torch2"), NodePath("../WiredTorch3/Torch8"), NodePath("../WiredTorch4/Torch15"), NodePath("../WiredTorch5/Torch6")]
+doors = [NodePath("../../../Doors/DoorLeft")]
+save_id = "DoorLock"
+metadata/_custom_type_script = "uid://dd2g374y7248h"
+
+[node name="WiredTorch" type="Node2D" parent="Items/TorchLock" unique_id=1890540811]
+
+[node name="Wire" parent="Items/TorchLock/WiredTorch" unique_id=603625529 instance=ExtResource("wire_scene")]
+tile_map_data = PackedByteArray("AAABAAcAAQAAAAIAAAABAAYAAQAAAAMAAAA=")
+
+[node name="Torch" parent="Items/TorchLock/WiredTorch" unique_id=57853210 node_paths=PackedStringArray("wire") instance=ExtResource("5_ig2he")]
+position = Vector2(40, 120)
+facing = 2
+lit = false
+wire = NodePath("../Wire")
+
+[node name="WiredTorch2" type="Node2D" parent="Items/TorchLock" unique_id=814122713]
+
+[node name="Wire" parent="Items/TorchLock/WiredTorch2" unique_id=535090476 instance=ExtResource("wire_scene")]
+tile_map_data = PackedByteArray("AAABAAIAAQAAAAEAAAABAAMAAQAAAAMAAAA=")
+
+[node name="Torch2" parent="Items/TorchLock/WiredTorch2" unique_id=1895984912 node_paths=PackedStringArray("wire") instance=ExtResource("5_ig2he")]
+position = Vector2(40, 40)
+facing = 2
+lit = false
+wire = NodePath("../Wire")
+
+[node name="WiredTorch3" type="Node2D" parent="Items/TorchLock" unique_id=1454495155]
+
+[node name="Wire" parent="Items/TorchLock/WiredTorch3" unique_id=823770923 instance=ExtResource("wire_scene")]
+position = Vector2(-6, 0)
+tile_map_data = PackedByteArray("AAACAAUAAQAAAAMAAFADAAUAAQAAAAMAAFA=")
+
+[node name="Torch8" parent="Items/TorchLock/WiredTorch3" unique_id=1137127412 node_paths=PackedStringArray("wire") instance=ExtResource("5_ig2he")]
+position = Vector2(56, 88)
+wire = NodePath("../Wire")
+
+[node name="WiredTorch4" type="Node2D" parent="Items/TorchLock" unique_id=1391210288]
+
+[node name="Wire" parent="Items/TorchLock/WiredTorch4" unique_id=320063086 instance=ExtResource("wire_scene")]
+position = Vector2(-8, 0)
+tile_map_data = PackedByteArray("AAACAAMAAQAAAAEAAAADAAMAAQAAAAMAAFAEAAMAAQAAAAMAAFAFAAMAAQABAAIAAAAFAAIAAQAAAAMAAAAFAAEAAQAAAAEAAAAGAAEAAQAAAAMAAFAHAAEAAQAAAAMAAFAIAAEAAQAAAAMAAFAJAAEAAQAAAAMAAFAKAAEAAQABAAEAAAAKAAIAAQAAAAIAAAALAAIAAQAAAAMAAFAMAAIAAQABAAIAAAAMAAEAAQAAAAEAAAANAAEAAQAAAAMAAFAOAAEAAQABAAEAAAAOAAIAAQABAAIAAAA=")
+
+[node name="Torch15" parent="Items/TorchLock/WiredTorch4" unique_id=1158458465 node_paths=PackedStringArray("wire") instance=ExtResource("5_ig2he")]
+position = Vector2(216, 40)
+facing = 3
+lit = false
+wire = NodePath("../Wire")
+
+[node name="WiredTorch5" type="Node2D" parent="Items/TorchLock" unique_id=1374246585]
+
+[node name="Wire" parent="Items/TorchLock/WiredTorch5" unique_id=287208083 instance=ExtResource("wire_scene")]
+position = Vector2(-6, 0)
+tile_map_data = PackedByteArray("AAANAAgAAQAAAAMAAFAMAAgAAQAAAAMAAFALAAgAAQAAAAMAAFAKAAgAAQAAAAMAAFAJAAgAAQAAAAMAAFAIAAgAAQAAAAMAAFAHAAgAAQAAAAMAAFAGAAgAAQAAAAIAAAAGAAcAAQAAAAMAAAAGAAYAAQAAAAMAAAAGAAUAAQAAAAMAAAAGAAQAAQABAAEAAAAFAAQAAQAAAAMAAFAEAAQAAQAAAAMAAFADAAQAAQAAAAMAAFACAAQAAQAAAAMAAFAOAAgAAQABAAIAAAAOAAcAAQABAAEAAAA=")
+
+[node name="Torch6" parent="Items/TorchLock/WiredTorch5" unique_id=1781154456 node_paths=PackedStringArray("wire") instance=ExtResource("5_ig2he")]
+position = Vector2(216, 120)
+facing = 3
+lit = false
+wire = NodePath("../Wire")
 
 [node name="PlayerCharacter" parent="." unique_id=745586083 instance=ExtResource("9_4glf4")]
 unique_name_in_owner = true
