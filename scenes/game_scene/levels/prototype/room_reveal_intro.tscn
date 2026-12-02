@@ -60,7 +60,6 @@ exit_down_path = "uid://b77x7rtpyd2ln"
 exit_right_path = "uid://c0fa5i707h6ig"
 
 [node name="BackgroundDarknessModulate" type="CanvasModulate" parent="." unique_id=2118819926]
-visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="VoidCanvasLayer" type="CanvasLayer" parent="." unique_id=482607754]

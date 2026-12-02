@@ -163,7 +163,7 @@ lit = false
 position = Vector2(176, 24)
 
 [node name="Torch6" parent="Lights" unique_id=1781154456 instance=ExtResource("5_ddwif")]
-position = Vector2(216, 104)
+position = Vector2(216, 76)
 facing = 3
 
 [node name="Torch7" parent="Lights" unique_id=5426948 instance=ExtResource("5_ddwif")]
@@ -203,6 +203,7 @@ facing = 3
 [node name="Torch21" parent="Lights" unique_id=1134264119 instance=ExtResource("5_ddwif")]
 position = Vector2(200, 56)
 facing = 2
+lit = false
 
 [node name="Torch20" parent="Lights" unique_id=799314409 instance=ExtResource("5_ddwif")]
 position = Vector2(200, 104)
@@ -212,7 +213,6 @@ lit = false
 [node name="Torch15" parent="Lights" unique_id=1502573527 instance=ExtResource("5_ddwif")]
 position = Vector2(104, 104)
 facing = 2
-lit = false
 
 [node name="Torch16" parent="Lights" unique_id=955975170 instance=ExtResource("5_ddwif")]
 position = Vector2(152, 104)
@@ -224,60 +224,20 @@ facing = 3
 
 [node name="SpikesRight" type="Node2D" parent="Items/Spikes" unique_id=432223517]
 
-[node name="Spikes8" parent="Items/Spikes/SpikesRight" unique_id=1401490271 instance=ExtResource("6_813vu")]
-position = Vector2(152, 40)
-raised = true
-
-[node name="Spikes9" parent="Items/Spikes/SpikesRight" unique_id=184259293 instance=ExtResource("6_813vu")]
-position = Vector2(168, 40)
-raised = true
-
-[node name="Spikes10" parent="Items/Spikes/SpikesRight" unique_id=11892015 instance=ExtResource("6_813vu")]
-position = Vector2(184, 40)
-raised = true
-
 [node name="Spikes11" parent="Items/Spikes/SpikesRight" unique_id=223094924 instance=ExtResource("6_813vu")]
 position = Vector2(200, 40)
-raised = true
-
-[node name="Spikes12" parent="Items/Spikes/SpikesRight" unique_id=1122706989 instance=ExtResource("6_813vu")]
-position = Vector2(216, 40)
 raised = true
 
 [node name="Spikes13" parent="Items/Spikes/SpikesRight" unique_id=1674413890 instance=ExtResource("6_813vu")]
 position = Vector2(216, 56)
 raised = true
 
-[node name="Spikes14" parent="Items/Spikes/SpikesRight" unique_id=670438462 instance=ExtResource("6_813vu")]
-position = Vector2(216, 72)
-raised = true
-
-[node name="Spikes15" parent="Items/Spikes/SpikesRight" unique_id=1004660714 instance=ExtResource("6_813vu")]
-position = Vector2(216, 88)
-raised = true
-
 [node name="Spikes16" parent="Items/Spikes/SpikesRight" unique_id=450413718 instance=ExtResource("6_813vu")]
 position = Vector2(216, 104)
 raised = true
 
-[node name="Spikes17" parent="Items/Spikes/SpikesRight" unique_id=365594150 instance=ExtResource("6_813vu")]
-position = Vector2(216, 120)
-raised = true
-
 [node name="Spikes18" parent="Items/Spikes/SpikesRight" unique_id=58494173 instance=ExtResource("6_813vu")]
 position = Vector2(200, 120)
-raised = true
-
-[node name="Spikes19" parent="Items/Spikes/SpikesRight" unique_id=1246594071 instance=ExtResource("6_813vu")]
-position = Vector2(184, 120)
-raised = true
-
-[node name="Spikes20" parent="Items/Spikes/SpikesRight" unique_id=702241073 instance=ExtResource("6_813vu")]
-position = Vector2(168, 120)
-raised = true
-
-[node name="Spikes26" parent="Items/Spikes/SpikesRight" unique_id=1243005193 instance=ExtResource("6_813vu")]
-position = Vector2(152, 120)
 raised = true
 
 [node name="EnemyLock" type="Node2D" parent="Items" unique_id=1432038873 node_paths=PackedStringArray("enemies", "door")]

@@ -327,9 +327,9 @@ facing = 4
 [node name="TopSwitch" type="Node2D" parent="Items" unique_id=1630422086]
 position = Vector2(184, 40)
 
-[node name="Wire" parent="Items/TopSwitch" unique_id=603625529 instance=ExtResource("6_qp8ka")]
-position = Vector2(8, -8)
-tile_map_data = PackedByteArray("AAD/////AQAAAAEAAAACAAEAAQAAAAMAAAACAAAAAQAAAAMAAAACAP//AQABAAEAAAABAP//AQAAAAMAAFAAAP//AQAAAAMAAFA=")
+[node name="Wire" parent="Items/TopSwitch" unique_id=186840257 instance=ExtResource("6_qp8ka")]
+position = Vector2(8, 0)
+tile_map_data = PackedByteArray("AAD//wEAAQAAAAIAAAAAAAEAAQAAAAMAAFABAAEAAQAAAAMAAFD//wAAAQAAAAMAADA=")
 
 [node name="Switch" parent="Items/TopSwitch" unique_id=804133087 node_paths=PackedStringArray("wire") instance=ExtResource("7_irnok")]
 wire = NodePath("../Wire")
@@ -337,12 +337,12 @@ wire = NodePath("../Wire")
 [node name="BottomSwitch" type="Node2D" parent="Items" unique_id=546546984]
 position = Vector2(184, 120)
 
+[node name="Wire" parent="Items/BottomSwitch" unique_id=603625529 instance=ExtResource("6_qp8ka")]
+position = Vector2(8, -16)
+tile_map_data = PackedByteArray("AAD/////AQAAAAEAAAABAP//AQAAAAMAAFAAAP//AQAAAAMAAFD//wAAAQAAAAMAAAA=")
+
 [node name="Switch" parent="Items/BottomSwitch" unique_id=317276928 node_paths=PackedStringArray("wire") instance=ExtResource("7_irnok")]
 wire = NodePath("../Wire")
-
-[node name="Wire" parent="Items/BottomSwitch" unique_id=186840257 instance=ExtResource("6_qp8ka")]
-position = Vector2(8, -8)
-tile_map_data = PackedByteArray("AAD//wEAAQAAAAIAAAAAAAEAAQAAAAMAAFABAAEAAQAAAAMAAFACAP//AQAAAAMAADACAAAAAQAAAAMAADACAAEAAQABAAIAAAA=")
 
 [node name="DoorLock" type="Node2D" parent="Items" unique_id=2135025803 node_paths=PackedStringArray("switches", "doors")]
 script = ExtResource("8_wv60e")

@@ -237,7 +237,6 @@ save_id = "SpellEquipGate"
 [node name="DoorLock" parent="Items" unique_id=1759547504 node_paths=PackedStringArray("switches", "doors") instance=ExtResource("10_86cpi")]
 switches = [NodePath("../SwitchTopRight/Switch"), NodePath("../SwitchBottomRight/Switch")]
 doors = [null, NodePath("../../Doors/ChallengeDoor")]
-save_id = "DoorLock"
 
 [node name="SwitchTopRight" type="Node2D" parent="Items" unique_id=288643290]
 position = Vector2(200, 40)
@@ -280,7 +279,6 @@ tile_map_data = PackedByteArray("AAD1////AQAAAAEAAAD2////AQAAAAMAAFD3////AQABAAE
 script = ExtResource("14_wrbx0")
 enemies = [NodePath("../../EnemySkeleton")]
 door = NodePath("../../Doors/DoorRight")
-save_id = "EnemyLock"
 metadata/_custom_type_script = "uid://c5c1ethef3q6c"
 
 [node name="DetectionAreas" type="Node2D" parent="." unique_id=1135695816]
