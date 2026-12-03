@@ -50,10 +50,10 @@ collision_mask = 12
 script = ExtResource("1_script")
 damage = 0.0
 toggles_switches = true
-rings_bells = true
-push_distance = 16.0
-pulses = false
 homing_turn_rate = 8.0
+rings_bells = true
+push_distance = 32.0
+pulses = false
 catches_fire = true
 fire_damage = 25.0
 
@@ -74,7 +74,7 @@ modulate = Color(0.88, 0.9, 0.95, 1)
 scale = Vector2(0.03, 0.03)
 texture = ExtResource("2_star")
 
-[node name="FireLight" type="PointLight2D" parent="Visual"]
+[node name="FireLight" type="PointLight2D" parent="Visual" unique_id=1778227908]
 unique_name_in_owner = true
 enabled = false
 color = Color(1, 0.5, 0.15, 1)

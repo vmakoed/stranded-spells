@@ -276,7 +276,6 @@ theme_override_constants/separation = 24
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
-slot = 1
 grow_anchor = Vector2(0, 1)
 
 [node name="GridContainer" type="GridContainer" parent="MarginContainer/SpellBoxContainer/LeftMagicCircle" unique_id=228550208]
@@ -367,6 +366,7 @@ theme_override_constants/separation = 24
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
+slot = 1
 grow_anchor = Vector2(1, 1)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/SpellBoxContainer/RightMagicCircle" unique_id=2054578548]

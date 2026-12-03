@@ -32,9 +32,22 @@ signal reveal_changed(active: bool)
 
 
 var reveal_active := false
+var _reveal_timer: SceneTreeTimer
 
 
-func set_reveal(active: bool) -> void:
-	if reveal_active == active: return
+func set_reveal(active: bool, duration := 0.0) -> void:
+	var timed := active and duration > 0.0
+	if reveal_active == active and not timed: return
 	reveal_active = active
+	_reveal_timer = null
+	if timed:
+		var timer := get_tree().create_timer(duration, false)
+		_reveal_timer = timer
+		timer.timeout.connect(func():
+			if _reveal_timer == timer: set_reveal(false))
 	reveal_changed.emit(active)
+
+
+func reveal_time_left() -> float:
+	if _reveal_timer == null: return INF
+	return _reveal_timer.time_left

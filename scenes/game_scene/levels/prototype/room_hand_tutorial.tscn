@@ -218,8 +218,8 @@ position = Vector2(104, 56)
 facing = 4
 
 [node name="Torch14" parent="Lights" unique_id=2071679717 instance=ExtResource("5_rdnom")]
-position = Vector2(156, 80)
-facing = 4
+position = Vector2(164, 80)
+facing = 1
 
 [node name="Items" type="Node2D" parent="." unique_id=1616782477]
 

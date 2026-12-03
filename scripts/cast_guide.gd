@@ -123,8 +123,8 @@ func _prior_spells() -> int:
 
 
 func _prepare_holds() -> String:
-	if _prior_spells() <= 0: return "{%s}: right-hand spell" % CastInputPanel.HOLD_LABELS[0]
-	return "{%s}: left-hand spell" % CastInputPanel.HOLD_LABELS[1]
+	var slot := 0 if _prior_spells() <= 0 else 1
+	return "{%s}: %s-hand spell" % [CastInputPanel.HOLD_LABELS[slot], CastInputPanel.HAND_NAMES[slot]]
 
 
 func _set_drawing(drawing: bool) -> void:

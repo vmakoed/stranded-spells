@@ -91,10 +91,12 @@ const SPELL_SEQUENCES: Dictionary[Spell, Array] = {
 
 const CAST_COOLDOWN = 0.3
 const SPELL_COOLDOWNS: Dictionary[Spell, float] = {
+	Spell.HAND: 1.0,
 	Spell.MAGIC_MISSILE: 1.0,
 	Spell.MISTY_STEP: 0.5,
 	Spell.SHIELD: 0.5,
-	Spell.TAKEDOWN: 1.0
+	Spell.TAKEDOWN: 1.0,
+	Spell.REVEAL: 5.0
 }
 const SHOT_COOLDOWN = 0.15
 const SPELL_CHARGES: Dictionary[Spell, int] = {
@@ -102,10 +104,11 @@ const SPELL_CHARGES: Dictionary[Spell, int] = {
 }
 
 const SLOT_COUNT = 2
-const HOLD_ACTIONS: Array[StringName] = [&"cast_hold_secondary", &"cast_hold"]
-const FIRE_ACTIONS: Array[StringName] = [&"cast_secondary", &"basic_attack"]
-const HOLD_LABELS: Array[String] = ["RB", "LB"]
-const FIRE_LABELS: Array[String] = ["RT", "LT"]
+const HOLD_ACTIONS: Array[StringName] = [&"cast_hold", &"cast_hold_secondary"]
+const FIRE_ACTIONS: Array[StringName] = [&"basic_attack", &"cast_secondary"]
+const HOLD_LABELS: Array[String] = ["LB", "RB"]
+const FIRE_LABELS: Array[String] = ["LT", "RT"]
+const HAND_NAMES: Array[String] = ["left", "right"]
 
 
 static var known_spells: Array[Spell] = []
@@ -165,6 +168,7 @@ func _set_spells_unlocked(new_value: bool) -> void:
 		return
 	var was_casting := casting
 	casting = false
+	for timer in _cast_timers: timer.stop()
 	_clear_spell_sequence()
 	_unequip_all()
 	if was_casting: GameUIBridge.cast_mode_changed.emit(false, _active_slot)
@@ -187,7 +191,8 @@ func _on_player_alive_changed(alive: bool) -> void:
 
 func _on_level_ready() -> void:
 	for slot in SLOT_COUNT:
-		if _cast_timers[slot].is_stopped(): _equip(slot)
+		_cast_timers[slot].stop()
+		_equip(slot)
 
 
 func _refresh_unlock() -> void:

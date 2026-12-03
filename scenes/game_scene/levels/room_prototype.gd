@@ -319,7 +319,7 @@ func _on_spell_reset() -> void:
 
 func _on_spell_casted(slot: int, spell: CastInputPanel.Spell) -> void:
 	if spell == CastInputPanel.Spell.REVEAL:
-		GameUIBridge.set_reveal(true)
+		GameUIBridge.set_reveal(true, CastInputPanel.SPELL_COOLDOWNS[CastInputPanel.Spell.REVEAL])
 		return
 	if spell == CastInputPanel.Spell.ATTACK_AREA:
 		var burst := _take_preview_spell(slot) as SpellAreaBurst

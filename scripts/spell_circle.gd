@@ -74,6 +74,7 @@ func _ready() -> void:
 	GameUIBridge.cast_cooldown_started.connect(_on_cast_cooldown_started)
 	GameUIBridge.cast_mode_changed.connect(_on_cast_mode_changed)
 	GameUIBridge.spell_sequence_changed.connect(_on_spell_sequence_changed)
+	GameUIBridge.level_ready.connect(_stop_cooldown)
 	_on_spells_changed(CastInputPanel.known_spells)
 	_show_spell(null)
 	_refresh_icons()
