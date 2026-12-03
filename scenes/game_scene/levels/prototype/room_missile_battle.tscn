@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cho8hqa06olvr" path="res://scenes/game_scene/levels/room_prototype.gd" id="1_b715a"]
 [ext_resource type="TileSet" uid="uid://clwm1phke85pj" path="res://resources/void_tile_set.tres" id="2_7gx0w"]
-[ext_resource type="Texture2D" uid="uid://nbrfwy0vdhwt" path="res://assets/textures/Dungeon_Tileset.png" id="3_6arq2"]
-[ext_resource type="TileSet" uid="uid://dved4vpgrpkcq" path="res://resources/pit_tile_set.tres" id="4_wpkp8"]
+[ext_resource type="TileSet" uid="uid://cqpxtj0a2etkf" path="res://resources/dungeon_tile_set.tres" id="3_b715a"]
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="5_vf3bw"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="6_gdp3n"]
 [ext_resource type="PackedScene" uid="uid://lkn7i7jtyyfq" path="res://scenes/breakable_wall.tscn" id="7_7gx0w"]
@@ -14,138 +13,6 @@
 [ext_resource type="Shader" uid="uid://qork5vdhnrpy" path="res://assets/shaders/recolor.gdshader" id="11_lj0jj"]
 [ext_resource type="Texture2D" uid="uid://d17l3xcfuqe4q" path="res://assets/textures/magic-circl-v2.png" id="12_n3i24"]
 [ext_resource type="Texture2D" uid="uid://do3ax0uho35yx" path="res://assets/textures/magic-circle-mini-v1.png" id="13_0d0e1"]
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_crmjo"]
-texture = ExtResource("3_6arq2")
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:0/0 = 0
-2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:0/0 = 0
-3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:0/0 = 0
-4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-5:0/0 = 0
-5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:0/0 = 0
-7:0/0 = 0
-8:0/0 = 0
-9:0/0 = 0
-0:1/0 = 0
-0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:1/0 = 0
-2:1/0 = 0
-3:1/0 = 0
-4:1/0 = 0
-5:1/0 = 0
-5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:1/0 = 0
-7:1/0 = 0
-8:1/0 = 0
-9:1/0 = 0
-0:2/0 = 0
-0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:2/0 = 0
-2:2/0 = 0
-3:2/0 = 0
-4:2/0 = 0
-5:2/0 = 0
-5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:2/0 = 0
-7:2/0 = 0
-8:2/0 = 0
-9:2/0 = 0
-0:3/0 = 0
-0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:3/0 = 0
-2:3/0 = 0
-3:3/0 = 0
-4:3/0 = 0
-5:3/0 = 0
-5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:3/0 = 0
-7:3/0 = 0
-8:3/0 = 0
-9:3/0 = 0
-0:4/0 = 0
-0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:4/0 = 0
-1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:4/0 = 0
-2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:4/0 = 0
-3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:4/0 = 0
-4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-5:4/0 = 0
-5:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:4/0 = 0
-7:4/0 = 0
-8:4/0 = 0
-9:4/0 = 0
-0:5/0 = 0
-0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:5/0 = 0
-1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:5/0 = 0
-2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:5/0 = 0
-3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:5/0 = 0
-4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-5:5/0 = 0
-5:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:5/0 = 0
-7:5/0 = 0
-8:5/0 = 0
-9:5/0 = 0
-0:6/0 = 0
-1:6/0 = 0
-2:6/0 = 0
-3:6/0 = 0
-4:6/0 = 0
-5:6/0 = 0
-6:6/0 = 0
-7:6/0 = 0
-8:6/0 = 0
-9:6/0 = 0
-0:7/0 = 0
-1:7/0 = 0
-2:7/0 = 0
-3:7/0 = 0
-4:7/0 = 0
-5:7/0 = 0
-6:7/0 = 0
-7:7/0 = 0
-8:7/0 = 0
-9:7/0 = 0
-0:8/0 = 0
-1:8/0 = 0
-2:8/0 = 0
-3:8/0 = 0
-4:8/0 = 0
-5:8/0 = 0
-6:8/0 = 0
-7:8/0 = 0
-8:8/0 = 0
-9:8/0 = 0
-0:9/0 = 0
-1:9/0 = 0
-2:9/0 = 0
-3:9/0 = 0
-4:9/0 = 0
-5:9/0 = 0
-6:9/0 = 0
-7:9/0 = 0
-8:9/0 = 0
-9:9/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_1onhq"]
-physics_layer_0/collision_layer = 4
-physics_layer_0/collision_mask = 0
-sources/0 = SubResource("TileSetAtlasSource_crmjo")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1onhq"]
 size = Vector2(32, 3.2000003)
@@ -209,13 +76,8 @@ rendering_quadrant_size = 1
 
 [node name="BackgroundTileMapLayer" type="TileMapLayer" parent="." unique_id=1494177456]
 position = Vector2(128, 80)
-tile_map_data = PackedByteArray("AAD8/wAAAAAGAAAAAAD8/wEAAAAGAAEAAAD8/wIAAAAGAAIAAAD9/wAAAAAHAAAAAAD9/wEAAAAHAAEAAAD9/wIAAAAHAAIAAAD+/wAAAAAIAAAAAAD+/wEAAAAIAAEAAAD+/wIAAAAIAAIAAAD//wAAAAAJAAAAAAD//wEAAAAJAAEAAAD//wIAAAAJAAIAAAAAAAAAAAAGAAAAAAAAAAEAAAAGAAEAAAAAAAIAAAAGAAIAAAABAAAAAAAHAAAAAAABAAEAAAAHAAEAAAABAAIAAAAHAAIAAAACAAAAAAAIAAAAAAACAAEAAAAIAAEAAAACAAIAAAAIAAIAAAADAAAAAAAJAAAAAAADAAEAAAAJAAEAAAADAAIAAAAJAAIAAAAAAP3/AAAGAAAAAAAAAP7/AAAGAAEAAAAAAP//AAAGAAIAAAABAP3/AAAHAAAAAAABAP7/AAAHAAEAAAABAP//AAAHAAIAAAACAP3/AAAIAAAAAAACAP7/AAAIAAEAAAACAP//AAAIAAIAAAADAP3/AAAJAAAAAAADAP7/AAAJAAEAAAADAP//AAAJAAIAAAD8//3/AAAGAAAAAAD8//7/AAAGAAEAAAD8////AAAGAAIAAAD9//3/AAAHAAAAAAD9//7/AAAHAAEAAAD9////AAAHAAIAAAD+//3/AAAIAAAAAAD+//7/AAAIAAEAAAD+////AAAIAAIAAAD///3/AAAJAAAAAAD///7/AAAJAAEAAAD/////AAAJAAIAAAD5/wEAAAAFAAUAAAD5//7/AAAEAAAAAAAGAP7/AAABAAAAAAAGAP//AAAIAAEAAAAGAAAAAAAIAAIAAAAAAAMAAAADAAIAAAAAAAUAAAAIAAEAAAABAAMAAAAEAAUAAAABAAUAAAAFAAIAAAACAAMAAAADAAQAAAADAAMAAAAEAAQAAAD8/wMAAAABAAQAAAD9/wMAAAACAAQAAAD+/wMAAAAFAAUAAAD+/wUAAAAAAAEAAAD//wMAAAACAAIAAAD//wUAAAAHAAEAAAD8//z/AAABAAAAAAD9//z/AAACAAAAAAD+//r/AAAAAAMAAAD+//z/AAADAAAAAAD///r/AAAHAAEAAAD///z/AAAHAAEAAAAAAPr/AAAIAAEAAAAAAPz/AAAIAAEAAAABAPr/AAAFAAMAAAABAPz/AAACAAAAAAACAPz/AAADAAAAAAADAPz/AAAEAAAAAAD+/wYAAAAAAAQAAAABAAYAAAAFAAQAAAD///n/AAACAAAAAAAAAPn/AAADAAAAAAD+//n/AAAAAAAAAAABAPn/AAAFAAAAAAD//wYAAAACAAQAAAAAAAYAAAADAAQAAAD5////AAAGAAIAAAD5/wAAAAAGAAIAAAD7/wMAAAACAAQAAAAEAAMAAAAEAAQAAAAEAPz/AAADAAAAAAD7//z/AAADAAAAAAD7//3/AAAJAAAAAAD7//7/AAAJAAEAAAD7////AAAJAAIAAAD7/wAAAAAJAAAAAAD7/wEAAAAJAAEAAAD7/wIAAAAJAAIAAAAEAP3/AAAGAAAAAAAEAP7/AAAGAAEAAAAEAP//AAAGAAIAAAAEAAAAAAAGAAAAAAAEAAEAAAAGAAEAAAAEAAIAAAAGAAIAAAD+//v/AAAAAAAAAAABAPv/AAAFAAMAAAD+/wQAAAAAAAEAAAABAAQAAAAFAAIAAAD///v/AAACAAIAAAAAAPv/AAADAAIAAAD//wQAAAACAAIAAAAAAAQAAAADAAIAAAD5//z/AAAAAAAAAAD5//3/AAAAAAIAAAD5/wIAAAAAAAIAAAD5/wMAAAAAAAQAAAAGAPz/AAAFAAAAAAAGAP3/AAAFAAIAAAAGAAIAAAAFAAEAAAAGAAMAAAAFAAQAAAD6//z/AAADAAAAAAD6/wMAAAABAAQAAAAFAAMAAAADAAQAAAAFAPz/AAADAAAAAAD6//3/AAAIAAAAAAD6//7/AAAIAAEAAAD6////AAAIAAIAAAD6/wAAAAAIAAAAAAD6/wEAAAAIAAEAAAD6/wIAAAAIAAIAAAAFAP3/AAAIAAAAAAAFAP7/AAAIAAEAAAAFAP//AAAIAAIAAAAFAAAAAAAIAAAAAAAFAAEAAAAIAAEAAAAFAAIAAAAIAAIAAAAGAAEAAAAEAAUAAAAHAP7/AAACAAAAAAAHAP//AAAIAAEAAAAHAAAAAAAIAAIAAAAHAAEAAAACAAQAAAAIAP7/AAADAAAAAAAIAP//AAAJAAEAAAAIAAAAAAAJAAIAAAAIAAEAAAADAAQAAAAJAP7/AAAEAAAAAAAJAP//AAAIAAEAAAAJAAAAAAAIAAIAAAAJAAEAAAAEAAQAAAAKAP7/AAAFAAEAAAAKAP//AAAFAAIAAAAKAAAAAAAFAAMAAAAKAAEAAAAFAAQAAAD1//7/AAAAAAEAAAD1////AAAAAAIAAAD1/wAAAAAAAAMAAAD1/wEAAAAAAAQAAAD2//7/AAABAAAAAAD2////AAAIAAAAAAD2/wAAAAAIAAEAAAD2/wEAAAADAAQAAAD3//7/AAACAAAAAAD3////AAAGAAEAAAD3/wAAAAAGAAIAAAD3/wEAAAAEAAQAAAD4//7/AAADAAAAAAD4////AAAHAAEAAAD4/wAAAAAHAAIAAAD4/wEAAAADAAQAAAACAPf/AAAAAAEAAAACAPj/AAAAAAIAAAACAPn/AAAAAAMAAAACAPr/AAAAAAQAAAADAPf/AAABAAAAAAADAPj/AAAIAAAAAAADAPn/AAAIAAEAAAADAPr/AAADAAQAAAAEAPf/AAACAAAAAAAEAPj/AAAGAAEAAAAEAPn/AAAGAAIAAAAEAPr/AAAEAAQAAAAFAPf/AAADAAAAAAAFAPj/AAAHAAEAAAAFAPn/AAAHAAIAAAAFAPr/AAADAAQAAAAGAPf/AAAEAAAAAAAGAPj/AAAGAAIAAAAGAPn/AAAGAAIAAAAGAPr/AAAFAAUAAAA=")
-tile_set = SubResource("TileSet_1onhq")
-
-[node name="PitTileMapLayer" type="TileMapLayer" parent="." unique_id=1902175138]
-position = Vector2(144, 0)
-tile_map_data = PackedByteArray("AAD+/wUAAAAIAAcAAAD//wUAAAAIAAcAAAD//wQAAAAIAAcAAAD+/wQAAAAIAAcAAAD5/wIAAAAIAAcAAAD5/wMAAAAIAAcAAAD6/wMAAAAIAAcAAAD6/wIAAAAIAAcAAAD5/wYAAAAIAAcAAAD5/wcAAAAIAAcAAAD6/wcAAAAIAAcAAAD6/wYAAAAIAAcAAAADAAYAAAAIAAcAAAADAAcAAAAIAAcAAAAEAAYAAAAIAAcAAAAEAAcAAAAIAAcAAAADAAIAAAAIAAcAAAADAAMAAAAIAAcAAAAEAAIAAAAIAAcAAAAEAAMAAAAIAAcAAAA=")
-tile_set = ExtResource("4_wpkp8")
+tile_map_data = PackedByteArray("AAD8/wAAAAAGAAAAAAD8/wEAAAAIAAcAAAD8/wIAAAAIAAcAAAD9/wAAAAAHAAAAAAD9/wEAAAAIAAcAAAD9/wIAAAAIAAcAAAD+/wAAAAAIAAAAAAD+/wEAAAAIAAEAAAD+/wIAAAAIAAIAAAD//wAAAAAIAAEAAAD//wEAAAAJAAEAAAD//wIAAAAJAAIAAAAAAAAAAAAJAAEAAAAAAAEAAAAGAAEAAAAAAAIAAAAGAAIAAAABAAAAAAAHAAAAAAABAAEAAAAHAAEAAAABAAIAAAAHAAIAAAACAAAAAAAIAAAAAAACAAEAAAAIAAcAAAACAAIAAAAIAAcAAAADAAAAAAAJAAAAAAADAAEAAAAIAAcAAAADAAIAAAAIAAcAAAAAAP3/AAAGAAAAAAAAAP7/AAAGAAEAAAAAAP//AAAJAAAAAAABAP3/AAAHAAAAAAABAP7/AAAHAAEAAAABAP//AAAHAAIAAAACAP3/AAAIAAcAAAACAP7/AAAIAAcAAAACAP//AAAIAAIAAAADAP3/AAAIAAcAAAADAP7/AAAIAAcAAAADAP//AAAJAAIAAAD8//3/AAAIAAcAAAD8//7/AAAIAAcAAAD8////AAAGAAIAAAD9//3/AAAIAAcAAAD9//7/AAAIAAcAAAD9////AAAHAAIAAAD+//3/AAAIAAAAAAD+//7/AAAIAAEAAAD+////AAAIAAIAAAD///3/AAAJAAAAAAD///7/AAAJAAEAAAD/////AAAIAAAAAAAGAP//AAAIAAEAAAAGAAAAAAAIAAIAAAAAAAMAAAADAAIAAAAAAAUAAAAIAAEAAAABAAMAAAAEAAUAAAABAAUAAAAFAAIAAAACAAMAAAAEAAQAAAADAAMAAAADAAQAAAD8/wMAAAABAAQAAAD9/wMAAAACAAQAAAD+/wMAAAAFAAUAAAD+/wUAAAAAAAEAAAD//wMAAAACAAIAAAD//wUAAAAHAAEAAAD8//z/AAADAAAAAAD9//z/AAADAAAAAAD+//r/AAAAAAMAAAD+//z/AAADAAAAAAD///r/AAAHAAEAAAD///z/AAAHAAEAAAAAAPr/AAAIAAEAAAAAAPz/AAAIAAEAAAABAPr/AAAFAAMAAAABAPz/AAACAAAAAAACAPz/AAADAAAAAAADAPz/AAADAAAAAAD+/wYAAAAAAAQAAAABAAYAAAAFAAQAAAD///n/AAACAAAAAAAAAPn/AAADAAAAAAD+//n/AAAAAAAAAAABAPn/AAAFAAAAAAD//wYAAAACAAQAAAAAAAYAAAADAAQAAAD5////AAAGAAIAAAD5/wAAAAAGAAIAAAD7////AAAJAAIAAAD7/wAAAAAJAAAAAAAEAP//AAAGAAIAAAAEAAAAAAAGAAAAAAD+//v/AAAAAAAAAAABAPv/AAAFAAMAAAD+/wQAAAAAAAEAAAABAAQAAAAFAAIAAAD///v/AAACAAIAAAAAAPv/AAADAAIAAAD//wQAAAACAAIAAAAAAAQAAAADAAIAAAD6////AAAIAAIAAAD6/wAAAAAIAAAAAAAFAP//AAAIAAIAAAAFAAAAAAAIAAAAAAAHAP7/AAACAAAAAAAHAP//AAAIAAEAAAAHAAAAAAAIAAIAAAAHAAEAAAADAAQAAAAIAP7/AAADAAAAAAAIAP//AAAJAAEAAAAIAAAAAAAJAAIAAAAIAAEAAAADAAQAAAAJAP7/AAAEAAAAAAAJAP//AAAIAAEAAAAJAAAAAAAIAAIAAAAJAAEAAAAEAAQAAAAKAP7/AAAFAAEAAAAKAP//AAAFAAIAAAAKAAAAAAAFAAMAAAAKAAEAAAAFAAQAAAD1//7/AAAAAAEAAAD1////AAAAAAIAAAD1/wAAAAAAAAMAAAD1/wEAAAAAAAQAAAD2//7/AAABAAAAAAD2////AAAIAAAAAAD2/wAAAAAIAAEAAAD2/wEAAAADAAQAAAD3//7/AAACAAAAAAD3////AAAGAAEAAAD3/wAAAAAGAAIAAAD3/wEAAAAEAAQAAAD4//7/AAADAAAAAAD4////AAAHAAEAAAD4/wAAAAAHAAIAAAD4/wEAAAADAAQAAAACAPf/AAAAAAEAAAACAPj/AAAAAAIAAAACAPn/AAAAAAMAAAACAPr/AAAAAAQAAAADAPf/AAABAAAAAAADAPj/AAAIAAAAAAADAPn/AAAIAAEAAAADAPr/AAADAAQAAAAEAPf/AAACAAAAAAAEAPj/AAAGAAEAAAAEAPn/AAAGAAIAAAAEAPr/AAAEAAQAAAAFAPf/AAADAAAAAAAFAPj/AAAHAAEAAAAFAPn/AAAHAAIAAAAFAPr/AAADAAQAAAAGAPf/AAAEAAAAAAAGAPj/AAAGAAIAAAAGAPn/AAAGAAIAAAAGAPr/AAAFAAUAAAD7//z/AAAAAAAAAAD7//3/AAAAAAIAAAD7//7/AAAEAAAAAAD7/wEAAAAFAAUAAAD7/wIAAAAAAAIAAAD7/wMAAAAAAAQAAAAEAAEAAAAEAAUAAAAEAAIAAAAFAAEAAAAEAAMAAAAFAAQAAAAEAPz/AAAFAAAAAAAEAP3/AAAFAAIAAAAEAP7/AAABAAAAAAAFAP7/AAAEAAAAAAAGAP7/AAAEAAAAAAD5//7/AAAEAAAAAAD6//7/AAAEAAAAAAD5/wEAAAACAAQAAAD6/wEAAAADAAQAAAAGAAEAAAADAAQAAAAFAAEAAAACAAQAAAA=")
+tile_set = ExtResource("3_b715a")
 
 [node name="Doors" type="Node2D" parent="." unique_id=2026921580]
 
@@ -292,35 +154,31 @@ position = Vector2(248, 80)
 
 [node name="Torch" parent="Lights" unique_id=1134264119 instance=ExtResource("6_gdp3n")]
 position = Vector2(104, 24)
-
-[node name="Torch2" parent="Lights" unique_id=1895984912 instance=ExtResource("6_gdp3n")]
-position = Vector2(56, 24)
+lit = false
 
 [node name="Torch3" parent="Lights" unique_id=2051964530 instance=ExtResource("6_gdp3n")]
 position = Vector2(152, 24)
 
-[node name="Torch4" parent="Lights" unique_id=186212970 instance=ExtResource("6_gdp3n")]
-position = Vector2(200, 24)
-
 [node name="Torch5" parent="Lights" unique_id=330751375 instance=ExtResource("6_gdp3n")]
-position = Vector2(216, 56)
+position = Vector2(184, 56)
 facing = 3
 
 [node name="Torch6" parent="Lights" unique_id=1781154456 instance=ExtResource("6_gdp3n")]
-position = Vector2(216, 104)
+position = Vector2(184, 104)
 facing = 3
 
 [node name="Torch7" parent="Lights" unique_id=5426948 instance=ExtResource("6_gdp3n")]
-position = Vector2(40, 56)
+position = Vector2(72, 56)
 facing = 2
 
 [node name="Torch8" parent="Lights" unique_id=1314829248 instance=ExtResource("6_gdp3n")]
-position = Vector2(40, 104)
+position = Vector2(72, 104)
 facing = 2
 
 [node name="Torch9" parent="Lights" unique_id=898369597 instance=ExtResource("6_gdp3n")]
 position = Vector2(56, 136)
 facing = 1
+lit = false
 
 [node name="Torch10" parent="Lights" unique_id=57853210 instance=ExtResource("6_gdp3n")]
 position = Vector2(104, 136)
@@ -329,23 +187,21 @@ facing = 1
 [node name="Torch11" parent="Lights" unique_id=509137604 instance=ExtResource("6_gdp3n")]
 position = Vector2(152, 136)
 facing = 1
+lit = false
 
 [node name="Torch12" parent="Lights" unique_id=14297942 instance=ExtResource("6_gdp3n")]
 position = Vector2(200, 136)
 facing = 1
-
-[node name="Torch13" parent="Lights" unique_id=994516951 instance=ExtResource("6_gdp3n")]
-position = Vector2(104, 80)
-facing = 4
+lit = false
 
 [node name="Torch14" parent="Lights" unique_id=2071679717 instance=ExtResource("6_gdp3n")]
-position = Vector2(156, 80)
+position = Vector2(128, 80)
 facing = 4
 
 [node name="Items" type="Node2D" parent="." unique_id=1616782477]
 
 [node name="BreakableWall" parent="Items" unique_id=2074167721 instance=ExtResource("7_7gx0w")]
-position = Vector2(24, 80)
+position = Vector2(40, 80)
 save_id = "BreakableWall"
 
 [node name="DetectionAreas" type="Node2D" parent="." unique_id=83575388]
@@ -377,24 +233,13 @@ shape = SubResource("RectangleShape2D_wpkp8")
 
 [node name="EnemyLock" type="Node2D" parent="." unique_id=672007517 node_paths=PackedStringArray("enemies", "door")]
 script = ExtResource("7_b715a")
-enemies = [NodePath("../EnemySkeleton"), NodePath("../EnemySkeleton2"), NodePath("../EnemySkeleton3")]
+enemies = [NodePath("../EnemySkeleton")]
 door = NodePath("../Doors/DoorDown")
 save_id = "EnemyLock"
 
 [node name="EnemySkeleton" parent="." unique_id=297279986 node_paths=PackedStringArray("player") instance=ExtResource("8_acajp")]
 position = Vector2(176, 52)
 player = NodePath("../PlayerCharacter")
-shielded = false
-
-[node name="EnemySkeleton2" parent="." unique_id=1618245479 node_paths=PackedStringArray("player") instance=ExtResource("8_acajp")]
-position = Vector2(208, 80)
-player = NodePath("../PlayerCharacter")
-shielded = false
-
-[node name="EnemySkeleton3" parent="." unique_id=1518699038 node_paths=PackedStringArray("player") instance=ExtResource("8_acajp")]
-position = Vector2(172, 112)
-player = NodePath("../PlayerCharacter")
-shielded = false
 
 [node name="PlayerCharacter" parent="." unique_id=745586083 instance=ExtResource("9_6x1x0")]
 unique_name_in_owner = true
