@@ -315,11 +315,6 @@ func _on_spell_equipped(slot: int, spell: CastInputPanel.Spell) -> void:
 		_place_projectile(projectile)
 		projectile.manifest()
 		_preview_spells[slot] = projectile
-	elif spell == CastInputPanel.Spell.HAND:
-		var hand := _setup_hand()
-		_place_projectile(hand)
-		hand.manifest()
-		_preview_spells[slot] = hand
 	elif spell == CastInputPanel.Spell.HEAL:
 		var heal := _setup_heal()
 		heal.manifest()
