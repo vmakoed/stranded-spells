@@ -37,6 +37,8 @@ func _apply_axis() -> void:
 	var step := Vector2(0.0, TILE_HALF) if axis == Axis.VERTICAL else Vector2(TILE_HALF, 0.0)
 	$Sprites/Top.position = -step
 	$Sprites/Bottom.position = step
+	for sprite: Sprite2D in sprites.get_children():
+		sprite.get_node("Cracks").rotation = 0.0 if axis == Axis.VERTICAL else -PI / 2.0
 	collision_shape.rotation = 0.0 if axis == Axis.VERTICAL else PI / 2.0
 
 
@@ -47,6 +49,7 @@ func takedown() -> void:
 	collision_shape.set_deferred("disabled", true)
 	for sprite: Sprite2D in sprites.get_children():
 		(sprite.material as ShaderMaterial).set_shader_parameter("flash_amount", 1.0)
+		sprite.get_node("Cracks").hide()
 	await get_tree().create_timer(BREAK_FLASH_HOLD).timeout
 	for sprite: Sprite2D in sprites.get_children():
 		var shatter: DeathShatter = DEATH_SHATTER_SCENE.instantiate()

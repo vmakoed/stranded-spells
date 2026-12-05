@@ -194,6 +194,9 @@ position = Vector2(200, 136)
 facing = 1
 lit = false
 
+[node name="Torch13" parent="Lights" unique_id=1122455230 instance=ExtResource("6_gdp3n")]
+position = Vector2(24, 56)
+
 [node name="Torch14" parent="Lights" unique_id=2071679717 instance=ExtResource("6_gdp3n")]
 position = Vector2(128, 80)
 facing = 4
