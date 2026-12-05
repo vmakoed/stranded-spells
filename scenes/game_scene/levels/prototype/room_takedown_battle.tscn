@@ -6,8 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="4_tw2ai"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_vb24j"]
 [ext_resource type="FontFile" uid="uid://c32iuskff7ulq" path="res://assets/fonts/kenney_mini_square.ttf" id="6_366ka"]
+[ext_resource type="Script" uid="uid://cu24y318hwrpn" path="res://scripts/revealable.gd" id="7_s5kls"]
 [ext_resource type="Script" uid="uid://c5c1ethef3q6c" path="res://scripts/enemy_lock.gd" id="7_u6kre"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="9_qlod0"]
+[ext_resource type="PackedScene" uid="uid://c7rbtr625c7g7" path="res://scenes/reveal_hint.tscn" id="9_s5kls"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="10_ih46b"]
 [ext_resource type="Shader" uid="uid://qork5vdhnrpy" path="res://assets/shaders/recolor.gdshader" id="11_16xg1"]
 [ext_resource type="Texture2D" uid="uid://d17l3xcfuqe4q" path="res://assets/textures/magic-circl-v2.png" id="12_wsfvb"]
@@ -155,23 +157,6 @@ position = Vector2(248, 80)
 [node name="Torch" parent="Lights" unique_id=1134264119 instance=ExtResource("5_vb24j")]
 position = Vector2(88, 56)
 
-[node name="Text" type="RichTextLabel" parent="Lights/Torch" unique_id=1799889759]
-unique_name_in_owner = true
-use_parent_material = true
-offset_left = -24.0
-offset_top = 56.0
-offset_right = 111.0
-offset_bottom = 72.0
-mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.21, 1)
-theme_override_constants/outline_size = 1
-theme_override_fonts/normal_font = ExtResource("6_366ka")
-theme_override_font_sizes/normal_font_size = 8
-text = "STUNNED = VULNERABLE TO SOUND"
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
-
 [node name="Torch2" parent="Lights" unique_id=1895984912 instance=ExtResource("5_vb24j")]
 position = Vector2(48, 24)
 
@@ -213,20 +198,44 @@ position = Vector2(200, 136)
 facing = 1
 
 [node name="Torch13" parent="Lights" unique_id=994516951 instance=ExtResource("5_vb24j")]
-position = Vector2(104, 80)
+position = Vector2(116, 80)
 facing = 4
 
 [node name="Torch14" parent="Lights" unique_id=2071679717 instance=ExtResource("5_vb24j")]
-position = Vector2(156, 80)
+position = Vector2(140, 80)
 facing = 4
 
 [node name="Items" type="Node2D" parent="." unique_id=1616782477]
+
+[node name="Text" type="RichTextLabel" parent="Items" unique_id=1799889759]
+unique_name_in_owner = true
+use_parent_material = true
+offset_left = 64.0
+offset_top = 112.0
+offset_right = 199.0
+offset_bottom = 128.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.21, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/normal_font = ExtResource("6_366ka")
+theme_override_font_sizes/normal_font_size = 8
+text = "STUNNED = VULNERABLE TO SOUND"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Revealable" type="Node" parent="Items/Text" unique_id=330858024]
+script = ExtResource("7_s5kls")
+metadata/_custom_type_script = "uid://cu24y318hwrpn"
 
 [node name="EnemyLock" type="Node2D" parent="Items" unique_id=769847877 node_paths=PackedStringArray("enemies", "door")]
 script = ExtResource("7_u6kre")
 enemies = [NodePath("../../EnemySkeleton"), NodePath("../../EnemySkeleton3")]
 door = NodePath("../../Doors/DoorDown")
 save_id = "EnemyLock"
+
+[node name="RevealHint" parent="Items" unique_id=1125593368 instance=ExtResource("9_s5kls")]
+position = Vector2(192, 56)
 
 [node name="DetectionAreas" type="Node2D" parent="." unique_id=1135695816]
 position = Vector2(128, 80)
@@ -296,12 +305,10 @@ texture = ExtResource("13_142cx")
 [node name="EnemySkeleton" parent="." unique_id=297279986 node_paths=PackedStringArray("player") instance=ExtResource("14_dwm0w")]
 position = Vector2(47, 40)
 player = NodePath("../PlayerCharacter")
-shielded = false
 
 [node name="EnemySkeleton3" parent="." unique_id=174758201 node_paths=PackedStringArray("player") instance=ExtResource("14_dwm0w")]
 position = Vector2(209, 41)
 player = NodePath("../PlayerCharacter")
-shielded = false
 
 [node name="EnemyFlyingAxe" parent="." unique_id=1011644637 node_paths=PackedStringArray("player") instance=ExtResource("14_s5kls")]
 position = Vector2(128, 40)

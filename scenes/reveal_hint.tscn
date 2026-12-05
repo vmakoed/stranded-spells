@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c7rbtr625c7g7"]
+
+[ext_resource type="Texture2D" uid="uid://cr4f4mpqkhhqv" path="res://assets/textures/icon_reveal_bw.png" id="1_b8lgp"]
+
+[node name="RevealHint" type="Sprite2D" unique_id=1125593368]
+modulate = Color(1, 1, 1, 0.5)
+texture = ExtResource("1_b8lgp")
