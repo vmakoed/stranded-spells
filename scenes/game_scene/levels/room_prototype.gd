@@ -173,6 +173,12 @@ func _setup_area_burst() -> SpellAreaBurst:
 	return burst
 
 
+func _setup_takedown_splash() -> SpellAreaBurst:
+	var burst := _setup_area_burst()
+	burst.set_radius(SpellTakedown.RANGE)
+	return burst
+
+
 func _setup_heal() -> SpellHeal:
 	var heal := heal_scene.instantiate() as SpellHeal
 	add_child(heal)
@@ -244,7 +250,7 @@ func _update_takedown_marks() -> void:
 			mark.global_position = enemy.hurtbox().global_position
 	for node in get_tree().get_nodes_in_group("enemies"):
 		if node is not EnemyNew or not node.is_stunned() or _takedown_marks.has(node): continue
-		var mark := _setup_area_burst()
+		var mark := _setup_takedown_splash()
 		mark.global_position = node.hurtbox().global_position
 		mark.tint(node.stun_color())
 		mark.manifest()
@@ -252,14 +258,9 @@ func _update_takedown_marks() -> void:
 
 
 func _update_bell_marks() -> void:
-	var origins: Array[Vector2] = []
-	for bell in get_tree().get_nodes_in_group("bells"):
-		origins.append((bell as Node2D).global_position)
-	if _preview_spells.any(func(p): return is_instance_valid(p) and p is SpellTakedown):
-		origins.append(player.global_position)
 	var targets: Array[EnemyNew] = []
-	for origin in origins:
-		for enemy in _stunned_targets(_takedown_hits(origin)):
+	for bell in get_tree().get_nodes_in_group("bells"):
+		for enemy in _stunned_targets(_takedown_hits((bell as Node2D).global_position)):
 			if enemy not in targets: targets.append(enemy)
 	for enemy in _bell_marks.keys():
 		var mark: BellMark = _bell_marks[enemy]
@@ -454,7 +455,7 @@ func _takedown(origin: Vector2) -> void:
 		var burst: SpellAreaBurst = _takedown_marks.get(enemy)
 		_takedown_marks.erase(enemy)
 		if burst == null or not is_instance_valid(burst):
-			burst = _setup_area_burst()
+			burst = _setup_takedown_splash()
 		burst.global_position = splash_origin
 		burst.release(TAKEDOWN_SPLASH_DAMAGE, TAKEDOWN_SPLASH_STUN, [hurtbox])
 

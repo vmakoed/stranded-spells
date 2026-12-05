@@ -34,6 +34,18 @@ var _tween: Tween
 
 func _ready() -> void:
 	radius = (%CollisionShape2D.shape as CircleShape2D).radius
+	_scale_visuals()
+
+
+func set_radius(value: float) -> void:
+	radius = value
+	var shape := CircleShape2D.new()
+	shape.radius = value
+	%CollisionShape2D.shape = shape
+	_scale_visuals()
+
+
+func _scale_visuals() -> void:
 	$Visual/Fill.scale = Vector2.ONE * (radius / FILL_TEXTURE_RADIUS)
 	$Visual/Ring.scale = Vector2.ONE * (radius / RING_TEXTURE_RADIUS)
 

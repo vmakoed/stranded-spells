@@ -202,6 +202,7 @@ func _separation(heading: Vector2) -> Vector2:
 
 
 func _attack(_delta: float) -> void:
+	velocity = _attack_direction * SPEED * 3.0
 	if _is_attack_finished() or _is_lunge_blocked():
 		_state = State.RECHARGING
 
