@@ -33,6 +33,7 @@ static func find_target(origin: Vector2, direction: Vector2, space: PhysicsDirec
 static func is_valid(target: Node2D) -> bool:
 	if not is_instance_valid(target): return false
 	if target is Switch: return not (target as Switch).on
+	if target is Bell: return true
 	var parent := target.get_parent()
 	if parent is Torch: return _torch_usable(parent)
 	if parent is EnemyNew: return not (parent as EnemyNew).is_dead() and (parent as EnemyNew).aim_node() == target
@@ -58,6 +59,8 @@ static func _aim_node(node: Node) -> Node2D:
 	if node is Switch:
 		var switch := node as Switch
 		return null if switch.on else switch
+	if node is Bell:
+		return node as Bell
 	if node is Torch:
 		var torch := node as Torch
 		return torch.shape if _torch_usable(torch) else null

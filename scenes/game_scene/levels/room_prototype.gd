@@ -26,6 +26,7 @@ const TAKEDOWN_SPLASH_STUN = 15.0
 const ARRIVAL_FADE_TIME = 0.5
 const TAKEDOWN_QUERY_MASK = 1 << 2 | 1 << 3
 const TAKEDOWN_MAX_RESULTS = 64
+const BELL_MARK_OFFSET = Vector2(0, -18)
 const AIMED_SPELLS: Array[CastInputPanel.Spell] = [
 	CastInputPanel.Spell.ATTACK_TARGET,
 	CastInputPanel.Spell.MAGIC_MISSILE,
@@ -42,6 +43,7 @@ const AIMED_SPELLS: Array[CastInputPanel.Spell] = [
 @export var misty_step_scene := preload("res://scenes/spell_misty_step.tscn")
 @export var takedown_scene := preload("res://scenes/spell_takedown.tscn")
 @export var hand_scene := preload("res://scenes/hand_projectile.tscn")
+@export var bell_mark_scene := preload("res://scenes/bell_mark.tscn")
 
 
 @onready var player: Player = %PlayerCharacter
@@ -51,6 +53,7 @@ const AIMED_SPELLS: Array[CastInputPanel.Spell] = [
 var _preview_spells: Array[Node2D] = [null, null]
 var _slot_spells: Array = [null, null]
 var _takedown_marks: Dictionary = {}
+var _bell_marks: Dictionary = {}
 var level_state: LevelState
 
 var player_spawn_up_marker: Marker2D
@@ -139,6 +142,7 @@ func _physics_process(_delta: float) -> void:
 		_update_takedown_marks()
 	elif not _takedown_marks.is_empty():
 		_clear_takedown_marks()
+	_update_bell_marks()
 
 
 func _place_preview(preview: Node2D) -> void:
@@ -245,6 +249,33 @@ func _update_takedown_marks() -> void:
 		mark.tint(node.stun_color())
 		mark.manifest()
 		_takedown_marks[node] = mark
+
+
+func _update_bell_marks() -> void:
+	var origins: Array[Vector2] = []
+	for bell in get_tree().get_nodes_in_group("bells"):
+		origins.append((bell as Node2D).global_position)
+	if _preview_spells.any(func(p): return is_instance_valid(p) and p is SpellTakedown):
+		origins.append(player.global_position)
+	var targets: Array[EnemyNew] = []
+	for origin in origins:
+		for enemy in _stunned_targets(_takedown_hits(origin)):
+			if enemy not in targets: targets.append(enemy)
+	for enemy in _bell_marks.keys():
+		var mark: BellMark = _bell_marks[enemy]
+		if not is_instance_valid(mark):
+			_bell_marks.erase(enemy)
+		elif not is_instance_valid(enemy) or enemy not in targets:
+			mark.dismiss()
+			_bell_marks.erase(enemy)
+	for enemy in targets:
+		var mark: BellMark = _bell_marks.get(enemy)
+		if mark == null:
+			mark = bell_mark_scene.instantiate() as BellMark
+			add_child(mark)
+			mark.manifest()
+			_bell_marks[enemy] = mark
+		mark.global_position = enemy.global_position + BELL_MARK_OFFSET
 
 
 func _clear_takedown_marks() -> void:
@@ -397,19 +428,26 @@ func _takedown_hits(origin: Vector2) -> Array[Node]:
 	return hits
 
 
-func _takedown(origin: Vector2) -> void:
+func _stunned_targets(hits: Array[Node]) -> Array[EnemyNew]:
 	var enemies: Array[EnemyNew] = []
-	var receivers: Array[Node] = []
-	for collider in _takedown_hits(origin):
+	for collider in hits:
 		var enemy := collider.get_parent() as EnemyNew
-		if collider is HurtboxComponent and enemy != null:
-			if enemy.is_stunned() and enemy.hurtbox() == collider and enemy not in enemies:
-				enemies.append(enemy)
-		elif collider.has_method(&"takedown"):
+		if collider is HurtboxComponent and enemy != null and enemy.is_stunned() \
+				and enemy.hurtbox() == collider and enemy not in enemies:
+			enemies.append(enemy)
+	return enemies
+
+
+func _takedown(origin: Vector2) -> void:
+	var hits := _takedown_hits(origin)
+	var receivers: Array[Node] = []
+	for collider in hits:
+		if collider is HurtboxComponent and collider.get_parent() is EnemyNew: continue
+		if collider.has_method(&"takedown"):
 			receivers.append(collider)
 	for receiver in receivers:
 		receiver.takedown()
-	for enemy in enemies:
+	for enemy in _stunned_targets(hits):
 		var hurtbox := enemy.hurtbox()
 		var splash_origin := hurtbox.global_position
 		hurtbox.damage(TAKEDOWN_DAMAGE)

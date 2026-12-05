@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	SpellTakedown.draw_range(self, Vector2.ZERO)
+	if Engine.is_editor_hint(): SpellTakedown.draw_range(self, Vector2.ZERO)
 	if _wave_time >= 0.0: SpellTakedown.draw_waves(self, Vector2.ZERO, _wave_time)
 
 

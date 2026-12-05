@@ -7,33 +7,23 @@ enum State { IDLE, PREVIEW, SPENT, RINGING }
 
 const MANIFEST_DURATION = 0.2
 const DISMISS_DURATION = 0.15
-const PULSE_PERIOD = 1.0
-const PULSE_SCALE = 1.1
 const WAVE_COUNT = 3
 const WAVE_INTERVAL = 0.1
 const WAVE_DURATION = 0.5
 const WAVE_WIDTH = 1.0
-const WAVE_COLOR = Color.TEAL
+const WAVE_COLOR = Color.CORNFLOWER_BLUE
 const WAVE_SEGMENTS = 48
 const RING_SHAKE = 0.25
 const RING_SHAKE_STEP = 0.05
 const RANGE = 45.0
-const RANGE_COLOR = WAVE_COLOR
+const RANGE_COLOR = Color.CORNFLOWER_BLUE
 const RANGE_WIDTH = 1.0
 const RANGE_SEGMENTS = 48
 
 
 var state := State.IDLE
 var _tween: Tween
-var _base_scale := Vector2.ONE
 var _wave_time := -1.0
-
-
-@onready var bell: Sprite2D = %Bell
-
-
-func _ready() -> void:
-	_base_scale = bell.scale
 
 
 func _process(delta: float) -> void:
@@ -43,7 +33,6 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	if state == State.PREVIEW: draw_range(self, Vector2.ZERO)
 	if _wave_time >= 0.0: draw_waves(self, Vector2.ZERO, _wave_time)
 
 
@@ -65,18 +54,9 @@ func manifest() -> void:
 	state = State.PREVIEW
 	queue_redraw()
 	_kill_tween()
-	bell.scale = Vector2.ZERO
 	modulate.a = 0.0
-
 	_tween = create_tween()
-	_tween \
-		.tween_property(bell, "scale", _base_scale, MANIFEST_DURATION) \
-		.set_trans(Tween.TRANS_BACK) \
-		.set_ease(Tween.EASE_OUT)
-	_tween \
-		.parallel() \
-		.tween_property(self, "modulate:a", 1.0, MANIFEST_DURATION)
-	_tween.tween_callback(_start_pulse)
+	_tween.tween_property(self, "modulate:a", 1.0, MANIFEST_DURATION)
 
 
 func dismiss() -> void:
@@ -90,38 +70,17 @@ func ring() -> void:
 	if state != State.PREVIEW: return
 	state = State.RINGING
 	_kill_tween()
-	bell.scale = _base_scale
 	modulate.a = 1.0
 	_wave_time = 0.0
-
 	_tween = create_tween()
-	for angle in [RING_SHAKE, -RING_SHAKE, RING_SHAKE * 0.5, 0.0]:
-		_tween \
-			.tween_property(bell, "rotation", angle, RING_SHAKE_STEP) \
-			.set_trans(Tween.TRANS_SINE)
-	var waves_end := WAVE_INTERVAL * (WAVE_COUNT - 1) + WAVE_DURATION
-	_tween.tween_interval(maxf(waves_end - RING_SHAKE_STEP * 4, 0.0))
+	_tween.tween_interval(WAVE_INTERVAL * (WAVE_COUNT - 1) + WAVE_DURATION)
 	_tween.tween_callback(_vanish)
 
 
 func _vanish() -> void:
-	_tween = create_tween().set_parallel(true)
-	_tween.tween_property(bell, "scale", Vector2.ZERO, DISMISS_DURATION)
+	_tween = create_tween()
 	_tween.tween_property(self, "modulate:a", 0.0, DISMISS_DURATION)
 	_tween.finished.connect(queue_free)
-
-
-func _start_pulse() -> void:
-	_kill_tween()
-	_tween = create_tween().set_loops()
-	_tween \
-		.tween_property(bell, "scale", _base_scale * PULSE_SCALE, PULSE_PERIOD / 2.0) \
-		.set_trans(Tween.TRANS_SINE) \
-		.set_ease(Tween.EASE_IN_OUT)
-	_tween \
-		.tween_property(bell, "scale", _base_scale, PULSE_PERIOD / 2.0) \
-		.set_trans(Tween.TRANS_SINE) \
-		.set_ease(Tween.EASE_IN_OUT)
 
 
 func _kill_tween() -> void:

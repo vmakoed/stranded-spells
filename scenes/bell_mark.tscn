@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bell_mark.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bqh6qk7hullsj" path="res://resources/icon_takedown.tres" id="2_icon"]
+
+[node name="BellMark" type="Sprite2D"]
+z_index = 3
+texture = ExtResource("2_icon")
+script = ExtResource("1_script")

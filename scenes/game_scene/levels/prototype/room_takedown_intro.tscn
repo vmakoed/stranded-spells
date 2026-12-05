@@ -185,7 +185,7 @@ position = Vector2(56, 136)
 facing = 1
 
 [node name="Torch10" parent="Lights" unique_id=57853210 instance=ExtResource("5_qtlg1")]
-position = Vector2(104, 136)
+position = Vector2(148, 166)
 facing = 1
 
 [node name="Torch11" parent="Lights" unique_id=509137604 instance=ExtResource("5_qtlg1")]

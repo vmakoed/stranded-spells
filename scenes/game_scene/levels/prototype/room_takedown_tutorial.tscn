@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://ccv8n4of0fl76" path="res://scripts/spell_equip_gate.gd" id="7_1pe7c"]
 [ext_resource type="Texture2D" uid="uid://bqh6qk7hullsj" path="res://resources/icon_takedown.tres" id="8_vt236"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="9_cwfde"]
+[ext_resource type="Texture2D" uid="uid://cr4f4mpqkhhqv" path="res://assets/textures/icon_reveal_bw.png" id="9_l45jq"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="10_y2w7e"]
 [ext_resource type="Shader" uid="uid://qork5vdhnrpy" path="res://assets/shaders/recolor.gdshader" id="11_ekcck"]
 [ext_resource type="PackedScene" uid="uid://bpcbdivgajl3a" path="res://scenes/cast_guide.tscn" id="12_1pe7c"]
@@ -252,6 +253,11 @@ spell = 6
 player = NodePath("../../PlayerCharacter")
 icon = ExtResource("8_vt236")
 save_id = "SpellEquipGate"
+
+[node name="RevealHint" type="Sprite2D" parent="Items" unique_id=1785241479]
+modulate = Color(1, 1, 1, 0.5)
+position = Vector2(128, 24)
+texture = ExtResource("9_l45jq")
 
 [node name="DetectionAreas" type="Node2D" parent="." unique_id=1135695816]
 visible = false

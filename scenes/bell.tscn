@@ -1,20 +1,18 @@
 [gd_scene format=3 uid="uid://b02t5fciie6qc"]
 
 [ext_resource type="Script" uid="uid://dkqw3sq7lyjeq" path="res://scripts/bell.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://b0hwyth1ma2s4" path="res://assets/textures/bell-sprite.png" id="2_bell"]
+[ext_resource type="Texture2D" uid="uid://bqh6qk7hullsj" path="res://resources/icon_takedown.tres" id="2_fribj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bell"]
-size = Vector2(24, 24)
 
-[node name="Bell" type="StaticBody2D" unique_id=602410571 groups=["bells"]]
+[node name="Bell" type="StaticBody2D" unique_id=602410571 groups=["bells", "aim_targets"]]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=951628502]
 unique_name_in_owner = true
-scale = Vector2(0.7, 0.7)
-texture = ExtResource("2_bell")
+texture = ExtResource("2_fribj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1839743131]
 shape = SubResource("RectangleShape2D_bell")
