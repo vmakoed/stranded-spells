@@ -23,11 +23,10 @@ func _physics_process(delta: float) -> void:
 func _set_state(new_value: State) -> void:
 	if _state == State.ATTACKING and new_value != State.ATTACKING:
 		%Sprite2D.rotation = 0.0
-	if _state == State.STUNNED and new_value != State.STUNNED:
 		%ShieldComponent.disable()
 	super(new_value)
 	$HitboxComponent.set_deferred("monitoring", new_value == State.ATTACKING)
-	if new_value == State.STUNNED:
+	if new_value == State.ATTACKING:
 		%ShieldComponent.activate()
 
 
