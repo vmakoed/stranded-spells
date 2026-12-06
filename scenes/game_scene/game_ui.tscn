@@ -65,6 +65,22 @@ bg_color = Color(0.5, 0.72, 0.78, 0.45)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k6yn7"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oo80c"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 0.35000002)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lj4db"]
+bg_color = Color(0.827451, 0.42745098, 0.3764706, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(1, 1, 1, 0)
+
 [node name="GameUI" type="Control" unique_id=672765824]
 layout_mode = 3
 anchors_preset = 15
@@ -350,10 +366,13 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_k6yn7")
 
 [node name="PlayerHealthBar" type="ProgressBar" parent="MarginContainer/SpellBoxContainer/PlayerHealthPanel" unique_id=1356720070]
 unique_name_in_owner = true
+texture_filter = 1
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 8
+theme_override_styles/background = SubResource("StyleBoxFlat_oo80c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_lj4db")
 show_percentage = false
 
 [node name="RightMagicCircle" type="HBoxContainer" parent="MarginContainer/SpellBoxContainer" unique_id=1922782233]
