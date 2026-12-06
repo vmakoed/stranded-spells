@@ -32,6 +32,7 @@ const AIMED_SPELLS: Array[CastInputPanel.Spell] = [
 	CastInputPanel.Spell.MAGIC_MISSILE,
 	CastInputPanel.Spell.MISTY_STEP,
 	CastInputPanel.Spell.HAND,
+	CastInputPanel.Spell.STASIS,
 ]
 
 
@@ -44,6 +45,7 @@ const AIMED_SPELLS: Array[CastInputPanel.Spell] = [
 @export var takedown_scene := preload("res://scenes/spell_takedown.tscn")
 @export var hand_scene := preload("res://scenes/hand_projectile.tscn")
 @export var bell_mark_scene := preload("res://scenes/bell_mark.tscn")
+@export var stasis_scene := preload("res://scenes/spell_stasis.tscn")
 
 
 @onready var player: Player = %PlayerCharacter
@@ -384,6 +386,11 @@ func _on_spell_casted(slot: int, spell: CastInputPanel.Spell) -> void:
 		return
 	if spell == CastInputPanel.Spell.SHIELD:
 		player.parry(PARRY_DURATION)
+		return
+	if spell == CastInputPanel.Spell.STASIS:
+		var stasis := stasis_scene.instantiate() as SpellStasis
+		stasis.position = _spawn_origin()
+		add_child(stasis)
 		return
 	if spell == CastInputPanel.Spell.TAKEDOWN:
 		var bell := _take_preview_spell(slot) as SpellTakedown

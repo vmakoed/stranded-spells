@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bdbupl0843s8h" path="res://assets/textures/inventory icon 128.png" id="4_shield"]
 [ext_resource type="Texture2D" uid="uid://w2s6kecscx0o" path="res://resources/icon_reveal.tres" id="5_hj47w"]
 [ext_resource type="Texture2D" uid="uid://ddeiai6d45qmg" path="res://assets/textures/xtra icons 187.png" id="5_takedown"]
+[ext_resource type="Texture2D" uid="uid://bomg1xiu2cbq6" path="res://resources/icon_stasis.tres" id="7_xuhsr"]
 
 [node name="SpellCircle" type="Control" unique_id=523066458]
 texture_filter = 1
@@ -21,6 +22,7 @@ icon_hand = ExtResource("3_jyxgv")
 icon_magic_missile = ExtResource("3_missile")
 icon_toll_the_dead = ExtResource("5_takedown")
 icon_reveal = ExtResource("5_hj47w")
+icon_stasis = ExtResource("7_xuhsr")
 
 [node name="Circle" type="Control" parent="." unique_id=1408583705]
 unique_name_in_owner = true

@@ -34,6 +34,7 @@ const DIRECTIONS: Dictionary[StringName, Vector2] = {
 @export var icon_misty_step: Texture2D
 @export var icon_toll_the_dead: Texture2D
 @export var icon_reveal: Texture2D
+@export var icon_stasis: Texture2D
 
 
 var _spell: Variant = null
@@ -242,4 +243,5 @@ func _icon(spell: CastInputPanel.Spell) -> Texture2D:
 		CastInputPanel.Spell.MISTY_STEP: return icon_misty_step
 		CastInputPanel.Spell.TAKEDOWN: return icon_toll_the_dead
 		CastInputPanel.Spell.REVEAL: return icon_reveal
+		CastInputPanel.Spell.STASIS: return icon_stasis
 	return null

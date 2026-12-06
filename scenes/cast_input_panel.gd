@@ -12,7 +12,8 @@ enum Spell {
 	MISTY_STEP,
 	TAKEDOWN,
 	REVEAL,
-	HAND
+	HAND,
+	STASIS
 }
 enum SpellDirection { UP, DOWN, LEFT, RIGHT }
 
@@ -26,7 +27,8 @@ const SPELL_LABELS: Dictionary[Spell, String] = {
 	Spell.MISTY_STEP: "Misty Step",
 	Spell.TAKEDOWN: "Toll the Dead",
 	Spell.REVEAL: "Reveal",
-	Spell.HAND: "Mage Hand"
+	Spell.HAND: "Mage Hand",
+	Spell.STASIS: "Stasis"
 }
 
 
@@ -86,6 +88,10 @@ const SPELL_SEQUENCES: Dictionary[Spell, Array] = {
 	Spell.REVEAL: [
 		SPELL_ACTIONS[SpellDirection.RIGHT],
 		SPELL_ACTIONS[SpellDirection.LEFT]
+	],
+	Spell.STASIS: [
+		SPELL_ACTIONS[SpellDirection.DOWN],
+		SPELL_ACTIONS[SpellDirection.LEFT]
 	]
 }
 
@@ -96,7 +102,8 @@ const SPELL_COOLDOWNS: Dictionary[Spell, float] = {
 	Spell.MISTY_STEP: 0.5,
 	Spell.SHIELD: 0.5,
 	Spell.TAKEDOWN: 1.0,
-	Spell.REVEAL: 5.0
+	Spell.REVEAL: 5.0,
+	Spell.STASIS: 3.0
 }
 const SHOT_COOLDOWN = 0.15
 const SPELL_CHARGES: Dictionary[Spell, int] = {

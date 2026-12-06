@@ -5,7 +5,7 @@ extends Area2D
 signal spent
 
 
-enum State { IDLE, PREVIEW, FLYING, SPENT }
+enum State { IDLE, PREVIEW, FLYING, SPENT, FROZEN }
 
 
 const MANIFEST_DURATION = 0.2
@@ -18,6 +18,7 @@ const PLAYER_HURTBOX_LAYER = 5
 const FIZZLE_DISTANCE = 6.0
 const FIZZLE_DURATION = 0.2
 const FIRE_COLOR = Color(1, 0.45, 0.1)
+const GROUP = &"projectiles"
 
 
 @export var damage := 50.0
@@ -41,12 +42,17 @@ var _tween: Tween
 var _hit := false
 var _deflected := false
 var _burning := false
+var _frozen_speed := 0.0
 
 
 @onready var visual: Node2D = %Visual
 @onready var trail: CPUParticles2D = %Trail
 @onready var flame: CPUParticles2D = get_node_or_null(^"%Flame")
 @onready var fire_light: PointLight2D = get_node_or_null(^"%FireLight")
+
+
+func _ready() -> void:
+	add_to_group(GROUP)
 
 
 func _physics_process(delta: float) -> void:
@@ -117,6 +123,37 @@ func dismiss() -> void:
 	_tween.tween_property(visual, "scale", Vector2.ZERO, DISMISS_DURATION)
 	_tween.parallel().tween_property(visual, "modulate:a", 0.0, DISMISS_DURATION)
 	_tween.finished.connect(queue_free)
+
+
+func is_flying() -> bool:
+	return state == State.FLYING
+
+
+func freeze() -> void:
+	if state != State.FLYING: return
+	state = State.FROZEN
+	_frozen_speed = velocity.length()
+	velocity = Vector2.ZERO
+	homing_target = null
+	return_target = null
+	trail.emitting = false
+	set_deferred(&"monitoring", false)
+
+
+func release(direction: Vector2) -> void:
+	if state != State.FROZEN: return
+	state = State.FLYING
+	_deflected = true
+	velocity = direction.normalized() * _frozen_speed
+	rotation = velocity.angle()
+	trail.emitting = true
+	var mask := collision_mask | 1 << (ENEMY_LAYER - 1) | 1 << (PLAYER_HURTBOX_LAYER - 1)
+	set_deferred(&"collision_mask", mask)
+	set_deferred(&"monitoring", true)
+
+
+func consume() -> void:
+	_spend()
 
 
 func _start_pulse() -> void:

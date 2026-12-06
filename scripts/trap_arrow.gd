@@ -13,14 +13,18 @@ var trap: ArrowTrap
 var _push := Vector2.ZERO
 var _launch_direction := Vector2.ZERO
 var _deflected := false
+var _frozen := false
+var _frozen_speed := 0.0
 
 
 func _ready() -> void:
+	add_to_group(SpellProjectile.GROUP)
 	area_entered.connect(_on_area_entered)
 	body_entered.connect(_on_body_entered)
 
 
 func _physics_process(delta: float) -> void:
+	if _frozen: return
 	position += velocity * delta
 	if _deflected and _returned():
 		_deflected = false
@@ -33,6 +37,28 @@ func launch(direction: Vector2, speed: float, push: float) -> void:
 	velocity = _launch_direction * speed
 	_push = _launch_direction * push
 	rotation = direction.angle() - PI / 2.0
+
+
+func is_flying() -> bool:
+	return not _frozen and velocity != Vector2.ZERO
+
+
+func freeze() -> void:
+	if not is_flying(): return
+	_frozen = true
+	_frozen_speed = velocity.length()
+	velocity = Vector2.ZERO
+	set_deferred(&"monitoring", false)
+
+
+func release(direction: Vector2) -> void:
+	if not _frozen: return
+	_frozen = false
+	_deflected = true
+	velocity = direction.normalized() * _frozen_speed
+	_push = velocity.normalized() * _push.length()
+	rotation = velocity.angle() - PI / 2.0
+	set_deferred(&"monitoring", true)
 
 
 func _deflect(area: Area2D) -> void:

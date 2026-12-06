@@ -4,7 +4,6 @@
 [ext_resource type="TileSet" uid="uid://clwm1phke85pj" path="res://resources/void_tile_set.tres" id="2_r0f4b"]
 [ext_resource type="TileSet" uid="uid://cqpxtj0a2etkf" path="res://resources/dungeon_tile_set.tres" id="3_gok6y"]
 [ext_resource type="PackedScene" uid="uid://bfaay4i0iy7av" path="res://scenes/arrow_trap.tscn" id="4_tle0r"]
-[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" uid="uid://ci403rwthdvbj" path="res://scenes/switch.tscn" id="6_hejnt"]
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="7_hv7gu"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="8_gbaxn"]
@@ -14,6 +13,7 @@
 [ext_resource type="Shader" uid="uid://qork5vdhnrpy" path="res://assets/shaders/recolor.gdshader" id="12_xl52d"]
 [ext_resource type="Texture2D" uid="uid://d17l3xcfuqe4q" path="res://assets/textures/magic-circl-v2.png" id="13_ctdrh"]
 [ext_resource type="Texture2D" uid="uid://do3ax0uho35yx" path="res://assets/textures/magic-circle-mini-v1.png" id="14_6rib2"]
+[ext_resource type="PackedScene" uid="uid://ctmfubw0w61ox" path="res://scenes/wire.tscn" id="wire_scene"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sd08o"]
 size = Vector2(31.999998, 128)
@@ -155,7 +155,7 @@ position = Vector2(76, 48)
 axis = 1
 
 [node name="SlimeRight" parent="." unique_id=1805675840 instance=ExtResource("9_ta0e3")]
-position = Vector2(208, 116)
+position = Vector2(168, 116)
 axis = 1
 deflect_angle = 180
 

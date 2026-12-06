@@ -7,15 +7,15 @@
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_hoqot"]
 [ext_resource type="PackedScene" uid="uid://bfaay4i0iy7av" path="res://scenes/arrow_trap.tscn" id="6_bdq4f"]
 [ext_resource type="PackedScene" path="res://scenes/pressure_plate.tscn" id="7_l602w"]
-[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="Script" uid="uid://dd2g374y7248h" path="res://scripts/door_lock.gd" id="9_i7lqs"]
 [ext_resource type="PackedScene" uid="uid://dpcbhpp6q87hi" path="res://scenes/player_character.tscn" id="10_jb8c6"]
 [ext_resource type="Script" uid="uid://cuy2vwva0x2jx" path="res://scripts/magic_circle.gd" id="11_cvxd7"]
-[ext_resource type="PackedScene" uid="uid://bma7joqsr7g43" path="res://scenes/breakable_box.tscn" id="11_n5m8k"]
+[ext_resource type="PackedScene" uid="uid://c7rbtr625c7g7" path="res://scenes/reveal_hint.tscn" id="11_n5m8k"]
 [ext_resource type="Shader" uid="uid://qork5vdhnrpy" path="res://assets/shaders/recolor.gdshader" id="12_hjuv3"]
 [ext_resource type="Texture2D" uid="uid://d17l3xcfuqe4q" path="res://assets/textures/magic-circl-v2.png" id="13_l50hh"]
 [ext_resource type="Texture2D" uid="uid://do3ax0uho35yx" path="res://assets/textures/magic-circle-mini-v1.png" id="14_4lt1b"]
 [ext_resource type="Script" uid="uid://4k7m6wsf2f2q" path="res://scripts/trap_lock.gd" id="15_traplock"]
+[ext_resource type="PackedScene" uid="uid://ctmfubw0w61ox" path="res://scenes/wire.tscn" id="wire_scene"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_crmjo"]
 texture = ExtResource("3_n5m8k")
@@ -396,11 +396,8 @@ plates = [NodePath("../ArrowTrapLock/PressurePlate")]
 doors = [NodePath("../../Doors/ChallengeDoor")]
 save_id = "ChallengeDoorLock"
 
-[node name="BreakableBox" parent="Items" unique_id=1098040619 instance=ExtResource("11_n5m8k")]
-position = Vector2(200, 80)
-
-[node name="BreakableBox2" parent="Items" unique_id=1398372973 instance=ExtResource("11_n5m8k")]
-position = Vector2(216, 80)
+[node name="RevealHint" parent="Items" unique_id=1125593368 instance=ExtResource("11_n5m8k")]
+position = Vector2(128, 88)
 
 [node name="DetectionAreas" type="Node2D" parent="." unique_id=1135695816]
 visible = false
