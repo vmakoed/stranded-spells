@@ -225,7 +225,7 @@ save_id = "room_shield_spell_left_door_lock"
 
 [node name="TreasureChest" parent="Items" unique_id=7503043 instance=ExtResource("9_t648o")]
 position = Vector2(104, 104)
-spell = 2
+spell = 9
 spell_room_path = "uid://dffndtgab6w7i"
 
 [node name="TreasureChestDoorLock" type="Node2D" parent="Items" unique_id=1692069727]

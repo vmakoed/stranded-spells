@@ -9,6 +9,7 @@ signal woken
 enum State { IDLE, CHASING, CHARGING, ATTACKING, RECHARGING, DEAD, STUNNED }
 
 
+const STUN_MARK_COLOR = Color(0.7, 0.7, 0.7)
 const CHASE_ACCELERATION = 40.0
 const CHASE_SLOWDOWN = 5.0
 const MAX_ATTACK_DISTANCE = 70.0
@@ -30,6 +31,7 @@ const SEPARATION_STRENGTH = 1.0
 const SEPARATION_FLANK = 0.6
 const SEPARATION_FLANK_DOT = 0.7
 const PUSH_DURATION = 0.15
+const PIT_LAYER = 7
 
 
 @export var player: Player
@@ -77,6 +79,10 @@ func is_dead() -> bool:
 	return _state == State.DEAD
 
 
+func is_flying() -> bool:
+	return not get_collision_mask_value(PIT_LAYER)
+
+
 func aim_node() -> Node2D:
 	return hurtbox()
 
@@ -90,12 +96,7 @@ func hurtbox_radius() -> float:
 
 
 func stun_color() -> Color:
-	var material := %Sprite2D.material as ShaderMaterial
-	var value: Variant = material.get_shader_parameter("stun_color")
-	if value == null:
-		value = RenderingServer.shader_get_parameter_default(material.shader.get_rid(), "stun_color")
-	if value is Vector3: return Color(value.x, value.y, value.z)
-	return value
+	return STUN_MARK_COLOR
 
 
 func _physics_process(delta: float) -> void:
@@ -150,7 +151,7 @@ func _set_state(new_value: State) -> void:
 			%RechargeTimer.stop()
 			_blink_phase = 0.0
 			_set_stun_tint(1.0)
-			_play_animation(IDLE_ANIMATION)
+			%Sprite2D.pause()
 		State.DEAD:
 			velocity = Vector2.ZERO
 			%RechargeTimer.stop()
@@ -360,4 +361,5 @@ func _on_stun_component_stunned() -> void:
 func _on_stun_component_recovered() -> void:
 	if _state != State.STUNNED: return
 	_set_stun_tint(0.0)
+	%Sprite2D.play()
 	_state = State.CHASING

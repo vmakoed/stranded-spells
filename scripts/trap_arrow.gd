@@ -17,6 +17,9 @@ var _frozen := false
 var _frozen_speed := 0.0
 
 
+@onready var _sprite: Sprite2D = %Sprite2D
+
+
 func _ready() -> void:
 	add_to_group(SpellProjectile.GROUP)
 	area_entered.connect(_on_area_entered)
@@ -26,6 +29,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _frozen: return
 	position += velocity * delta
+	if is_in_group(SpellProjectile.GOLDEN_GROUP): SpellProjectile.smash_nearby(self)
 	if _deflected and _returned():
 		_deflected = false
 		trap.on_arrow_returned()
@@ -59,6 +63,17 @@ func release(direction: Vector2) -> void:
 	_push = velocity.normalized() * _push.length()
 	rotation = velocity.angle() - PI / 2.0
 	set_deferred(&"monitoring", true)
+
+
+func make_golden() -> void:
+	if is_in_group(SpellProjectile.GOLDEN_GROUP): return
+	add_to_group(SpellProjectile.GOLDEN_GROUP)
+	_sprite.modulate = SpellProjectile.GOLDEN_COLOR
+	add_child(SpellProjectile.GOLDEN_GLOW_SCENE.instantiate())
+
+
+func shatter() -> void:
+	_hit()
 
 
 func _deflect(area: Area2D) -> void:
@@ -100,9 +115,13 @@ func _on_area_entered(area: Area2D) -> void:
 		hurtbox.damage(0.0)
 		_deflect(area)
 		return
+	var target := area.get_parent()
 	if player:
 		hurtbox.damage(damage)
 		player.knock_back(_push)
+	elif target is EnemyNew:
+		hurtbox.damage(damage)
+		target.push(_push)
 	_hit()
 
 

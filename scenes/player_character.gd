@@ -43,6 +43,7 @@ var aim_active: bool: set = _set_aim_active
 var spells: Array[CastInputPanel.Spell] = []
 var _knockback := Vector2.ZERO
 var _knockback_time := 0.0
+var _stun_time := 0.0
 
 
 @onready var spell_area: Area2D = %SpellArea
@@ -91,6 +92,12 @@ func _apply_debug_spells() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _stun_time > 0.0:
+		_stun_time = maxf(_stun_time - delta, 0.0)
+		if _stun_time == 0.0: _set_stun_tint(0.0)
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
 	if _knockback_time > 0.0:
 		_knockback_time = maxf(_knockback_time - delta, 0.0)
 		velocity = _knockback * (_knockback_time / KNOCKBACK_DURATION)
@@ -176,6 +183,17 @@ func blink_destination(distance: float) -> Vector2:
 func knock_back(offset: Vector2) -> void:
 	_knockback = offset * 2.0 / KNOCKBACK_DURATION
 	_knockback_time = KNOCKBACK_DURATION * KNOCKBACK_STUN_MULTIPLIER
+
+
+func stun(duration: float) -> void:
+	if dead: return
+	_stun_time = maxf(_stun_time, duration)
+	_knockback_time = 0.0
+	_set_stun_tint(1.0)
+
+
+func _set_stun_tint(amount: float) -> void:
+	(character_sprite.material as ShaderMaterial).set_shader_parameter("stun_amount", amount)
 
 
 func teleport(destination: Vector2) -> void:

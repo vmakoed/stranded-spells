@@ -5,7 +5,6 @@
 [ext_resource type="TileSet" uid="uid://cqpxtj0a2etkf" path="res://resources/dungeon_tile_set.tres" id="3_nif3y"]
 [ext_resource type="PackedScene" uid="uid://c7ntfygwixk8k" path="res://scenes/challenge_door.tscn" id="4_m18av"]
 [ext_resource type="PackedScene" uid="uid://1j4d4vlt5onq" path="res://scenes/torch.tscn" id="5_a58b8"]
-[ext_resource type="PackedScene" path="res://scenes/wire.tscn" id="wire_scene"]
 [ext_resource type="PackedScene" uid="uid://djsesvqqbtu6l" path="res://scenes/slime.tscn" id="8_06sxf"]
 [ext_resource type="PackedScene" uid="uid://dhlp7djjxd6av" path="res://scenes/door_lock.tscn" id="8_nif3y"]
 [ext_resource type="PackedScene" uid="uid://ci403rwthdvbj" path="res://scenes/switch.tscn" id="8_p8sfg"]
@@ -15,9 +14,9 @@
 [ext_resource type="Shader" uid="uid://qork5vdhnrpy" path="res://assets/shaders/recolor.gdshader" id="11_7jxjk"]
 [ext_resource type="Texture2D" uid="uid://dn7dpux0rh5gk" path="res://assets/textures/input_prompts_pixel.png" id="11_m18av"]
 [ext_resource type="Texture2D" uid="uid://d17l3xcfuqe4q" path="res://assets/textures/magic-circl-v2.png" id="12_imycc"]
-[ext_resource type="PackedScene" uid="uid://bma7joqsr7g43" path="res://scenes/breakable_box.tscn" id="13_b15fa"]
 [ext_resource type="Texture2D" uid="uid://do3ax0uho35yx" path="res://assets/textures/magic-circle-mini-v1.png" id="13_xtgm4"]
 [ext_resource type="Script" uid="uid://d3o388x23i1fp" path="res://scripts/rotating_platform.gd" id="14_rotplat"]
+[ext_resource type="PackedScene" uid="uid://ctmfubw0w61ox" path="res://scenes/wire.tscn" id="wire_scene"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1onhq"]
 size = Vector2(32, 3.2000003)
@@ -93,7 +92,7 @@ rendering_quadrant_size = 1
 
 [node name="BackgroundTileMapLayer" type="TileMapLayer" parent="." unique_id=1494177456]
 position = Vector2(128, 80)
-tile_map_data = PackedByteArray("AAD8/wAAAAAGAAAAAAD9/wAAAAAHAAAAAAD+/wAAAAAIAAAAAAD//wAAAAAJAAAAAAD//wEAAAAEAAUAAAAAAAAAAAAGAAAAAAAAAAEAAAADAAQAAAABAAAAAAAHAAIAAAABAAIAAAAAAAIAAAACAAAAAAAJAAcAAAACAAIAAAAJAAcAAAADAAAAAAAJAAAAAAADAAIAAAAFAAIAAAAAAP3/AAAGAAAAAAAAAP7/AAAGAAEAAAAAAP//AAAGAAIAAAABAP3/AAAIAAcAAAABAP//AAAHAAEAAAACAP//AAAJAAcAAAADAP//AAAJAAIAAAD8//3/AAAIAAcAAAD8//7/AAACAAAAAAD8////AAAGAAIAAAD9//3/AAAIAAcAAAD9//7/AAAIAAcAAAD9////AAAHAAIAAAD+//3/AAAIAAcAAAD+////AAAIAAIAAAD///3/AAAJAAAAAAD///7/AAAJAAEAAAD/////AAAJAAIAAAD4/wAAAAAHAAIAAAD4/wEAAAADAAQAAAD4//7/AAADAAAAAAD4////AAAHAAEAAAD5//7/AAAEAAAAAAD8//z/AAABAAAAAAD9//z/AAACAAAAAAD+//r/AAAAAAMAAAD+//z/AAADAAAAAAD///r/AAAHAAEAAAD///z/AAAHAAEAAAAAAPr/AAAIAAEAAAAAAPz/AAAIAAEAAAABAPr/AAAFAAMAAAD2/wEAAAADAAQAAAD2/wAAAAAIAAEAAAD2////AAAIAAAAAAD2//7/AAABAAAAAAD3/wAAAAAGAAIAAAD3/wEAAAAEAAQAAAD3////AAAGAAEAAAD3//7/AAACAAAAAAD///n/AAACAAAAAAAAAPn/AAADAAAAAAD+//n/AAAAAAAAAAABAPn/AAAFAAAAAAD5////AAAGAAIAAAD5/wAAAAAGAAIAAAD1//7/AAAAAAEAAAD1////AAAAAAIAAAD1/wAAAAAAAAMAAAD1/wEAAAAAAAQAAAD7/wMAAAAFAAQAAAD7//z/AAADAAAAAAD7//7/AAAIAAcAAAD7////AAAJAAIAAAD7/wAAAAAJAAAAAAAEAP//AAAGAAIAAAAEAAAAAAAGAAAAAAAEAAIAAAAAAAIAAAD+//v/AAAAAAAAAAABAPv/AAAFAAEAAAD///v/AAACAAIAAAAAAPv/AAADAAIAAAD5//z/AAAAAAAAAAD5//3/AAAAAAIAAAD6//z/AAADAAAAAAD6//3/AAAIAAcAAAD6//7/AAAIAAcAAAD6////AAAIAAIAAAD6/wAAAAAIAAAAAAAFAP//AAAIAAIAAAAFAAAAAAAIAAAAAAAFAAIAAAAIAAIAAAAGAP//AAAFAAIAAAAGAAAAAAAFAAMAAAAGAAIAAAAFAAEAAAD9/wEAAAAFAAUAAAD9/wIAAAAAAAIAAAD7//3/AAAIAAcAAAABAAEAAAAFAAUAAAACAAEAAAAIAAcAAAADAAEAAAAEAAUAAAAEAAEAAAAFAAUAAAAFAAEAAAAIAAcAAAAGAAEAAAAFAAIAAAABAAMAAAAAAAQAAAACAAMAAAADAAQAAAADAAMAAAAFAAQAAAAEAAMAAAAAAAQAAAAFAAMAAAADAAQAAAAGAAMAAAAFAAQAAAABAPz/AAACAAAAAAACAPz/AAADAAAAAAADAPz/AAAEAAAAAAAEAPz/AAADAAAAAAAFAPz/AAADAAAAAAAGAPz/AAAFAAEAAAABAP7/AAAIAAcAAAADAP7/AAADAAAAAAAGAP3/AAAFAAAAAAAGAP7/AAAFAAEAAAAFAP3/AAAJAAcAAAACAP3/AAAJAAcAAAADAP3/AAAIAAcAAAAEAP3/AAAIAAcAAAD//wIAAAAFAAMAAAD//wMAAAAFAAQAAAD9/wMAAAAAAAQAAAD+/wMAAAACAAQAAAD8/wEAAAAEAAUAAAD8/wIAAAAFAAIAAAD6/wIAAAAAAAIAAAD6/wMAAAAAAAQAAAD6/wEAAAAFAAUAAAD5/wEAAAADAAQAAAD7/wEAAAAIAAcAAAD+/wEAAAAIAAcAAAD8/wMAAAAFAAQAAAAEAP7/AAAIAAcAAAACAP7/AAAIAAcAAAD+//7/AAAIAAcAAAA=")
+tile_map_data = PackedByteArray("AAD8/wAAAAAGAAAAAAD9/wAAAAAHAAAAAAD+/wAAAAAIAAAAAAD//wAAAAAJAAAAAAAAAAAAAAAGAAAAAAAAAAEAAAADAAQAAAABAAAAAAAHAAIAAAABAAIAAAAAAAIAAAACAAAAAAAJAAcAAAACAAIAAAAJAAcAAAADAAAAAAAJAAAAAAADAAIAAAAFAAIAAAAAAP3/AAAGAAAAAAAAAP7/AAAGAAEAAAAAAP//AAAGAAIAAAABAP3/AAAIAAcAAAABAP//AAAHAAEAAAACAP//AAAJAAcAAAADAP//AAAJAAIAAAD8//3/AAAIAAcAAAD8//7/AAACAAAAAAD8////AAAGAAIAAAD9//3/AAAIAAcAAAD9//7/AAAIAAcAAAD9////AAAHAAIAAAD+//3/AAAIAAcAAAD+////AAAIAAIAAAD///3/AAAJAAAAAAD///7/AAAJAAEAAAD/////AAAJAAIAAAD4/wAAAAAHAAIAAAD4/wEAAAADAAQAAAD4//7/AAADAAAAAAD4////AAAHAAEAAAD5//7/AAAEAAAAAAD8//z/AAABAAAAAAD9//z/AAACAAAAAAD+//r/AAAAAAMAAAD+//z/AAADAAAAAAD///r/AAAHAAEAAAD///z/AAAHAAEAAAAAAPr/AAAIAAEAAAAAAPz/AAAIAAEAAAABAPr/AAAFAAMAAAD2/wEAAAADAAQAAAD2/wAAAAAIAAEAAAD2////AAAIAAAAAAD2//7/AAABAAAAAAD3/wAAAAAGAAIAAAD3/wEAAAAEAAQAAAD3////AAAGAAEAAAD3//7/AAACAAAAAAD///n/AAACAAAAAAAAAPn/AAADAAAAAAD+//n/AAAAAAAAAAABAPn/AAAFAAAAAAD5////AAAGAAIAAAD5/wAAAAAGAAIAAAD1//7/AAAAAAEAAAD1////AAAAAAIAAAD1/wAAAAAAAAMAAAD1/wEAAAAAAAQAAAD7//z/AAADAAAAAAD7//7/AAACAAAAAAD7////AAAJAAIAAAD7/wAAAAAJAAAAAAAEAP//AAAGAAIAAAAEAAAAAAAGAAAAAAAEAAIAAAAAAAIAAAD+//v/AAAAAAAAAAABAPv/AAAFAAEAAAD///v/AAACAAIAAAAAAPv/AAADAAIAAAD5//z/AAAAAAAAAAD5//3/AAAAAAIAAAD6//z/AAADAAAAAAD6//3/AAAIAAcAAAD6//7/AAAIAAcAAAD6////AAAIAAIAAAD6/wAAAAAIAAAAAAAFAP//AAAIAAIAAAAFAAAAAAAIAAAAAAAFAAIAAAAIAAIAAAAGAP//AAAFAAIAAAAGAAAAAAAFAAMAAAAGAAIAAAAFAAEAAAD7//3/AAAIAAcAAAABAAEAAAAFAAUAAAACAAEAAAAIAAcAAAADAAEAAAAEAAUAAAAEAAEAAAAFAAUAAAAFAAEAAAAIAAcAAAAGAAEAAAAFAAIAAAABAAMAAAAAAAQAAAACAAMAAAADAAQAAAADAAMAAAAFAAQAAAAEAAMAAAAAAAQAAAAFAAMAAAADAAQAAAAGAAMAAAAFAAQAAAABAPz/AAACAAAAAAACAPz/AAADAAAAAAADAPz/AAAEAAAAAAAEAPz/AAADAAAAAAAFAPz/AAADAAAAAAAGAPz/AAAFAAEAAAABAP7/AAACAAAAAAADAP7/AAADAAAAAAAGAP3/AAAFAAAAAAAGAP7/AAAFAAEAAAAFAP3/AAAJAAcAAAACAP3/AAAJAAcAAAADAP3/AAAIAAcAAAAEAP3/AAAIAAcAAAD5/wEAAAAFAAUAAAAEAP7/AAADAAAAAAACAP7/AAAIAAcAAAD+//7/AAACAAAAAAD6/wEAAAAIAAcAAAD7/wEAAAAEAAUAAAD7/wMAAAAFAAQAAAD8/wEAAAAFAAUAAAD8/wIAAAAAAAIAAAD8/wMAAAAAAAQAAAD9/wEAAAAIAAcAAAD9/wMAAAACAAQAAAD+/wEAAAAEAAUAAAD+/wMAAAAFAAQAAAD5/wIAAAAAAAIAAAD5/wMAAAAAAAQAAAD7/wIAAAAFAAIAAAD+/wIAAAAFAAMAAAD6/wMAAAAEAAQAAAD//wEAAAAEAAQAAAA=")
 tile_set = ExtResource("3_nif3y")
 
 [node name="Doors" type="Node2D" parent="." unique_id=2026921580]
@@ -172,24 +171,24 @@ position = Vector2(248, 80)
 [node name="Lights" type="Node2D" parent="." unique_id=1527614214]
 
 [node name="Torch2" parent="Lights" unique_id=1895984912 instance=ExtResource("5_a58b8")]
-position = Vector2(72, 24)
+position = Vector2(64, 24)
 
 [node name="Torch3" parent="Lights" unique_id=2051964530 instance=ExtResource("5_a58b8")]
-position = Vector2(184, 24)
+position = Vector2(192, 24)
 
 [node name="Torch4" parent="Lights" unique_id=1134264119 instance=ExtResource("5_a58b8")]
 position = Vector2(120, 12)
 facing = 2
 
 [node name="Torch5" parent="Lights" unique_id=330751375 instance=ExtResource("5_a58b8")]
-position = Vector2(184, 56)
+position = Vector2(192, 56)
 
 [node name="Torch14" parent="Lights" unique_id=2137422735 instance=ExtResource("5_a58b8")]
 position = Vector2(216, 80)
 facing = 3
 
 [node name="Torch7" parent="Lights" unique_id=5426948 instance=ExtResource("5_a58b8")]
-position = Vector2(72, 56)
+position = Vector2(64, 56)
 
 [node name="Torch16" parent="Lights" unique_id=110004862 instance=ExtResource("5_a58b8")]
 position = Vector2(8, 56)
@@ -231,7 +230,7 @@ position = Vector2(12, -28)
 tile_map_data = PackedByteArray("AAAFAAgAAQAAAAMAAAAFAAcAAQAAAAEAAAAFAAkAAQABAAIAAAAGAAUAAQAAAAMAAAAGAAcAAQABAAIAAAAGAAYAAQAAAAMAAAA=")
 
 [node name="Switch" parent="Items/TopDoorLock" unique_id=804133087 node_paths=PackedStringArray("wire") instance=ExtResource("8_p8sfg")]
-position = Vector2(104, 120)
+position = Vector2(88, 120)
 wire = NodePath("../Wire")
 
 [node name="ChallengeDoor" parent="Items/TopDoorLock" unique_id=1854819493 instance=ExtResource("4_m18av")]
@@ -247,14 +246,14 @@ save_id = "slime_puzzle_top_door_switch"
 
 [node name="Wire" parent="Items/LeftDoorLock" unique_id=916006344 instance=ExtResource("wire_scene")]
 position = Vector2(-36, -28)
-tile_map_data = PackedByteArray("AAAFAAgAAQAAAAMAAAAFAAkAAQABAAIAAAAFAAcAAQAAAAEAAAAGAAcAAQAAAAMAAFA=")
+tile_map_data = PackedByteArray("AAAFAAcAAQAAAAEAAAAFAAgAAQAAAAMAAAAFAAkAAQABAAIAAAA=")
 
 [node name="Switch" parent="Items/LeftDoorLock" unique_id=439423805 node_paths=PackedStringArray("wire") instance=ExtResource("8_p8sfg")]
-position = Vector2(56, 120)
+position = Vector2(40, 120)
 wire = NodePath("../Wire")
 
 [node name="ChallengeDoor" parent="Items/LeftDoorLock" unique_id=389725977 instance=ExtResource("4_m18av")]
-position = Vector2(80, 80)
+position = Vector2(64, 80)
 facing = 1
 closed = true
 
@@ -268,10 +267,10 @@ position = Vector2(88, 40)
 
 [node name="Wire" parent="Items/RotatingPlatformSwitchRight" unique_id=1940067566 instance=ExtResource("wire_scene")]
 position = Vector2(56, -72)
-tile_map_data = PackedByteArray("AAAFAAgAAQAAAAMAAAAFAAkAAQABAAIAAAAFAAcAAQAAAAMAAAAFAAYAAQAAAAMAAAAFAAUAAQAAAAMAAAAFAAQAAQAAAAMAAAAFAAMAAQABAAEAAAAEAAMAAQAAAAMAAFADAAMAAQAAAAMAAFACAAMAAQAAAAMAAFABAAMAAQAAAAMAAFAAAAMAAQAAAAMAAFD//wMAAQAAAAMAAFD+/wMAAQAAAAMAAFD9/wMAAQAAAAMAAFD8/wMAAQAAAAEAAAA=")
+tile_map_data = PackedByteArray("AAABAAMAAQABAAEAAAAAAAMAAQAAAAMAAFD//wMAAQAAAAMAAFD+/wMAAQAAAAMAAFD9/wMAAQAAAAEAAAA=")
 
 [node name="Switch" parent="Items/RotatingPlatformSwitchRight" unique_id=533805811 node_paths=PackedStringArray("wire") instance=ExtResource("8_p8sfg")]
-position = Vector2(128, 80)
+position = Vector2(80, 0)
 wire = NodePath("../Wire")
 
 [node name="RotatingPlatform" type="StaticBody2D" parent="Items/RotatingPlatformSwitchRight" unique_id=2138628842 node_paths=PackedStringArray("switch")]
@@ -291,14 +290,13 @@ texture = SubResource("AtlasTexture_w7uo7")
 
 [node name="Slime" parent="Items/RotatingPlatformSwitchRight/RotatingPlatform" unique_id=1924784948 instance=ExtResource("8_06sxf")]
 axis = 2
-deflect_angle = 90
 
 [node name="RotatingPlatformSwitchLeft" type="Node2D" parent="Items" unique_id=413526706]
 position = Vector2(40, 40)
 
 [node name="Wire" parent="Items/RotatingPlatformSwitchLeft" unique_id=193176856 instance=ExtResource("wire_scene")]
 position = Vector2(56, -72)
-tile_map_data = PackedByteArray("AAAFAAkAAQABAAEAAAAFAAoAAQABAAIAAAAEAAoAAQAAAAMAAFADAAoAAQAAAAMAAFACAAoAAQAAAAMAAFABAAoAAQAAAAMAAFAAAAoAAQAAAAMAAFD//woAAQAAAAMAAFD+/woAAQAAAAMAAFD9/woAAQAAAAMAAFD8/woAAQAAAAMAAFD7/woAAQAAAAIAAAD7/wkAAQAAAAMAAAD7/wgAAQAAAAMAAAD7/wcAAQAAAAMAAAD7/wYAAQAAAAMAAAD7/wUAAQAAAAMAAAD7/wQAAQAAAAEAAAA=")
+tile_map_data = PackedByteArray("AAAFAAkAAQABAAEAAAAFAAoAAQABAAIAAAAEAAoAAQAAAAMAAFADAAoAAQAAAAMAAFACAAoAAQAAAAMAAFABAAoAAQAAAAMAAFAAAAoAAQAAAAMAAFD//woAAQAAAAMAAFD+/woAAQAAAAMAAFD9/woAAQAAAAMAAFD8/woAAQAAAAMAAFD7/woAAQAAAAIAAAD7/wkAAQAAAAMAAAD7/wgAAQAAAAMAAAD7/wcAAQAAAAMAAAD7/wYAAQAAAAMAAAD7/wUAAQAAAAMAAAD7/wQAAQAAAAEAAAD8/wQAAQAAAAMAAFA=")
 
 [node name="Switch" parent="Items/RotatingPlatformSwitchLeft" unique_id=845833119 node_paths=PackedStringArray("wire") instance=ExtResource("8_p8sfg")]
 position = Vector2(128, 80)
@@ -321,13 +319,6 @@ texture = SubResource("AtlasTexture_w7uo7")
 
 [node name="Slime" parent="Items/RotatingPlatformSwitchLeft/RotatingPlatform" unique_id=1805675840 instance=ExtResource("8_06sxf")]
 axis = 2
-deflect_angle = 180
-
-[node name="BreakableBox" parent="Items" unique_id=1098040619 instance=ExtResource("13_b15fa")]
-position = Vector2(168, 40)
-
-[node name="BreakableBox2" parent="Items" unique_id=162987058 instance=ExtResource("13_b15fa")]
-position = Vector2(216, 40)
 
 [node name="DetectionAreas" type="Node2D" parent="." unique_id=1135695816]
 visible = false

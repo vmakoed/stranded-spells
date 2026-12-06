@@ -3,7 +3,7 @@ shader_type canvas_item;
 uniform vec4 rim_color : source_color = vec4(0.75, 0.6, 0.95, 0.95);
 uniform vec4 fill_color : source_color = vec4(0.12, 0.05, 0.18, 0.3);
 uniform vec2 size = vec2(32.0, 32.0);
-uniform float rim_width = 2.0;
+uniform float rim_width = 1.0;
 uniform float speed : hint_range(0.0, 10.0) = 1.6;
 uniform float flash : hint_range(0.0, 1.0) = 0.0;
 

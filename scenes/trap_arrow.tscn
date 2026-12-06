@@ -17,4 +17,5 @@ script = ExtResource("1_script")
 shape = SubResource("RectangleShape2D_arrow")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+unique_name_in_owner = true
 texture = ExtResource("2_arrow")

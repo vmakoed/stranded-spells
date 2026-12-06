@@ -10,7 +10,7 @@ const HOLD_OFFSET = 18.0
 
 @export var hidden_time_min := 0.8
 @export var hidden_time_max := 1.6
-@export var visible_time := 2.5
+@export var visible_time := 1.5
 @export var appear_distance_min := 56.0
 @export var appear_distance_max := 96.0
 

@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://csi1su7bj77oj" path="res://scripts/player_hint.gd" id="13_hint"]
 [ext_resource type="LabelSettings" uid="uid://thhrnwxa66cc" path="res://resources/hint_label_settings.tres" id="16_labels"]
 [ext_resource type="PackedScene" uid="uid://cxu2wwd3la0wq" path="res://scenes/shield_bubble.tscn" id="17_bubble"]
+[ext_resource type="Shader" uid="uid://dcuwu475ty4ng" path="res://assets/shaders/flash.gdshader" id="18_flash"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kww55"]
 radius = 4.8310213
@@ -26,6 +27,10 @@ radius = 6.433944
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_shield"]
 radius = 15.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_stun"]
+resource_local_to_scene = true
+shader = ExtResource("18_flash")
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_c4hvp"]
 light_mode = 1
@@ -55,6 +60,7 @@ metadata/_edit_group_ = true
 
 [node name="CharacterSprite" type="Sprite2D" parent="." unique_id=1015337729]
 unique_name_in_owner = true
+material = SubResource("ShaderMaterial_stun")
 texture = ExtResource("2_6r27q")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1105964065]

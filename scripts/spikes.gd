@@ -52,5 +52,5 @@ func _snap() -> void:
 func _on_area_entered(area: Area2D) -> void:
 	if not area is HurtboxComponent: return
 	var owner_node := area.get_parent()
-	if owner_node is EnemyNew or owner_node is Player:
+	if owner_node is Player or (owner_node is EnemyNew and not owner_node.is_flying()):
 		area.damage(damage)

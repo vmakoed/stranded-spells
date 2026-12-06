@@ -19,10 +19,16 @@ const FIZZLE_DISTANCE = 6.0
 const FIZZLE_DURATION = 0.2
 const FIRE_COLOR = Color(1, 0.45, 0.1)
 const GROUP = &"projectiles"
+const GOLDEN_GROUP = &"golden_projectiles"
+const GOLDEN_COLOR = Color(1, 0.85, 0.5)
+const GOLDEN_HIT_RADIUS = 6.0
+const BLOCK_HIT_RADIUS = 8.0
+const GOLDEN_GLOW_SCENE = preload("res://scenes/golden_glow.tscn")
 
 
 @export var damage := 50.0
 @export var stun_damage := 0.0
+@export var player_stun_time := 0.0
 @export var ignites_torches := false
 @export var toggles_switches := false
 @export var homing_turn_rate := 0.0
@@ -59,6 +65,18 @@ func _physics_process(delta: float) -> void:
 	if state != State.FLYING: return
 	if homing_target != null: _home(delta)
 	position += velocity * delta
+	if is_in_group(GOLDEN_GROUP): smash_nearby(self)
+	elif push_distance > 0.0 and not _hit and _blocked_in_flight():
+		_hit = true
+		_spend()
+
+
+func _blocked_in_flight() -> bool:
+	for node in get_tree().get_nodes_in_group(GROUP):
+		if node == self or node is not SpellProjectile: continue
+		if not node.blocks_spells or not node.is_flying(): continue
+		if global_position.distance_to(node.global_position) <= BLOCK_HIT_RADIUS: return true
+	return false
 
 
 func _home(delta: float) -> void:
@@ -156,6 +174,26 @@ func consume() -> void:
 	_spend()
 
 
+func make_golden() -> void:
+	if is_in_group(GOLDEN_GROUP): return
+	add_to_group(GOLDEN_GROUP)
+	visual.modulate = Color(GOLDEN_COLOR, visual.modulate.a)
+	visual.add_child(GOLDEN_GLOW_SCENE.instantiate())
+
+
+func shatter() -> void:
+	_fizzle()
+
+
+static func smash_nearby(shot: Area2D) -> void:
+	for node in shot.get_tree().get_nodes_in_group(GROUP):
+		if node == shot or node.is_in_group(GOLDEN_GROUP): continue
+		var other = node
+		if not other.is_flying(): continue
+		if shot.global_position.distance_to(other.global_position) <= GOLDEN_HIT_RADIUS:
+			other.shatter()
+
+
 func _start_pulse() -> void:
 	_kill_tween()
 	_tween = create_tween().set_loops()
@@ -240,6 +278,9 @@ func _try_hit(area: Area2D) -> bool:
 	if push_distance > 0.0:
 		_push_hit(area)
 		return true
+	if player_stun_time > 0.0 and area.get_parent() is Player:
+		_stun_hit(area)
+		return true
 	if area.damage(damage, stun_damage):
 		_deflect(area)
 	else:
@@ -256,6 +297,14 @@ func _push_hit(hurtbox: HurtboxComponent) -> void:
 	var offset := velocity.normalized() * push_distance
 	if target is EnemyNew: target.push(offset)
 	elif target is Player: target.knock_back(offset)
+	_spend()
+
+
+func _stun_hit(hurtbox: HurtboxComponent) -> void:
+	if hurtbox.shield_component and hurtbox.shield_component.try_absorb(0.0):
+		_deflect(hurtbox)
+		return
+	hurtbox.get_parent().stun(player_stun_time)
 	_spend()
 
 

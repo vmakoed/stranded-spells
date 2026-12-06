@@ -16,8 +16,6 @@ shader = ExtResource("5_flash")
 shader_parameter/flash_amount = 0.0
 shader_parameter/greyscale_amount = 0.0
 shader_parameter/stun_amount = 0.0
-shader_parameter/stun_color = Color(0.35, 0.6, 1, 1)
-shader_parameter/stun_strength = 0.6
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_axe"]
 atlas = ExtResource("6_tiles")

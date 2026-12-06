@@ -61,7 +61,7 @@ const SPELL_SEQUENCES: Dictionary[Spell, Array] = {
 	# ],
 	Spell.SHIELD: [
 		SPELL_ACTIONS[SpellDirection.DOWN],
-		SPELL_ACTIONS[SpellDirection.UP],
+		SPELL_ACTIONS[SpellDirection.LEFT],
 	],
 	Spell.HAND: [
 		SPELL_ACTIONS[SpellDirection.LEFT],
@@ -91,7 +91,7 @@ const SPELL_SEQUENCES: Dictionary[Spell, Array] = {
 	],
 	Spell.STASIS: [
 		SPELL_ACTIONS[SpellDirection.DOWN],
-		SPELL_ACTIONS[SpellDirection.LEFT]
+		SPELL_ACTIONS[SpellDirection.UP]
 	]
 }
 

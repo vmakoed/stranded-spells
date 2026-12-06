@@ -314,8 +314,8 @@ facing = 3
 position = Vector2(184, 24)
 
 [node name="Torch5" parent="Lights" unique_id=330751375 instance=ExtResource("5_hoqot")]
-position = Vector2(232, 56)
-facing = 1
+position = Vector2(216, 56)
+facing = 3
 
 [node name="Torch6" parent="Lights" unique_id=1781154456 instance=ExtResource("5_hoqot")]
 position = Vector2(216, 104)
@@ -329,7 +329,7 @@ position = Vector2(40, 104)
 facing = 2
 
 [node name="Torch9" parent="Lights" unique_id=898369597 instance=ExtResource("5_hoqot")]
-position = Vector2(56, 136)
+position = Vector2(64, 136)
 facing = 1
 
 [node name="Torch10" parent="Lights" unique_id=57853210 instance=ExtResource("5_hoqot")]

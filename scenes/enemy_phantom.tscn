@@ -20,8 +20,6 @@ shader = ExtResource("3_k8n18")
 shader_parameter/flash_amount = 0.0
 shader_parameter/greyscale_amount = 0.0
 shader_parameter/stun_amount = 0.0
-shader_parameter/stun_color = Color(0.35, 0.6, 1, 1)
-shader_parameter/stun_strength = 0.6
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jjd1u"]
 atlas = ExtResource("4_2ap6v")
@@ -114,7 +112,7 @@ stun_component = NodePath("../StunComponent")
 shape = SubResource("CircleShape2D_hurt")
 
 [node name="HealthComponent" parent="." unique_id=723387272 instance=ExtResource("7_8vhl7")]
-max_health = 250.0
+max_health = 100.0
 
 [node name="StunComponent" type="Node" parent="." unique_id=1578334087]
 unique_name_in_owner = true
