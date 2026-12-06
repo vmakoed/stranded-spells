@@ -6,10 +6,10 @@ enum SpellDirection {UP, DOWN, LEFT, RIGHT}
 
 
 const SPELL_ACTIONS: Dictionary[SpellDirection, StringName] = {
-	SpellDirection.UP: &"cast_up",
-	SpellDirection.DOWN: &"cast_down",
-	SpellDirection.LEFT: &"cast_left",
-	SpellDirection.RIGHT: &"cast_right"
+	SpellDirection.UP: &"glyph_up",
+	SpellDirection.DOWN: &"glyph_down",
+	SpellDirection.LEFT: &"glyph_left",
+	SpellDirection.RIGHT: &"glyph_right"
 }
 
 const SPELL_SEQUENCES: Dictionary[Spell, Array] = {

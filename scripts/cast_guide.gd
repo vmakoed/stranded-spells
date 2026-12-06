@@ -20,10 +20,10 @@ const FACE_EMPTY := preload("res://resources/prompt_face_empty.tres")
 
 
 const ACTION_GLYPHS: Dictionary[StringName, String] = {
-	&"cast_up": "FACE_TOP",
-	&"cast_down": "FACE_BOTTOM",
-	&"cast_left": "FACE_LEFT",
-	&"cast_right": "FACE_RIGHT",
+	&"glyph_up": "FACE_TOP",
+	&"glyph_down": "FACE_BOTTOM",
+	&"glyph_left": "FACE_LEFT",
+	&"glyph_right": "FACE_RIGHT",
 }
 
 

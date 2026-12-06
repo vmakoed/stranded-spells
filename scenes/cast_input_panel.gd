@@ -33,10 +33,10 @@ const SPELL_LABELS: Dictionary[Spell, String] = {
 
 
 const SPELL_ACTIONS: Dictionary[SpellDirection, StringName] = {
-	SpellDirection.UP: &"cast_up",
-	SpellDirection.DOWN: &"cast_down",
-	SpellDirection.LEFT: &"cast_left",
-	SpellDirection.RIGHT: &"cast_right"
+	SpellDirection.UP: &"glyph_up",
+	SpellDirection.DOWN: &"glyph_down",
+	SpellDirection.LEFT: &"glyph_left",
+	SpellDirection.RIGHT: &"glyph_right"
 }
 
 
@@ -111,8 +111,8 @@ const SPELL_CHARGES: Dictionary[Spell, int] = {
 }
 
 const SLOT_COUNT = 2
-const HOLD_ACTIONS: Array[StringName] = [&"cast_hold", &"cast_hold_secondary"]
-const FIRE_ACTIONS: Array[StringName] = [&"basic_attack", &"cast_secondary"]
+const HOLD_ACTIONS: Array[StringName] = [&"select_left_spell", &"select_right_spell"]
+const FIRE_ACTIONS: Array[StringName] = [&"cast_left_spell", &"cast_right_spell"]
 const HOLD_LABELS: Array[String] = ["LB", "RB"]
 const FIRE_LABELS: Array[String] = ["LT", "RT"]
 const HAND_NAMES: Array[String] = ["left", "right"]

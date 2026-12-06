@@ -44,6 +44,8 @@ var spells: Array[CastInputPanel.Spell] = []
 var _knockback := Vector2.ZERO
 var _knockback_time := 0.0
 var _stun_time := 0.0
+var _mouse_aim := false
+var _last_mouse := Vector2.ZERO
 
 
 @onready var spell_area: Area2D = %SpellArea
@@ -66,6 +68,7 @@ func _ready() -> void:
 	initial_aim_modulate = aim_sprite.modulate
 	aim_angle = 0.0
 	aim_active = false
+	_last_mouse = get_tree().root.get_mouse_position()
 	%ShieldBubble.radius = shield_radius()
 	shield_component.blocked.connect(_hit_stop)
 	GameUIBridge.player_alive_changed.emit(true)
@@ -107,7 +110,23 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	var aim_direction := Input.get_vector(&"aim_left", &"aim_right", &"aim_up", &"aim_down")
-	if aim_direction.length_squared() > 0.0: aim_angle = aim_direction.angle()
+	var mouse := get_tree().root.get_mouse_position()
+	if mouse != _last_mouse:
+		_last_mouse = mouse
+		_mouse_aim = true
+	if aim_direction.length_squared() > 0.0:
+		_mouse_aim = false
+		aim_angle = aim_direction.angle()
+	elif _mouse_aim:
+		var to_mouse := _mouse_world(mouse) - global_position
+		if to_mouse.length_squared() > 1.0: aim_angle = to_mouse.angle()
+
+
+func _mouse_world(root_mouse: Vector2) -> Vector2:
+	var container := get_viewport().get_parent() as SubViewportContainer
+	if container == null: return get_global_mouse_position()
+	var local := (root_mouse - container.get_global_rect().position) / float(container.stretch_shrink)
+	return get_viewport().canvas_transform.affine_inverse() * local
 
 
 func _input(event: InputEvent) -> void:
