@@ -85,7 +85,7 @@ max_health = 1000.0
 [node name="StunComponent" type="Node" parent="." unique_id=2065043462]
 unique_name_in_owner = true
 script = ExtResource("20_stun")
-stun_duration = 4.0
+stun_duration = 5.0
 
 [node name="ShieldComponent" parent="." unique_id=1356744257 instance=ExtResource("7_shield")]
 unique_name_in_owner = true
