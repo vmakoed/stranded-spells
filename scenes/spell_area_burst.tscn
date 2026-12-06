@@ -1,13 +1,32 @@
 [gd_scene format=3 uid="uid://b2kvoxsg4fcoh"]
 
 [ext_resource type="Script" uid="uid://d252tvbl6vw2h" path="res://scripts/spell_area_burst.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://dnercypp33h5w" path="res://assets/textures/circle-outline.svg" id="2_ring"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_area"]
 radius = 44.011364
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
 blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add_unshaded"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_flash"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.7, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_flash"]
+gradient = SubResource("Gradient_flash")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_ember"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.55, 1, 1, 1, 0)
 
 [sub_resource type="Gradient" id="Gradient_fill"]
 colors = PackedColorArray(1, 1, 1, 0.35, 1, 1, 1, 0)
@@ -37,7 +56,7 @@ point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_burst"]
 offsets = PackedFloat32Array(0, 0.4, 1)
-colors = PackedColorArray(1, 1, 1, 0.9, 0.5, 0.72, 0.78, 0.6, 0.5, 0.72, 0.78, 0)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
 
 [node name="SpellAreaBurst" type="Area2D" unique_id=848099243]
 collision_layer = 0
@@ -57,23 +76,47 @@ material = SubResource("CanvasItemMaterial_add")
 scale = Vector2(0.5, 0.5)
 texture = SubResource("GradientTexture2D_fill")
 
-[node name="Ring" type="Sprite2D" parent="Visual" unique_id=513809453]
+[node name="Ring" type="Node2D" parent="Visual" unique_id=513809453]
 modulate = Color(0.5, 0.72, 0.78, 0.8)
 material = SubResource("CanvasItemMaterial_add")
-scale = Vector2(0.5246, 0.5246)
-texture = ExtResource("2_ring")
 
-[node name="Wave" type="Sprite2D" parent="." unique_id=1574440393]
+[node name="Shockwave" type="Node2D" parent="." unique_id=1730582214]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_add_unshaded")
+
+[node name="Flash" type="Sprite2D" parent="." unique_id=902114637]
 unique_name_in_owner = true
 visible = false
-material = SubResource("CanvasItemMaterial_add")
-scale = Vector2(1e-05, 1e-05)
-texture = ExtResource("2_ring")
+material = SubResource("CanvasItemMaterial_add_unshaded")
+texture = SubResource("GradientTexture2D_flash")
+
+[node name="Embers" type="CPUParticles2D" parent="." unique_id=1268810455]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_add_unshaded")
+emitting = false
+amount = 16
+texture = SubResource("GradientTexture2D_dot")
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+randomness = 0.3
+emission_shape = 1
+emission_sphere_radius = 8.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 60.0
+damping_min = 40.0
+damping_max = 60.0
+scale_amount_min = 0.8
+scale_amount_max = 1.4
+color_ramp = SubResource("Gradient_ember")
 
 [node name="Burst" type="CPUParticles2D" parent="." unique_id=19408955]
 unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_add_unshaded")
 emitting = false
-amount = 28
+amount = 48
 texture = SubResource("GradientTexture2D_dot")
 lifetime = 0.4
 one_shot = true
@@ -81,9 +124,18 @@ explosiveness = 1.0
 randomness = 0.2
 spread = 180.0
 gravity = Vector2(0, 0)
-initial_velocity_min = 80.0
-initial_velocity_max = 140.0
-scale_amount_min = 0.2
-scale_amount_max = 0.35
+initial_velocity_min = 140.0
+initial_velocity_max = 240.0
+damping_min = 250.0
+damping_max = 300.0
+scale_amount_min = 0.3
+scale_amount_max = 0.6
 scale_amount_curve = SubResource("Curve_burst_scale")
 color_ramp = SubResource("Gradient_burst")
+
+[node name="Light" type="PointLight2D" parent="." unique_id=377125960]
+unique_name_in_owner = true
+energy = 0.0
+range_layer_min = -1
+texture = SubResource("GradientTexture2D_flash")
+texture_scale = 3.0
