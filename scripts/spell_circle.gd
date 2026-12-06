@@ -45,6 +45,8 @@ var _grow_tween: Tween
 var _ring_idle_tint: Color
 var _complete := false
 var _cooldown_tween: Tween
+var _pen := Vector2.ZERO
+var _pen_active := false
 
 
 @onready var circle: Control = %Circle
@@ -75,6 +77,7 @@ func _ready() -> void:
 	GameUIBridge.cast_cooldown_started.connect(_on_cast_cooldown_started)
 	GameUIBridge.cast_mode_changed.connect(_on_cast_mode_changed)
 	GameUIBridge.spell_sequence_changed.connect(_on_spell_sequence_changed)
+	GameUIBridge.glyph_pen_changed.connect(_on_glyph_pen_changed)
 	GameUIBridge.level_ready.connect(_stop_cooldown)
 	_on_spells_changed(CastInputPanel.known_spells)
 	_show_spell(null)
@@ -120,6 +123,12 @@ func _on_cast_mode_changed(active: bool, cast_slot: int) -> void:
 func _on_spell_sequence_changed(sequence: Array[StringName]) -> void:
 	_sequence = sequence.duplicate()
 	_refresh_icons()
+
+
+func _on_glyph_pen_changed(pen: Vector2, active: bool) -> void:
+	_pen = pen
+	_pen_active = active
+	glyph.queue_redraw()
 
 
 func _show_spell(spell: Variant) -> void:
@@ -219,6 +228,11 @@ func _draw_glyph() -> void:
 		var to := _marker(sequence[index + 1])
 		var step := (to - from).normalized() * radius
 		glyph.draw_line(from + step, to - step, GLYPH_COLOR, width)
+	if _casting and _pen_active and not sequence.is_empty():
+		var from := _marker(sequence.back())
+		var to := circle.size * 0.5 + _pen * circle.size.x
+		if from.distance_to(to) > radius:
+			glyph.draw_line(from + (to - from).normalized() * radius, to, GLYPH_COLOR, width)
 
 
 func _draw_cooldown() -> void:

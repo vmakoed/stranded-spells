@@ -110,6 +110,9 @@ const SPELL_CHARGES: Dictionary[Spell, int] = {
 	Spell.MAGIC_MISSILE: MagicMissileOrbit.ORB_COUNT,
 }
 
+const MOUSE_DRAW_SCALE = 200.0
+const PEN_START_DISTANCE = 0.12
+
 const SLOT_COUNT = 2
 const HOLD_ACTIONS: Array[StringName] = [&"select_left_spell", &"select_right_spell"]
 const FIRE_ACTIONS: Array[StringName] = [&"cast_left_spell", &"cast_right_spell"]
@@ -130,6 +133,9 @@ var _drawn_this_hold := false
 var _alive := true
 var _cast_timers: Array[Timer] = []
 var _charges: Array[int] = [0, 0]
+var _pen := Vector2.ZERO
+var _mouse_captured := false
+var _saved_mouse := Vector2.ZERO
 
 
 @onready var button_container: HBoxContainer = %ButtonContainer
@@ -157,8 +163,13 @@ func _ready() -> void:
 
 
 func _notification(what: int) -> void:
-	if what != NOTIFICATION_UNPAUSED: return
-	if casting and not Input.is_action_pressed(HOLD_ACTIONS[_active_slot]): _end_casting()
+	match what:
+		NOTIFICATION_PAUSED, NOTIFICATION_EXIT_TREE:
+			_set_mouse_captured(false)
+		NOTIFICATION_UNPAUSED:
+			if not casting: return
+			if Input.is_action_pressed(HOLD_ACTIONS[_active_slot]): _set_mouse_captured(true)
+			else: _end_casting()
 
 
 func _set_spells_unlocked(new_value: bool) -> void:
@@ -175,6 +186,7 @@ func _set_spells_unlocked(new_value: bool) -> void:
 		return
 	var was_casting := casting
 	casting = false
+	_set_mouse_captured(false)
 	for timer in _cast_timers: timer.stop()
 	_clear_spell_sequence()
 	_unequip_all()
@@ -233,16 +245,76 @@ func _input(event: InputEvent) -> void:
 
 	if not casting: return
 
+	var motion := event as InputEventMouseMotion
+	if motion and not _drawn_this_hold:
+		var from := _pen
+		_pen = (_pen + motion.screen_relative / MOUSE_DRAW_SCALE).limit_length(SpellCircle.MARKER_OFFSET)
+		return _advance_pen(from)
+
 	for action in SPELL_ACTIONS.values():
 		if event.is_action_pressed(action):
 			_append_to_spell_sequence(action)
 
 
+func _advance_pen(from: Vector2) -> void:
+	if spell_sequence.is_empty():
+		if _pen.length() < PEN_START_DISTANCE: return
+		var best: StringName = &""
+		var best_dot := -INF
+		for action in SpellCircle.DIRECTIONS:
+			if spells_for_next_action(spell_sequence, action).is_empty(): continue
+			var dot := SpellCircle.DIRECTIONS[action].dot(_pen)
+			if dot > best_dot:
+				best_dot = dot
+				best = action
+		if best != &"": return _append_to_spell_sequence(best)
+	else:
+		var hit: StringName = &""
+		var hit_distance := INF
+		for action in SpellCircle.DIRECTIONS:
+			if action == spell_sequence.back(): continue
+			var marker := _pen_marker(action)
+			var closest := Geometry2D.get_closest_point_to_segment(marker, from, _pen)
+			if closest.distance_to(marker) > SpellCircle.MARKER_RADIUS: continue
+			if spells_for_next_action(spell_sequence, action).is_empty(): continue
+			if from.distance_to(closest) < hit_distance:
+				hit_distance = from.distance_to(closest)
+				hit = action
+		if hit != &"": return _append_to_spell_sequence(hit)
+	_emit_pen()
+
+
+func _pen_marker(action: StringName) -> Vector2:
+	return SpellCircle.DIRECTIONS[action] * SpellCircle.MARKER_OFFSET
+
+
+func _reset_pen() -> void:
+	_pen = Vector2.ZERO if spell_sequence.is_empty() else _pen_marker(spell_sequence.back())
+	_emit_pen()
+
+
+func _emit_pen() -> void:
+	if Engine.is_editor_hint(): return
+	GameUIBridge.glyph_pen_changed.emit(_pen, casting and not spell_sequence.is_empty() and not _drawn_this_hold)
+
+
+func _set_mouse_captured(captured: bool) -> void:
+	if Engine.is_editor_hint() or captured == _mouse_captured: return
+	_mouse_captured = captured
+	if captured:
+		_saved_mouse = get_tree().root.get_mouse_position()
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		get_tree().root.warp_mouse(_saved_mouse)
+
+
 func _begin_casting(slot: int) -> void:
 	_active_slot = slot
 	_drawn_this_hold = false
-	_clear_spell_sequence()
 	casting = true
+	_clear_spell_sequence()
+	_set_mouse_captured(true)
 	GameUIBridge.cast_mode_changed.emit(true, slot)
 
 
@@ -250,6 +322,8 @@ func _end_casting() -> void:
 	var other := (_active_slot + 1) % SLOT_COUNT
 	if _slot_available(other) and Input.is_action_pressed(HOLD_ACTIONS[other]): return _begin_casting(other)
 	casting = false
+	_set_mouse_captured(false)
+	_emit_pen()
 	GameUIBridge.cast_mode_changed.emit(false, _active_slot)
 
 
@@ -278,6 +352,7 @@ func _clear_spell_sequence() -> void:
 	_update_prompt(spells)
 	_update_button_box()
 	if not Engine.is_editor_hint(): GameUIBridge.spell_sequence_changed.emit(spell_sequence)
+	_reset_pen()
 
 
 func _unequip_all() -> void:
@@ -336,6 +411,7 @@ func _continue_casting(spells: Array[Spell]) -> void:
 	_update_prompt(spells)
 	_check_complete_spell()
 	GameUIBridge.spell_sequence_changed.emit(spell_sequence)
+	_reset_pen()
 
 
 func _check_complete_spell() -> void:

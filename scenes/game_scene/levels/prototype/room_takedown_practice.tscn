@@ -245,7 +245,6 @@ texture = ExtResource("13_142cx")
 [node name="EnemySkeleton" parent="." unique_id=297279986 node_paths=PackedStringArray("player") instance=ExtResource("14_dwm0w")]
 position = Vector2(76, 80)
 player = NodePath("../PlayerCharacter")
-shielded = false
 
 [connection signal="body_entered" from="Exits/ExitUpArea" to="." method="_on_exit_up_area_body_entered"]
 [connection signal="body_entered" from="Exits/ExitDownArea" to="." method="_on_exit_down_area_body_entered"]

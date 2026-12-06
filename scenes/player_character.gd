@@ -111,13 +111,15 @@ func _physics_process(delta: float) -> void:
 
 	var aim_direction := Input.get_vector(&"aim_left", &"aim_right", &"aim_up", &"aim_down")
 	var mouse := get_tree().root.get_mouse_position()
+	var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	if captured: mouse = _last_mouse
 	if mouse != _last_mouse:
 		_last_mouse = mouse
 		_mouse_aim = true
 	if aim_direction.length_squared() > 0.0:
 		_mouse_aim = false
 		aim_angle = aim_direction.angle()
-	elif _mouse_aim:
+	elif _mouse_aim and not captured:
 		var to_mouse := _mouse_world(mouse) - global_position
 		if to_mouse.length_squared() > 1.0: aim_angle = to_mouse.angle()
 
