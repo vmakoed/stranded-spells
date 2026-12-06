@@ -206,8 +206,9 @@ position = Vector2(192, 112)
 spell = 7
 spell_room_path = "uid://25ivqp47yl0c"
 
-[node name="PressurePlate" parent="Items" unique_id=616979037 instance=ExtResource("8_p3bym")]
+[node name="PressurePlate" parent="Items" unique_id=616979037 node_paths=PackedStringArray("wire") instance=ExtResource("8_p3bym")]
 position = Vector2(64, 112)
+wire = NodePath("../Wire")
 hold_time = 0.1
 
 [node name="Wire" parent="Items" unique_id=603625529 instance=ExtResource("9_7uecn")]

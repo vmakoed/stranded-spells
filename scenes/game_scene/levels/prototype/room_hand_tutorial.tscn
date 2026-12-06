@@ -252,7 +252,7 @@ wire = NodePath("../Wire")
 
 [node name="Wire" parent="Items/SwitchTopRight" unique_id=1819111614 instance=ExtResource("11_86cpi")]
 position = Vector2(-8, -8)
-tile_map_data = PackedByteArray("AAAAAAIAAQABAAIAAAAAAAEAAQAAAAMAAAD//wIAAQAAAAMAAFA=")
+tile_map_data = PackedByteArray("AAD//wAAAQAAAAEAAAD//wEAAQAAAAMAAAA=")
 
 [node name="SwitchBottomRight" type="Node2D" parent="Items" unique_id=1827597222]
 position = Vector2(200, 120)
@@ -262,7 +262,7 @@ wire = NodePath("../Wire")
 
 [node name="Wire" parent="Items/SwitchBottomRight" unique_id=625729474 instance=ExtResource("11_86cpi")]
 position = Vector2(-8, -8)
-tile_map_data = PackedByteArray("AAAAAP7/AQABAAEAAAAAAP//AQAAAAMAAAD///7/AQAAAAMAAFA=")
+tile_map_data = PackedByteArray("AAD/////AQAAAAMAAAD//wAAAQAAAAIAAAA=")
 
 [node name="SpikesTrap" type="Node2D" parent="Items" unique_id=1586412588]
 position = Vector2(200, 80)

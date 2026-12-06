@@ -4,7 +4,6 @@
 [ext_resource type="Shader" uid="uid://dcuwu475ty4ng" path="res://assets/shaders/flash.gdshader" id="2_flash"]
 [ext_resource type="Texture2D" uid="uid://nbrfwy0vdhwt" path="res://assets/textures/Dungeon_Tileset.png" id="3_tiles"]
 [ext_resource type="Script" uid="uid://3liu43q0fci4" path="res://scripts/wall_cracks.gd" id="4_cracks"]
-[ext_resource type="Script" uid="uid://cu24y318hwrpn" path="res://scripts/revealable.gd" id="5_reveal"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
 resource_local_to_scene = true
@@ -41,9 +40,6 @@ texture = SubResource("AtlasTexture_top")
 script = ExtResource("4_cracks")
 cracks = Array[PackedVector2Array]([PackedVector2Array(-8, -4, -5, -3, -3, 0, -2, 4, -1, 8), PackedVector2Array(-3, 0, 1, -1, 3, -4)])
 
-[node name="Revealable" type="Node" parent="Sprites/Top/Cracks" unique_id=43974412]
-script = ExtResource("5_reveal")
-
 [node name="Bottom" type="Sprite2D" parent="Sprites" unique_id=447367197]
 material = SubResource("ShaderMaterial_flash")
 position = Vector2(0, 8)
@@ -52,9 +48,6 @@ texture = SubResource("AtlasTexture_bottom")
 [node name="Cracks" type="Node2D" parent="Sprites/Bottom" unique_id=1754518436]
 script = ExtResource("4_cracks")
 cracks = Array[PackedVector2Array]([PackedVector2Array(-1, -8, 1, -4, 4, -2, 8, -1), PackedVector2Array(1, -4, 0, 0, -3, 3, -4, 6)])
-
-[node name="Revealable" type="Node" parent="Sprites/Bottom/Cracks" unique_id=1120847195]
-script = ExtResource("5_reveal")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1648990044]
 unique_name_in_owner = true

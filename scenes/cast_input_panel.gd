@@ -103,7 +103,7 @@ const SPELL_COOLDOWNS: Dictionary[Spell, float] = {
 	Spell.SHIELD: 0.5,
 	Spell.TAKEDOWN: 1.0,
 	Spell.REVEAL: 5.0,
-	Spell.STASIS: 3.0
+	Spell.STASIS: 2.0
 }
 const SHOT_COOLDOWN = 0.15
 const SPELL_CHARGES: Dictionary[Spell, int] = {

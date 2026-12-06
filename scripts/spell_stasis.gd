@@ -12,6 +12,9 @@ const BREAK_DURATION = 0.15
 const BREAK_SCALE = 1.35
 const HOLD_RIM_COLOR = Color(1, 0.85, 0.5, 0.95)
 const HOLD_FILL_COLOR = Color(0.25, 0.18, 0.05, 0.35)
+const WARNING_TIME = 0.6
+const BLINK_PERIOD = 0.15
+const BLINK_FLASH = 0.6
 
 
 @export var size := Vector2(24, 24)
@@ -53,6 +56,15 @@ func _ready() -> void:
 	if not permanent: _timer.start(wait_time)
 	_inside = _projectiles_inside()
 	_fade_in()
+
+
+func _process(_delta: float) -> void:
+	if _done or permanent or _timer.is_stopped(): return
+	var left := _timer.time_left
+	if left > WARNING_TIME: return
+	if _tween and _tween.is_running(): return
+	var on := fmod(left, BLINK_PERIOD) > BLINK_PERIOD * 0.5
+	_material.set_shader_parameter(&"flash", BLINK_FLASH if on else 0.0)
 
 
 func _physics_process(delta: float) -> void:
