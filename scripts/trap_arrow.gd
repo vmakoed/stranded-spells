@@ -68,7 +68,7 @@ func release(direction: Vector2) -> void:
 func make_golden() -> void:
 	if is_in_group(SpellProjectile.GOLDEN_GROUP): return
 	add_to_group(SpellProjectile.GOLDEN_GROUP)
-	_sprite.modulate = SpellProjectile.GOLDEN_COLOR
+	#_sprite.modulate = SpellProjectile.GOLDEN_COLOR
 	add_child(SpellProjectile.GOLDEN_GLOW_SCENE.instantiate())
 
 

@@ -213,11 +213,11 @@ facing = 1
 
 [node name="Torch13" parent="Lights" unique_id=994516951 instance=ExtResource("5_rdnom")]
 position = Vector2(104, 104)
-facing = 4
+facing = 1
 
 [node name="Torch15" parent="Lights" unique_id=1421227181 instance=ExtResource("5_rdnom")]
 position = Vector2(104, 56)
-facing = 4
+facing = 1
 
 [node name="Torch14" parent="Lights" unique_id=2071679717 instance=ExtResource("5_rdnom")]
 position = Vector2(176, 64)

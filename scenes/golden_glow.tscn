@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ct3527xaoql3i"]
 
-[ext_resource type="Script" path="res://scripts/golden_glow.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://bjmkbq24r0e6g" path="res://scripts/golden_glow.gd" id="1_script"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_glow"]
 blend_mode = 1
@@ -17,7 +17,8 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[node name="GoldenGlow" type="Sprite2D"]
+[node name="GoldenGlow" type="Sprite2D" unique_id=635934772]
+visible = false
 z_index = -1
 material = SubResource("CanvasItemMaterial_glow")
 texture = SubResource("GradientTexture2D_glow")

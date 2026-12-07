@@ -177,7 +177,7 @@ func consume() -> void:
 func make_golden() -> void:
 	if is_in_group(GOLDEN_GROUP): return
 	add_to_group(GOLDEN_GROUP)
-	visual.modulate = Color(GOLDEN_COLOR, visual.modulate.a)
+	#visual.modulate = Color(GOLDEN_COLOR, visual.modulate.a)
 	visual.add_child(GOLDEN_GLOW_SCENE.instantiate())
 
 

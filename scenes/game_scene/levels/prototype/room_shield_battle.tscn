@@ -210,6 +210,10 @@ facing = 1
 position = Vector2(88, 68)
 facing = 4
 
+[node name="Torch16" parent="Lights" unique_id=133100087 instance=ExtResource("5_hn7p6")]
+position = Vector2(128, 80)
+facing = 1
+
 [node name="Torch15" parent="Lights" unique_id=1323525773 instance=ExtResource("5_hn7p6")]
 position = Vector2(168, 100)
 facing = 4

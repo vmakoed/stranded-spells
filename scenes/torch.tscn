@@ -5,7 +5,7 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s5kls"]
 radius = 4.028776
-height = 24.56905
+height = 18.916115
 
 [sub_resource type="Gradient" id="Gradient_torch"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
@@ -26,6 +26,7 @@ script = ExtResource("1_o2tjn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1418077253]
 unique_name_in_owner = true
+position = Vector2(0, 3.39855)
 shape = SubResource("CapsuleShape2D_s5kls")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1979870245]

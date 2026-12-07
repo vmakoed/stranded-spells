@@ -31,6 +31,7 @@ const SEPARATION_STRENGTH = 1.0
 const SEPARATION_FLANK = 0.6
 const SEPARATION_FLANK_DOT = 0.7
 const PUSH_DURATION = 0.15
+const PUSH_HOLD_DURATION = 0.3
 const PIT_LAYER = 7
 
 
@@ -49,6 +50,7 @@ var _state: State: set = _set_state
 var _blink_phase := 0.0
 var _push_velocity := Vector2.ZERO
 var _push_time := 0.0
+var _push_hold_time := 0.0
 
 
 func _ready() -> void:
@@ -69,6 +71,8 @@ func push(offset: Vector2) -> void:
 	start_chase()
 	_push_velocity = offset / PUSH_DURATION
 	_push_time = PUSH_DURATION
+	if _state != State.ATTACKING:
+		_push_hold_time = PUSH_DURATION + PUSH_HOLD_DURATION
 
 
 func is_stunned() -> bool:
@@ -100,14 +104,19 @@ func stun_color() -> Color:
 
 
 func _physics_process(delta: float) -> void:
-	match _state:
-		State.IDLE: pass
-		State.CHASING: _chase(delta)
-		State.CHARGING: pass
-		State.ATTACKING: _attack(delta)
-		State.RECHARGING: _recharge(delta)
-		State.DEAD: pass
-		State.STUNNED: _update_stun_tint(delta)
+	var held := _push_hold_time > 0.0 and (_state == State.CHASING or _state == State.RECHARGING)
+	_push_hold_time = maxf(_push_hold_time - delta, 0.0)
+	if held:
+		velocity = Vector2.ZERO
+	else:
+		match _state:
+			State.IDLE: pass
+			State.CHASING: _chase(delta)
+			State.CHARGING: pass
+			State.ATTACKING: _attack(delta)
+			State.RECHARGING: _recharge(delta)
+			State.DEAD: pass
+			State.STUNNED: _update_stun_tint(delta)
 
 	if _push_time > 0.0:
 		_push_time -= delta
