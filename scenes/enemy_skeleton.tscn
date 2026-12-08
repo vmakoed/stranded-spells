@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://p5mrnegiqy7q" path="res://assets/textures/enemies-skeleton1_movement.png" id="8_move"]
 [ext_resource type="PackedScene" uid="uid://cxu2wwd3la0wq" path="res://scenes/shield_bubble.tscn" id="9_bubble"]
 [ext_resource type="Script" uid="uid://bv1m14bkeql0x" path="res://scripts/stun_component.gd" id="20_stun"]
+[ext_resource type="PackedScene" path="res://scenes/ice_block.tscn" id="99_ice"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
 resource_local_to_scene = true
@@ -249,6 +250,11 @@ sprite_frames = SubResource("SpriteFrames_skel")
 animation = &"idle"
 autoplay = "idle"
 offset = Vector2(0, -4)
+
+[node name="IceBlock" parent="." instance=ExtResource("99_ice")]
+unique_name_in_owner = true
+position = Vector2(0, 1)
+size = Vector2(20, 18)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1549594323]
 position = Vector2(-3, 2)

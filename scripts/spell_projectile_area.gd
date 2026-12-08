@@ -292,8 +292,10 @@ func _push_hit(hurtbox: HurtboxComponent) -> void:
 	if hurtbox.shield_component and hurtbox.shield_component.active:
 		_deflect(hurtbox)
 		return
-	if _burning: hurtbox.damage(damage)
 	var target := hurtbox.get_parent()
+	if _burning:
+		hurtbox.damage(damage)
+		if target.has_method("melt"): target.melt()
 	var offset := velocity.normalized() * push_distance
 	if target is EnemyNew: target.push(offset)
 	elif target is Player: target.knock_back(offset)

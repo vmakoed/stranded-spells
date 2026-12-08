@@ -15,6 +15,7 @@ const HOLD_FILL_COLOR = Color(0.25, 0.18, 0.05, 0.35)
 const WARNING_TIME = 0.6
 const BLINK_PERIOD = 0.15
 const BLINK_FLASH = 0.6
+const TURN_DURATION = 0.3
 
 
 @export var size := Vector2(24, 24)
@@ -32,9 +33,11 @@ var _direction := Vector2.ZERO
 var _done := false
 var _tween: Tween
 var _tint: Tween
+var _turn: Tween
 var _rim_color: Color
 var _fill_color: Color
 var _last_transform: Transform2D
+var _arrow_radius := 0.0
 
 
 @onready var _field: Sprite2D = %Field
@@ -48,6 +51,7 @@ func _ready() -> void:
 	_field.scale = size / Vector2(_field.texture.get_size())
 	_material.set_shader_parameter(&"size", size)
 	_burst.emission_rect_extents = size * 0.5
+	_arrow_radius = _arrow.position.length()
 	_arrow.hide()
 	_rim_color = _material.get_shader_parameter(&"rim_color")
 	_fill_color = _material.get_shader_parameter(&"fill_color")
@@ -100,13 +104,16 @@ func _projectiles_inside() -> Array[Area2D]:
 
 
 func _catch(projectile) -> void:
-	_direction = projectile.velocity.normalized().rotated(-global_rotation)
-	_arrow.rotation = _direction.angle()
+	var direction: Vector2 = projectile.velocity.normalized().rotated(-global_rotation)
 	var is_hand := _is_hand(projectile)
 	if not _frozen.is_empty() and is_hand:
 		projectile.consume()
-		_release()
+		_direction = direction
+		_turn_and_release()
 		return
+	if not _turning():
+		_direction = direction
+		_point_arrow(_direction.angle())
 	var velocity: Vector2 = projectile.velocity
 	projectile.freeze()
 	_frozen.append(projectile)
@@ -125,6 +132,28 @@ func _drift_to_center(projectile: Area2D, speed: float) -> void:
 		projectile.global_position = global_position
 		return
 	_drift[projectile] = [to_center / distance * speed, speed * speed / (2.0 * distance)]
+
+
+func _point_arrow(angle: float) -> void:
+	_arrow.rotation = angle
+	_arrow.position = Vector2.from_angle(angle) * _arrow_radius
+
+
+func _turning() -> bool:
+	return _turn != null and _turn.is_running()
+
+
+func _turn_and_release() -> void:
+	_timer.stop()
+	_pulse()
+	if _turn: _turn.kill()
+	var start := _arrow.rotation
+	var end := start + angle_difference(start, _direction.angle())
+	_turn = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_turn.tween_method(_point_arrow, start, end, TURN_DURATION) \
+		.set_trans(Tween.TRANS_BACK) \
+		.set_ease(Tween.EASE_OUT)
+	_turn.tween_callback(_release)
 
 
 func _begin_hold() -> void:
@@ -169,6 +198,8 @@ func _slow_down(projectile: Area2D, delta: float) -> Vector2:
 
 
 func _finish() -> void:
+	if _turn: _turn.kill()
+	_turn = null
 	if permanent: _rearm()
 	else: _end()
 

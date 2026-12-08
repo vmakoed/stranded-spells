@@ -49,6 +49,17 @@ func stun_remaining() -> float:
 	return _stun_left
 
 
+func recover_now() -> void:
+	if is_stunned(): _recover()
+
+
+func _recover() -> void:
+	_stun_left = 0.0
+	poise = max_poise
+	print("[stun] %s recovered, poise reset" % owner.name)
+	recovered.emit()
+
+
 func stop() -> void:
 	_stun_left = 0.0
 	set_physics_process(false)
@@ -57,11 +68,7 @@ func stop() -> void:
 func _physics_process(delta: float) -> void:
 	if is_stunned():
 		_stun_left -= delta
-		if _stun_left <= 0.0:
-			_stun_left = 0.0
-			poise = max_poise
-			print("[stun] %s recovered, poise reset" % owner.name)
-			recovered.emit()
+		if _stun_left <= 0.0: _recover()
 		return
 	if poise >= max_poise:
 		return

@@ -103,7 +103,7 @@ const SPELL_COOLDOWNS: Dictionary[Spell, float] = {
 	Spell.SHIELD: 0.5,
 	Spell.TAKEDOWN: 1.0,
 	Spell.REVEAL: 5.0,
-	Spell.STASIS: 2.0
+	Spell.STASIS: 3.0
 }
 const SHOT_COOLDOWN = 0.15
 const SPELL_CHARGES: Dictionary[Spell, int] = {
@@ -421,9 +421,11 @@ func _check_complete_spell() -> void:
 	if complete_spell == _slot_spells[_active_slot]: return
 	var wait := _take_from_other_slot(complete_spell)
 	_slot_spells[_active_slot] = complete_spell
+	GameUIBridge.spell_drawn.emit(_active_slot, complete_spell)
 	_charges[_active_slot] = 0
 	var timer := _cast_timers[_active_slot]
-	if wait > timer.time_left:
+	timer.stop()
+	if wait > 0.0:
 		timer.start(wait)
 		GameUIBridge.cast_cooldown_started.emit(_active_slot, wait)
 	if timer.is_stopped(): _equip(_active_slot)

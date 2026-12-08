@@ -145,14 +145,8 @@ func _on_shot_spent(shot: SpellProjectile) -> void:
 		_state = State.CHASING
 
 
-func _on_health_component_damaged(value: float) -> void:
-	super(value)
-	_vanish_after_hit.call_deferred()
-
-
-func _vanish_after_hit() -> void:
-	if _state in [State.CHARGING, State.ATTACKING, State.RECHARGING]:
-		_state = State.CHASING
+func _state_after_stun() -> State:
+	return State.RECHARGING
 
 
 func _on_recharge_timer_timeout() -> void:

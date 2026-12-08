@@ -72,6 +72,7 @@ func _ready() -> void:
 	circle.resized.connect(_layout)
 	GameUIBridge.spells_changed.connect(_on_spells_changed)
 	GameUIBridge.spell_equipped.connect(_on_spell_equipped)
+	GameUIBridge.spell_drawn.connect(_on_spell_drawn)
 	GameUIBridge.spell_unequipped.connect(_on_spell_unequipped)
 	GameUIBridge.spell_reset.connect(_on_spell_reset)
 	GameUIBridge.cast_cooldown_started.connect(_on_cast_cooldown_started)
@@ -90,6 +91,12 @@ func _on_spells_changed(spells: Array[CastInputPanel.Spell]) -> void:
 
 func _on_spell_equipped(equipped_slot: int, spell: CastInputPanel.Spell) -> void:
 	if equipped_slot == slot: _show_spell(spell)
+
+
+func _on_spell_drawn(drawn_slot: int, spell: CastInputPanel.Spell) -> void:
+	if drawn_slot != slot: return
+	_stop_cooldown()
+	_show_spell(spell)
 
 
 func _on_spell_unequipped(unequipped_slot: int) -> void:

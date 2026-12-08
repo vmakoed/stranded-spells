@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ice_block.gd" id="1_ice"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[node name="IceBlock" type="Node2D"]
+visible = false
+material = SubResource("CanvasItemMaterial_unshaded")
+script = ExtResource("1_ice")

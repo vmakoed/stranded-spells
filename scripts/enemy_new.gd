@@ -289,6 +289,7 @@ func _update_stun_tint(delta: float) -> void:
 
 func _set_stun_tint(amount: float) -> void:
 	(%Sprite2D.material as ShaderMaterial).set_shader_parameter("stun_amount", amount)
+	%IceBlock.visible = amount > 0.0
 
 
 func _on_charge_finished() -> void:
@@ -367,8 +368,16 @@ func _on_stun_component_stunned() -> void:
 	_state = State.STUNNED
 
 
+func melt() -> void:
+	%StunComponent.recover_now()
+
+
 func _on_stun_component_recovered() -> void:
 	if _state != State.STUNNED: return
 	_set_stun_tint(0.0)
 	%Sprite2D.play()
-	_state = State.CHASING
+	_state = _state_after_stun()
+
+
+func _state_after_stun() -> State:
+	return State.CHASING

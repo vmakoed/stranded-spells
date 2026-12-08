@@ -213,8 +213,15 @@ func stun(duration: float) -> void:
 	_set_stun_tint(1.0)
 
 
+func melt() -> void:
+	if _stun_time <= 0.0: return
+	_stun_time = 0.0
+	_set_stun_tint(0.0)
+
+
 func _set_stun_tint(amount: float) -> void:
 	(character_sprite.material as ShaderMaterial).set_shader_parameter("stun_amount", amount)
+	%IceBlock.visible = amount > 0.0
 
 
 func teleport(destination: Vector2) -> void:

@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bv1m14bkeql0x" path="res://scripts/stun_component.gd" id="8_4js22"]
 [ext_resource type="PackedScene" uid="uid://dqhakbkowsv5c" path="res://scenes/shield_component.tscn" id="9_c1vk6"]
 [ext_resource type="PackedScene" uid="uid://bobj5erx7p6pg" path="res://scenes/game_scene/hitbox_component.tscn" id="10_y6ujq"]
+[ext_resource type="PackedScene" path="res://scenes/ice_block.tscn" id="99_ice"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
 light_mode = 1
@@ -86,13 +87,17 @@ visible = false
 material = SubResource("CanvasItemMaterial_unshaded")
 points = PackedVector2Array(0, 0, 0, 0)
 width = 1.0
-default_color = Color(0.75, 0.6, 0.95, 0.7)
+default_color = Color(0.35, 0.65, 1, 0.7)
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=979051312]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_vt6su")
 sprite_frames = SubResource("SpriteFrames_mxgkx")
 autoplay = "default"
+
+[node name="IceBlock" parent="." instance=ExtResource("99_ice")]
+unique_name_in_owner = true
+size = Vector2(18, 18)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1637290887]
 shape = SubResource("CircleShape2D_body")

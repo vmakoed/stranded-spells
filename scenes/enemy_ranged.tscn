@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dqhakbkowsv5c" path="res://scenes/shield_component.tscn" id="7_shield"]
 [ext_resource type="PackedScene" uid="uid://cxu2wwd3la0wq" path="res://scenes/shield_bubble.tscn" id="9_bubble"]
 [ext_resource type="Script" uid="uid://bv1m14bkeql0x" path="res://scripts/stun_component.gd" id="20_stun"]
+[ext_resource type="PackedScene" path="res://scenes/ice_block.tscn" id="99_ice"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
 light_mode = 1
@@ -91,6 +92,10 @@ unique_name_in_owner = true
 material = SubResource("ShaderMaterial_flash")
 sprite_frames = SubResource("SpriteFrames_priest")
 autoplay = "default"
+
+[node name="IceBlock" parent="." instance=ExtResource("99_ice")]
+unique_name_in_owner = true
+size = Vector2(18, 18)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1637290887]
 shape = SubResource("CircleShape2D_body")

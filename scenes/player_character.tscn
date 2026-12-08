@@ -18,6 +18,7 @@
 [ext_resource type="LabelSettings" uid="uid://thhrnwxa66cc" path="res://resources/hint_label_settings.tres" id="16_labels"]
 [ext_resource type="PackedScene" uid="uid://cxu2wwd3la0wq" path="res://scenes/shield_bubble.tscn" id="17_bubble"]
 [ext_resource type="Shader" uid="uid://dcuwu475ty4ng" path="res://assets/shaders/flash.gdshader" id="18_flash"]
+[ext_resource type="PackedScene" path="res://scenes/ice_block.tscn" id="99_ice"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kww55"]
 radius = 4.8310213
@@ -62,6 +63,10 @@ metadata/_edit_group_ = true
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_stun")
 texture = ExtResource("2_6r27q")
+
+[node name="IceBlock" parent="." instance=ExtResource("99_ice")]
+unique_name_in_owner = true
+size = Vector2(18, 18)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1105964065]
 position = Vector2(0.054086685, 3.1886997)
